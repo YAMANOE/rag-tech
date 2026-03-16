@@ -1,0 +1,57 @@
+import { NextRequest } from "next/server";
+
+import { db } from "@/server/db";
+import { fail, ok } from "@/server/http";
+import { getRequestUser } from "@/server/auth";
+
+export async function GET(
+  request: NextRequest,
+  context: { params: { sessionId: string } },
+) {
+  try {
+    const user = await getRequestUser(request);
+    if (!user) return fail("Unauthorized.", 401);
+
+    const sessionId = context.params.sessionId;
+
+    const sessionCheck = await db.query<{ chat_session_id: string }>(
+      `
+        SELECT chat_session_id
+        FROM authz.chat_sessions
+        WHERE chat_session_id = $1 AND user_id = $2
+        LIMIT 1
+      `,
+      [sessionId, user.userId],
+    );
+
+    if (!sessionCheck.rowCount) {
+      return fail("Session not found.", 404);
+    }
+
+    const { rows } = await db.query<{
+      message_id: string;
+      message_role: "user" | "assistant";
+      message_text: string;
+      created_at: string;
+    }>(
+      `
+        SELECT message_id, message_role, message_text, created_at
+        FROM authz.chat_messages
+        WHERE chat_session_id = $1
+        ORDER BY created_at ASC, message_id ASC
+      `,
+      [sessionId],
+    );
+
+    return ok({
+      messages: rows.map((row) => ({
+        id: row.message_id,
+        role: row.message_role,
+        content: row.message_text,
+        timestamp: row.created_at,
+      })),
+    });
+  } catch {
+    return fail("Unable to load messages.", 500);
+  }
+}

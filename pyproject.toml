@@ -1,0 +1,33 @@
+[project]
+name = "reg-tech"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic==1.14.1",
+    "asyncpg==0.30.0",
+    "beautifulsoup4>=4.12.0",
+    "fastapi[standard]>=0.135.1",
+    "langchain==1.2.12",
+    "langchain-google-genai==4.2.1",
+    "langgraph==1.1.2",
+    "loguru>=0.7.2",
+    "lxml>=5.1.0",
+    "nebula3-python==3.8.2",
+    "pandas>=2.1.0",
+    "passlib==1.7.4",
+    "pdfplumber>=0.11.9",
+    "playwright>=1.41.0",
+    "psycopg-binary==3.2.6",
+    "psycopg-pool==3.2.6",
+    "pyarabic>=0.6.15",
+    "pydantic-settings>=2.13.1",
+    "python-dateutil>=2.9.0",
+    "python-dotenv==1.0.1",
+    "python-slugify>=8.0.0",
+    "pyyaml>=6.0.1",
+    "regex>=2023.12.25",
+    "sqlalchemy==2.0.38",
+    "tqdm>=4.66.1",
+]

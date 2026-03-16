@@ -1,0 +1,107 @@
+@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=El+Messiri:wght@400;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sidebar-width: 15rem;   /* 240px */
+    --sidebar-collapsed: 4rem; /* 64px */
+  }
+
+  html {
+    font-family: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[lang="ar"],
+  .font-arabic {
+    font-family: "El Messiri", "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-surface-muted text-slate-900;
+  }
+
+  /* RTL-aware focus rings */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+/* ── Auth pages: Atmospheric Jordanian flag backdrop ─────────────────────── */
+/* Evokes a rippling, draped flag in warm darkness — black/red/white/green    */
+/* fabric bands running diagonally, like cloth hung in a ceremonial hall.     */
+.flag-bg {
+  background-color: #140000;
+  background-image:
+    /* Warm central glow behind the login card */
+    radial-gradient(ellipse 55% 65% at 50% 48%, rgba(139, 0, 0, 0.28) 0%, transparent 68%),
+    /* Rippling flag-fabric diagonal bands */
+    repeating-linear-gradient(
+      161deg,
+      rgba(8, 8, 8, 0.32) 0px,
+      rgba(8, 8, 8, 0.32) 26px,
+      rgba(139, 0, 0, 0.11) 26px,
+      rgba(139, 0, 0, 0.11) 34px,
+      rgba(200, 200, 180, 0.04) 34px,
+      rgba(200, 200, 180, 0.04) 60px,
+      rgba(0, 55, 20, 0.09) 60px,
+      rgba(0, 55, 20, 0.09) 68px,
+      rgba(8, 8, 8, 0.18) 68px,
+      rgba(8, 8, 8, 0.18) 94px
+    ),
+    /* Subtle grain/noise overlay for depth */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size: auto, auto, 300px 300px;
+}
+
+/* ── Tatreez (traditional Jordanian embroidery) watermark ─────────────────── */
+/* Applied to the main content area as a subtle, respectful background motif.  */
+.tatreez-bg {
+  background-color: theme("colors.surface.muted");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='none'/%3E%3Cpath d='M30 4 L56 30 L30 56 L4 30 Z' fill='none' stroke='%23D2B48C' stroke-width='0.7' opacity='0.22'/%3E%3Cpath d='M30 16 L44 30 L30 44 L16 30 Z' fill='none' stroke='%238B0000' stroke-width='0.5' opacity='0.12'/%3E%3Cline x1='30' y1='0' x2='30' y2='60' stroke='%23D2B48C' stroke-width='0.4' opacity='0.12'/%3E%3Cline x1='0' y1='30' x2='60' y2='30' stroke='%23D2B48C' stroke-width='0.4' opacity='0.12'/%3E%3Ccircle cx='30' cy='30' r='2.5' fill='%23D2B48C' opacity='0.18'/%3E%3Ccircle cx='0' cy='0' r='1.5' fill='%238B0000' opacity='0.12'/%3E%3Ccircle cx='60' cy='0' r='1.5' fill='%238B0000' opacity='0.12'/%3E%3Ccircle cx='0' cy='60' r='1.5' fill='%238B0000' opacity='0.12'/%3E%3Ccircle cx='60' cy='60' r='1.5' fill='%238B0000' opacity='0.12'/%3E%3Ccircle cx='30' cy='4' r='1' fill='%238B0000' opacity='0.15'/%3E%3Ccircle cx='30' cy='56' r='1' fill='%238B0000' opacity='0.15'/%3E%3Ccircle cx='4' cy='30' r='1' fill='%238B0000' opacity='0.15'/%3E%3Ccircle cx='56' cy='30' r='1' fill='%238B0000' opacity='0.15'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+@layer components {
+  /* ── Page header ─────────────────────────────────────────────────────── */
+  .page-heading {
+    @apply mb-6 flex items-center justify-between;
+  }
+  .page-title {
+    @apply text-2xl font-bold text-slate-900;
+  }
+  .page-subtitle {
+    @apply mt-0.5 text-sm text-slate-500;
+  }
+
+  /* ── Badge ───────────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .badge-critical { @apply bg-red-100    text-red-700; }
+  .badge-major    { @apply bg-orange-100 text-orange-700; }
+  .badge-minor    { @apply bg-yellow-100 text-yellow-700; }
+  .badge-active   { @apply bg-emerald-100 text-emerald-700; }
+  .badge-draft    { @apply bg-sky-100    text-sky-700; }
+  .badge-open     { @apply bg-red-100    text-red-700; }
+  .badge-resolved { @apply bg-emerald-100 text-emerald-700; }
+  .badge-review   { @apply bg-amber-100  text-amber-700; }
+
+  /* ── Button primitives ───────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-brand-700 px-4 py-2 text-sm
+           font-semibold text-white shadow-sm transition-colors
+           hover:bg-brand-800 active:bg-brand-900
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-lg border border-border bg-surface
+           px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors
+           hover:bg-surface-subtle active:bg-surface-muted
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}

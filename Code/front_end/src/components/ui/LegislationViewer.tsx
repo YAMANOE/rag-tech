@@ -1,0 +1,221 @@
+"use client";
+
+/**
+ * LegislationViewer – Panel that previews a law document.
+ * Fetches real sections from NebulaGraph via /api/v1/legislation/{doc_slug}.
+ * Falls back to iframe (if URL present) or a styled placeholder.
+ */
+
+import { useEffect, useState } from "react";
+import { X, ScrollText, Loader2, AlertTriangle } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+// ─── Public types ─────────────────────────────────────────────────────────────
+
+export interface LegislationInfo {
+  /** Arabic article number or label */
+  articleNumber: string;
+  /** Full Arabic law name */
+  lawName: string;
+  /** Optional direct PDF / web URL */
+  url?: string;
+  /** NebulaGraph doc_slug — when present, real sections are fetched */
+  docSlug?: string;
+}
+
+interface Section {
+  section_id: string;
+  section_label: string;
+  normalized_text: string;
+}
+
+interface DocumentDetail {
+  doc_slug: string;
+  doc_id: string;
+  title_ar: string;
+  title_en: string;
+  sections: Section[];
+}
+
+// ─── Component ────────────────────────────────────────────────────────────────
+
+interface Props {
+  legislation: LegislationInfo;
+  onClose: () => void;
+  isRtl?: boolean;
+}
+
+export default function LegislationViewer({
+  legislation,
+  onClose,
+  isRtl = false,
+}: Props) {
+  const [detail, setDetail] = useState<DocumentDetail | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!legislation.docSlug) return;
+    setLoading(true);
+    setError(null);
+    void (async () => {
+      try {
+        const res = await fetch(`/api/v1/legislation/${encodeURIComponent(legislation.docSlug!)}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data: DocumentDetail = await res.json();
+        setDetail(data);
+      } catch (err) {
+        setError(isRtl ? "تعذّر تحميل بيانات القانون." : "Failed to load document data.");
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, [legislation.docSlug, isRtl]);
+
+  const titleAr = detail?.title_ar || legislation.lawName;
+  const bannerAr = `يعرض الآن: ${titleAr}`;
+  const bannerEn = `Viewing: ${detail?.title_en || legislation.lawName}`;
+
+  return (
+    <div
+      dir={isRtl ? "rtl" : "ltr"}
+      className="flex h-full flex-col overflow-hidden rounded-xl bg-[#FAFAF7]"
+      style={{ border: "2px solid #D2B48C" }}
+    >
+      {/* ── Panel header ──────────────────────────────────────────────── */}
+      <div
+        className="flex shrink-0 items-center gap-2 px-4 py-3"
+        style={{ borderBottom: "1px solid #D2B48C", background: "#FAF3E8" }}
+      >
+        <ScrollText
+          className="h-4 w-4 shrink-0"
+          style={{ color: "#8B6914" }}
+          aria-hidden="true"
+        />
+        <p className="flex-1 truncate text-xs font-semibold text-stone-700">
+          {isRtl ? bannerAr : bannerEn}
+        </p>
+        <button
+          onClick={onClose}
+          aria-label={isRtl ? "إغلاق عارض المستند" : "Close document viewer"}
+          className="shrink-0 rounded-md p-1.5 transition-colors hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-300"
+          style={{ color: "#C41E3A" }}
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
+      {/* ── Title banner ───────────────────────────────────────────────── */}
+      <div
+        className="shrink-0 px-4 py-2 text-xs font-bold"
+        style={{ background: "#F5E6D3", color: "#7A4F1D", borderBottom: "1px solid #E8C99A" }}
+      >
+        {isRtl ? titleAr : (detail?.title_en || legislation.lawName)}
+      </div>
+
+      {/* ── Content area ───────────────────────────────────────────────── */}
+      <div className="flex-1 overflow-auto bg-[#F8F5F0]">
+        {loading ? (
+          <div className="flex h-full items-center justify-center gap-2 text-stone-500 text-sm">
+            <Loader2 className="h-5 w-5 animate-spin" />
+            {isRtl ? "جارٍ تحميل القانون..." : "Loading document..."}
+          </div>
+        ) : error ? (
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-red-600 text-sm p-6 text-center">
+            <AlertTriangle className="h-6 w-6" />
+            <p>{error}</p>
+            {legislation.url && (
+              <a
+                href={legislation.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 text-xs underline text-stone-500"
+              >
+                {isRtl ? "فتح المصدر الرسمي" : "Open official source"}
+              </a>
+            )}
+          </div>
+        ) : detail && detail.sections.length > 0 ? (
+          <RealDocumentContent detail={detail} isRtl={isRtl} />
+        ) : legislation.url ? (
+          <iframe
+            src={legislation.url}
+            title={isRtl ? bannerAr : bannerEn}
+            className="h-full w-full border-0"
+            sandbox="allow-same-origin allow-scripts"
+          />
+        ) : (
+          <div className="flex h-full flex-col items-center justify-center text-stone-400 text-sm p-6 text-center gap-2">
+            <ScrollText className="h-8 w-8 opacity-30" />
+            <p>
+              {isRtl
+                ? "لا توجد بيانات مفصّلة لهذا القانون حالياً. يمكنك الاطلاع على الملخص أعلاه."
+                : "No detailed sections available yet for this document."}
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ─── Real document content ────────────────────────────────────────────────────
+
+function RealDocumentContent({
+  detail,
+  isRtl,
+}: {
+  detail: DocumentDetail;
+  isRtl: boolean;
+}) {
+  return (
+    <div
+      dir={isRtl ? "rtl" : "ltr"}
+      className="p-4 space-y-4"
+    >
+      {/* Official header */}
+      <div className="rounded-lg bg-white p-4 shadow-sm" style={{ border: "1px solid #E8C99A" }}>
+        <p className="mb-1 text-center text-[9px] uppercase tracking-widest text-stone-400">
+          {isRtl
+            ? "المملكة الأردنية الهاشمية – ديوان التشريع والرأي"
+            : "Hashemite Kingdom of Jordan – Legislation Bureau"}
+        </p>
+        <div className="my-2" style={{ borderTop: "1px solid #D2B48C" }} />
+        <p className="text-center text-sm font-bold text-stone-800 font-arabic">
+          {detail.title_ar || detail.title_en}
+        </p>
+        {detail.title_en && detail.title_ar && (
+          <p className="text-center text-xs text-stone-500 mt-1">{detail.title_en}</p>
+        )}
+        <div className="my-2" style={{ borderTop: "1px solid #D2B48C" }} />
+        <p className="text-center text-[9px] text-stone-400">
+          {isRtl ? `${detail.sections.length} قسم في قاعدة البيانات` : `${detail.sections.length} section(s) in database`}
+        </p>
+      </div>
+
+      {/* Sections */}
+      {detail.sections.map((section) => (
+        <div
+          key={section.section_id}
+          className="rounded-lg bg-white p-4 shadow-sm"
+          style={{ border: "1px solid #E8C99A" }}
+        >
+          {section.section_label && section.section_label !== "summary" && (
+            <p className="mb-2 text-xs font-bold text-stone-600 uppercase tracking-wide">
+              {section.section_label}
+            </p>
+          )}
+          <p
+            className={cn(
+              "text-sm leading-relaxed text-slate-700",
+              isRtl && "font-arabic text-right"
+            )}
+            style={{ whiteSpace: "pre-wrap" }}
+          >
+            {section.normalized_text}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}

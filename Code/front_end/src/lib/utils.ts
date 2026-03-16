@@ -1,0 +1,9 @@
+/**
+ * cn.ts — utility for merging Tailwind class strings safely.
+ */
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
