@@ -379,7 +379,11 @@ def _run_list_documents_sync() -> list[dict[str, Any]]:
       d.Document.doc_id AS doc_id,
       d.Document.doc_slug AS doc_slug,
       d.Document.title_ar AS title_ar,
-      d.Document.title_en AS title_en
+      d.Document.title_en AS title_en,
+      d.Document.doc_type AS doc_type,
+      d.Document.publication_date AS publication_date,
+      d.Document.status_normalized AS status_normalized,
+      d.Document.primary_topic_ar AS primary_topic_ar
     LIMIT 500;
     """
     pool = _connect_pool()
@@ -408,7 +412,11 @@ def _run_get_document_sections_sync(doc_slug: str) -> list[dict[str, Any]]:
       d.Document.doc_id AS doc_id,
       d.Document.doc_slug AS doc_slug,
       d.Document.title_ar AS title_ar,
-      d.Document.title_en AS title_en
+      d.Document.title_en AS title_en,
+      d.Document.doc_type AS doc_type,
+      d.Document.publication_date AS publication_date,
+      d.Document.status_normalized AS status_normalized,
+      d.Document.primary_topic_ar AS primary_topic_ar
     LIMIT 1;
     """
     # Then get all sections

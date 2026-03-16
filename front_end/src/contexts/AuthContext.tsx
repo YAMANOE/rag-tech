@@ -23,10 +23,8 @@ import React, {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
-import Cookies from "js-cookie";
 
 import { authApi } from "@/lib/api";
 import type {
@@ -74,25 +72,20 @@ const DEFAULT_AUTH_STATE: AuthState = {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-// ─── Cookie / token constants ─────────────────────────────────────────────────
-
-const REFRESH_TOKEN_KEY = "jpip_rt";   // refresh token cookie name
-const ACCESS_TOKEN_KEY  = "jpip_at";   // access token cookie name (memory + cookie fallback)
-
 // ─── Provider ────────────────────────────────────────────────────────────────
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AuthState>(DEFAULT_AUTH_STATE);
 
-  // Keep a ref to the latest access token for the API interceptor
-  const tokenRef = useRef<string | null>(null);
-
   // ── Helpers ────────────────────────────────────────────────────────────────
 
   const setAuth = useCallback((user: CurrentUser, accessToken: string) => {
-    tokenRef.current = accessToken;
     // Apply language to document immediately
     applyLangToDocument(user.preferredLang);
+    if (typeof window !== "undefined") {
+      (window as Window & { __jpip_token?: string | null }).__jpip_token =
+        accessToken;
+    }
     setState({
       user,
       accessToken,
@@ -102,9 +95,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const clearAuth = useCallback(() => {
-    tokenRef.current = null;
-    Cookies.remove(REFRESH_TOKEN_KEY);
-    Cookies.remove(ACCESS_TOKEN_KEY);
+    if (typeof window !== "undefined") {
+      (window as Window & { __jpip_token?: string | null }).__jpip_token = null;
+    }
     setState({
       user:            null,
       accessToken:     null,
@@ -117,20 +110,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const bootstrap = async () => {
-      const storedToken = Cookies.get(REFRESH_TOKEN_KEY);
-      if (!storedToken) {
-        setState((s) => ({ ...s, isLoading: false }));
-        return;
-      }
-
       try {
         const { data } = await authApi.post<{
           accessToken: string;
           user: CurrentUser;
-        }>("/auth/refresh", { refreshToken: storedToken });
+        }>("/auth/refresh");
         setAuth(data.user, data.accessToken);
       } catch {
-        // Refresh failed – clear stale cookies silently
         clearAuth();
       }
     };
@@ -143,24 +129,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async (credentials: LoginCredentials) => {
       const { data } = await authApi.post<{
         accessToken:  string;
-        refreshToken: string;
         expiresIn:    number;
         user:         CurrentUser;
       }>("/auth/login", credentials);
-
-      // Store refresh token in a Secure, SameSite=Strict cookie
-      Cookies.set(REFRESH_TOKEN_KEY, data.refreshToken, {
-        expires:  7,          // 7 days
-        secure:   process.env.NODE_ENV === "production",
-        sameSite: "strict",
-      });
-      // Fallback: store access token in a short-lived cookie so the API
-      // interceptor can pick it up across tabs
-      Cookies.set(ACCESS_TOKEN_KEY, data.accessToken, {
-        expires:  new Date(Date.now() + data.expiresIn * 1000),
-        secure:   process.env.NODE_ENV === "production",
-        sameSite: "strict",
-      });
 
       setAuth(data.user, data.accessToken);
       return data.user;

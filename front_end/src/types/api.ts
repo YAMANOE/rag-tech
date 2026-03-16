@@ -17,6 +17,7 @@ export interface PaginatedResponse<T> {
 // ── Regulation / Legislation ──────────────────────────────────────────────────
 export interface Regulation {
   id:           string;
+  docSlug?:     string;
   titleAr:      string;
   titleEn:      string;
   status:       "active" | "superseded" | "draft" | "repealed";
@@ -29,13 +30,23 @@ export interface Regulation {
 // ── Conflict ──────────────────────────────────────────────────────────────────
 export interface LegalConflict {
   id:           string;
-  regulation1:  Pick<Regulation, "id" | "titleAr" | "titleEn">;
-  regulation2:  Pick<Regulation, "id" | "titleAr" | "titleEn">;
+  type:         string;
   severity:     "critical" | "major" | "minor";
-  status:       "open" | "under_review" | "resolved";
+  score:        number;
+  status:       "open" | "reviewed" | "resolved" | "ignored";
   detectedAt:   string;
+  source: {
+    docId: string;
+    docSlug: string;
+    titleAr?: string | null;
+  };
+  target?: {
+    docId: string;
+    docSlug: string;
+    titleAr?: string | null;
+  } | null;
   summary:      string;
-  resolvedBy?:  string;
+  evidence:     Array<Record<string, unknown>>;
 }
 
 // ── Chat / AI Assistant ───────────────────────────────────────────────────────

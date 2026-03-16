@@ -1,0 +1,27 @@
+services:
+  nGQL:
+    build:
+      context: .
+      dockerfile: ./nGQL/Dockerfile
+      target: dev
+    command: ["python", "-m", "uvicorn", "app.main:app", "--reload", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "${BACKEND_PORT:-8001}:8001"
+    volumes:
+      - ./nGQL:/app/nGQL
+      - ./extracting_data:/app/extracting_data
+      - ./tests:/app/tests
+
+  front_end:
+    build:
+      context: .
+      dockerfile: ./front_end/Dockerfile
+      target: dev
+    command: ["npm", "run", "dev", "--", "--hostname", "0.0.0.0", "--port", "3000"]
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    volumes:
+      - ./front_end:/app/front_end
+      - frontend_node_modules:/app/front_end/node_modules
+    environment:
+      CHOKIDAR_USEPOLLING: "true"

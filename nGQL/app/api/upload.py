@@ -14,9 +14,12 @@ from pathlib import Path
 from typing import Any
 
 import pdfplumber
-from fastapi import APIRouter, HTTPException, UploadFile, File, status
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, status
 from loguru import logger
 from pydantic import BaseModel
+
+from app.auth.dependencies import require_permissions
+from app.auth.schemas import Principal
 
 router = APIRouter(prefix="/api/v1", tags=["upload"])
 
@@ -153,6 +156,9 @@ async def _run_ingestion(doc_slug: str) -> None:
     """
     try:
         from app.nebula.ingest import StructuredGraphIngestor
+        from app.conflicts.engine import DETECTOR_VERSION, build_conflicts
+        from app.conflicts.repository import persist_conflicts
+        from app.db.postgres import AsyncSessionLocal
 
         ingestor = StructuredGraphIngestor()
 
@@ -168,8 +174,17 @@ async def _run_ingestion(doc_slug: str) -> None:
 
         logger.info(f"[Upload Pipeline] Ingesting from {structured_dir} into NebulaGraph")
         await asyncio.to_thread(
-            ingestor.ingest_directory, structured_dir, 1
+            ingestor.ingest_directory, structured_dir, None
         )
+        conflicts, metrics = await asyncio.to_thread(build_conflicts)
+        async with AsyncSessionLocal() as session:
+            await persist_conflicts(
+                session,
+                conflicts=conflicts,
+                detector_version=DETECTOR_VERSION,
+                metrics=metrics,
+            )
+            await session.commit()
         logger.success(f"[Upload Pipeline] Ingestion complete for {doc_slug}")
     except Exception as exc:
         logger.error(f"[Upload Pipeline] Ingestion failed for {doc_slug}: {exc}")
@@ -188,6 +203,7 @@ async def _run_ingestion(doc_slug: str) -> None:
 )
 async def upload_regulation(
     file: UploadFile = File(..., description="PDF or JSON file to process"),
+    _: Principal = Depends(require_permissions("regulation.upload")),
 ) -> UploadResponse:
     """
     Upload a PDF or JSON file containing legislation text.

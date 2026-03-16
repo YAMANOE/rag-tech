@@ -241,8 +241,7 @@ class StructuredGraphIngestor:
         embedding_batch_size: int | None = None,
         embedding_min_interval_seconds: float | None = None,
     ) -> None:
-        if not settings.google_api_key.strip():
-            raise RuntimeError("GOOGLE_API_KEY is required to generate section embeddings.")
+        self._embeddings_enabled = bool(settings.google_api_key.strip()) and not settings.disable_embeddings
 
         self._embedding_models = [
             "models/gemini-embedding-001",
@@ -274,6 +273,8 @@ class StructuredGraphIngestor:
     def _embed_documents(self, texts: list[str]) -> list[list[float]]:
         if not texts:
             return []
+        if not self._embeddings_enabled:
+            return [[] for _ in texts]
 
         last_error: Exception | None = None
         for model_name in self._embedding_models:
@@ -399,6 +400,16 @@ class StructuredGraphIngestor:
                 ("doc_slug", doc_slug),
                 ("title_ar", title_ar),
                 ("title_en", title_en),
+                ("doc_type", _str(summary.get("doc_type"))),
+                ("doc_number", _str(summary.get("doc_number"))),
+                ("issue_year", _str(summary.get("issue_year"))),
+                ("publication_date", _str(summary.get("publication_date"))),
+                ("effective_date", _str(summary.get("effective_date"))),
+                ("status", _str(summary.get("status"))),
+                ("status_normalized", _str(summary.get("status_normalized"))),
+                ("legal_basis_text", _str(summary.get("legal_basis_text"))),
+                ("primary_topic", _str(summary.get("primary_topic"))),
+                ("primary_topic_ar", _str(summary.get("primary_topic_ar"))),
             ],
         )
 
@@ -411,6 +422,13 @@ class StructuredGraphIngestor:
                 ("version_id", version_vid),
                 ("version_label", "v1"),
                 ("issue_date", _str(summary.get("effective_date") or summary.get("publication_date"))),
+                ("doc_slug", doc_slug),
+                ("version_number", "1"),
+                ("version_type", "initial"),
+                ("effective_from", _str(summary.get("effective_date") or summary.get("publication_date"))),
+                ("effective_to", ""),
+                ("is_current", "true"),
+                ("amendment_doc_id", ""),
             ],
         )
         _insert_edge_dynamic(session, "HAS_VERSION", doc_id, version_vid, _timestamp())
@@ -440,6 +458,10 @@ class StructuredGraphIngestor:
                 ("section_label", "summary"),
                 ("normalized_text", summary_text),
                 ("raw_text", summary_text),
+                ("version_id", version_vid),
+                ("section_type", "summary"),
+                ("section_number", "1"),
+                ("parent_section_id", ""),
                 ("embedding", embedding_str),
             ],
         )
@@ -452,6 +474,10 @@ class StructuredGraphIngestor:
                 ("section_label", "summary"),
                 ("normalized_text", summary_text),
                 ("raw_text", summary_text),
+                ("version_id", version_vid),
+                ("section_type", "summary"),
+                ("section_number", "1"),
+                ("parent_section_id", ""),
                 ("embedding", embedding_str),
             ],
         )
@@ -524,6 +550,16 @@ class StructuredGraphIngestor:
                 ("doc_slug", doc_slug),
                 ("title_ar", title_ar),
                 ("title_en", title_en),
+                ("doc_type", _str(doc.get("doc_type"))),
+                ("doc_number", _str(doc.get("doc_number"))),
+                ("issue_year", _str(doc.get("issue_year"))),
+                ("publication_date", _str(doc.get("publication_date"))),
+                ("effective_date", _str(doc.get("effective_date"))),
+                ("status", _str(doc.get("status"))),
+                ("status_normalized", _str(doc.get("status_normalized"))),
+                ("legal_basis_text", _str(doc.get("legal_basis_text"))),
+                ("primary_topic", _str(doc.get("primary_topic"))),
+                ("primary_topic_ar", _str(doc.get("primary_topic_ar"))),
             ],
         )
         counters["documents"] += 1
@@ -602,6 +638,13 @@ class StructuredGraphIngestor:
                 ("version_id", version_id),
                 ("version_label", label),
                 ("issue_date", issue_date),
+                ("doc_slug", _str(version.get("doc_slug"))),
+                ("version_number", _str(version.get("version_number"))),
+                ("version_type", _str(version.get("version_type"))),
+                ("effective_from", _str(version.get("effective_from"))),
+                ("effective_to", _str(version.get("effective_to"))),
+                ("is_current", "true" if bool(version.get("is_current")) else "false"),
+                ("amendment_doc_id", _str(version.get("amendment_doc_id"))),
             ],
         )
 
@@ -629,6 +672,10 @@ class StructuredGraphIngestor:
                 ("section_label", section_label),
                 ("normalized_text", normalized_text),
                 ("raw_text", raw_text),
+                ("version_id", version_id),
+                ("section_type", _str(section.get("section_type"))),
+                ("section_number", _str(section.get("section_number"))),
+                ("parent_section_id", _str(section.get("parent_section_id"))),
                 ("embedding", embedding_str),
             ],
         )
@@ -641,6 +688,10 @@ class StructuredGraphIngestor:
                 ("section_label", section_label),
                 ("normalized_text", normalized_text),
                 ("raw_text", raw_text),
+                ("version_id", version_id),
+                ("section_type", _str(section.get("section_type"))),
+                ("section_number", _str(section.get("section_number"))),
+                ("parent_section_id", _str(section.get("parent_section_id"))),
                 ("embedding", embedding_str),
             ],
         )
@@ -726,6 +777,16 @@ class StructuredGraphIngestor:
                 ("doc_slug", target_doc_slug),
                 ("title_ar", ""),
                 ("title_en", ""),
+                ("doc_type", ""),
+                ("doc_number", ""),
+                ("issue_year", ""),
+                ("publication_date", ""),
+                ("effective_date", ""),
+                ("status", ""),
+                ("status_normalized", ""),
+                ("legal_basis_text", ""),
+                ("primary_topic", ""),
+                ("primary_topic_ar", ""),
             ],
         )
 

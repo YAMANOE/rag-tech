@@ -1,0 +1,16 @@
+services:
+  nGQL:
+    build:
+      context: .
+      dockerfile: ./nGQL/Dockerfile
+      target: runtime
+    ports:
+      - "${BACKEND_PORT:-8001}:8001"
+
+  front_end:
+    build:
+      context: .
+      dockerfile: ./front_end/Dockerfile
+      target: runtime
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"

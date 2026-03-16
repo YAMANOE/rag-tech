@@ -1,304 +1,278 @@
-# RegTech Platform (Jordanian Legislation Intelligence)
+# RegTech Platform
 
-An end-to-end platform for Jordanian legislation processing and legal-assistant chat.
+RegTech is a local-first Jordanian legislation platform built with:
 
-The project combines four subsystems:
+- `front_end`: Next.js 14 UI
+- `nGQL`: FastAPI backend
+- `postgres`: auth, RBAC, chat history, audit, and conflict cache
+- `nebula-graphd`: legislation graph and retrieval store
 
-- `extracting_data` — scraping, parsing, cleaning, structuring, validating, and exporting legal documents from `lob.gov.jo`.
-- `nGQL` — FastAPI backend (chat + legislation APIs + upload + streaming logs) connected to PostgreSQL and NebulaGraph.
-- `front_end` — Next.js web application for authentication, dashboards, legislation views, and assistant chat.
-- `user_history_database` — PostgreSQL schema/seed setup for users, roles, permissions, sessions, messages, and audits.
+The stack stays fully local on each developer machine. PostgreSQL and NebulaGraph are not shared unless you explicitly point them at external services.
 
----
+## What Changed
 
-## Table of Contents
+This repo now runs with:
 
-1. [Architecture](#architecture)
-2. [Repository Structure](#repository-structure)
-3. [Prerequisites](#prerequisites)
-4. [Configuration](#configuration)
-5. [Run Everything with Docker Compose](#run-everything-with-docker-compose)
-6. [Data Pipeline + Graph Ingestion](#data-pipeline--graph-ingestion)
-7. [Run Locally (without Docker for app services)](#run-locally-without-docker-for-app-services)
-8. [Main API Endpoints](#main-api-endpoints)
-9. [Validation & Testing](#validation--testing)
-10. [Troubleshooting](#troubleshooting)
-11. [Operational Notes](#operational-notes)
+- prebuilt multi-stage Docker images
+- split compose files for `dev` and `localprod`
+- FastAPI as the canonical auth/RBAC backend
+- frontend API routes reduced to thin proxy handlers
+- automatic PostgreSQL monthly chat partition creation
+- a graph-native conflict engine backed by NebulaGraph and persisted in PostgreSQL
+- bootstrap and smoke scripts for reproducible local setup
 
----
-
-## Architecture
-
-High-level flow:
-
-1. `extracting_data` produces structured legal JSON.
-2. `nGQL/ingest_structured_data.py` loads structured output into NebulaGraph.
-3. `front_end` handles user-facing workflows (auth, admin, regulations, assistant UX).
-4. `front_end` sends assistant requests to `nGQL` chat API.
-5. `nGQL` retrieves legal context from NebulaGraph and persists chat history/audits in PostgreSQL.
-
-Core infrastructure/services:
-
-- PostgreSQL (authz, users, chat history, audits)
-- NebulaGraph (`metad`, `storaged`, `graphd`)
-- FastAPI (`nGQL`, port `8001`)
-- Next.js (`front_end`, port `3000`)
-
----
-
-## Repository Structure
+## Repository Layout
 
 ```text
-.
+Code/
 ├── docker-compose.yml
-├── README.md
-├── requirements.txt
+├── docker-compose.dev.yml
+├── docker-compose.localprod.yml
+├── .env.example
+├── requirements/
+├── scripts/
+├── tests/
 ├── extracting_data/
-│   ├── ARCHITECTURE.md
-│   ├── config/
-│   ├── data/
-│   ├── models/
-│   ├── pipeline/
-│   ├── scripts/
-│   ├── tests/
-│   └── utils/
-├── nGQL/
-│   ├── app/
-│   ├── ingest_structured_data.py
-│   └── init_nebula_schema.py
 ├── front_end/
-│   ├── package.json
-│   └── src/
+├── nGQL/
 └── user_history_database/
-		└── database/
 ```
-
----
 
 ## Prerequisites
 
-- Docker Desktop (running)
-- Docker Compose v2
+- Docker Desktop with Compose v2
+- `.env` copied from `.env.example`
+- `GOOGLE_API_KEY` only if you want live Gemini chat or embeddings
 
-Optional for local (non-compose) app runs:
+If `GOOGLE_API_KEY` is missing, ingestion still works in no-embedding mode.
 
-- Python `3.11+`
-- Node.js `20+`
+## Environment Setup
 
----
+Create your local env file:
 
-## Configuration
-
-Use the root `.env` file at project root.
+```bash
+cp .env.example .env
+```
 
 Important variables:
 
-- DB: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
-- Postgres container settings: `POSTGRES_*`
-- Backend LLM: `GOOGLE_API_KEY`, `GEMINI_MODEL`
-- Nebula: `NEBULA_HOST`, `NEBULA_PORT`, `NEBULA_USER`, `NEBULA_PASSWORD`, `NEBULA_SPACE`
-- Frontend chat target: `NQGL_CHAT_API_URL`
+- Auth: `JWT_SECRET`, `ACCESS_TOKEN_TTL_SECONDS`, `REFRESH_TOKEN_TTL_SECONDS`
+- PostgreSQL: `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`
+- App DB: `DB_NAME`, `DB_USER`, `DB_PASSWORD`
+- Nebula: `NEBULA_USER`, `NEBULA_PASSWORD`, `NEBULA_SPACE`
+- Frontend/backend wiring: `NEXT_PUBLIC_API_URL`, `API_INTERNAL_ORIGIN`
+- Bootstrap: `BOOTSTRAP_DATASET`, `BOOTSTRAP_MAX_DOCUMENTS`
 
-In Docker Compose, service hostnames are automatically corrected to internal DNS names:
+## Docker Modes
 
-- `DB_HOST=postgres`
-- `NEBULA_HOST=nebula-graphd`
-- `NQGL_CHAT_API_URL=http://nGQL:8001/api/v1/chat`
+### Development mode
 
----
-
-## Run Everything with Docker Compose
-
-From project root:
+Hot reload, source mounts, and debuggable containers:
 
 ```bash
-docker compose up --build
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build -d
 ```
 
-This starts:
+### Local production-like mode
 
-- `postgres`
-- `nebula-metad`
-- `nebula-storaged`
-- `nebula-graphd`
-- `nGQL` (FastAPI on `8001`)
-- `front_end` (Next.js dev server on `3000`)
-
-Check status:
+Prebuilt runtime images, no source mounts, no reload:
 
 ```bash
-docker compose ps
+docker compose -f docker-compose.yml -f docker-compose.localprod.yml up --build -d
 ```
 
-Access:
+## Bootstrap Local Data
 
-- Frontend: `http://localhost:3000`
-- Backend health: `http://localhost:8001/health`
-
-Follow logs:
+Once the stack is up, load a deterministic local dataset:
 
 ```bash
-docker compose logs -f nGQL
-docker compose logs -f front_end
-docker compose logs -f postgres
+./scripts/bootstrap-local.sh sample
 ```
 
-Stop stack:
+Load the full structured dataset instead:
+
+```bash
+./scripts/bootstrap-local.sh full
+```
+
+What bootstrap does:
+
+- syncs runtime PostgreSQL schema
+- initializes NebulaGraph schema
+- ensures current and next month chat partitions
+- ingests the chosen dataset into NebulaGraph
+- rebuilds and persists graph-native conflicts
+
+The `sample` dataset lives in [`tests/fixtures/structured_seed`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/tests/fixtures/structured_seed) and is suitable for fast onboarding and smoke tests.
+
+## Main URLs
+
+- Frontend: `http://127.0.0.1:3000`
+- Backend health: `http://127.0.0.1:8001/health`
+- Backend legislation list: `http://127.0.0.1:8001/api/v1/legislation`
+
+## Seeded Accounts
+
+Fresh PostgreSQL bootstrap creates:
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Super Admin | `superadmin@regtech.gov.jo` | `SuperAdmin123!` |
+| Admin | `admin1@regtech.gov.jo` | `Admin12345!` |
+| Viewer | `viewer1@regtech.gov.jo` | `Viewer12345!` |
+
+## Auth and RBAC
+
+FastAPI is now the single source of truth for:
+
+- login
+- register
+- refresh
+- logout
+- current-user lookup
+- permission enforcement
+- admin user management
+
+Canonical permissions:
+
+- `regulation.read`
+- `regulation.upload`
+- `assistant.query`
+- `audit.read`
+- `conflict.read`
+- `user.read`
+- `user.write`
+
+The frontend keeps the access token in memory and uses an httpOnly refresh-token cookie issued by the backend.
+
+## API Surface
+
+FastAPI owns the application APIs:
+
+- `POST /api/v1/auth/login`
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/refresh`
+- `POST /api/v1/auth/logout`
+- `GET /api/v1/auth/me`
+- `GET /api/v1/assistant/sessions`
+- `POST /api/v1/assistant/sessions`
+- `GET /api/v1/assistant/sessions/{sessionId}/messages`
+- `DELETE /api/v1/assistant/sessions/{sessionId}`
+- `POST /api/v1/assistant/chat`
+- `GET /api/v1/admin/users`
+- `POST /api/v1/admin/users`
+- `PATCH /api/v1/admin/users/{userId}`
+- `DELETE /api/v1/admin/users/{userId}`
+- `GET /api/v1/audit-logs`
+- `GET /api/v1/legislation`
+- `GET /api/v1/legislation/{doc_slug}`
+- `GET /api/v1/regulations`
+- `POST /api/v1/regulations/upload`
+- `GET /api/v1/conflicts`
+- `GET /api/v1/conflicts/graph`
+- `POST /api/v1/conflicts/rebuild`
+- `GET /api/v1/stream/logs`
+
+The Next.js API routes still exist, but only as same-origin transport proxies.
+
+## Conflict Engine
+
+Conflicts are now graph-native. Detection reads NebulaGraph metadata and edges, then persists normalized conflict records into PostgreSQL `analysis.conflicts`.
+
+Implemented conflict families:
+
+- `supersession_overlap`
+- `circular_relation`
+- `contradictory_relation_pair`
+- `version_overlap`
+- `missing_legal_basis_link`
+- `orphan_reference_target`
+- `structural_orphan_version`
+- `duplicate_identity`
+
+## Smoke Tests
+
+Run smoke tests against a running stack:
+
+```bash
+./scripts/smoke-local.sh
+```
+
+Covered flows:
+
+- frontend/backend startup
+- login and `/auth/me`
+- permission rejection
+- legislation listing
+- chat session creation and message persistence
+- audit logging
+- bootstrap and conflict rebuild
+- conflict list and graph endpoints
+
+## Common Operations
+
+Start dev stack:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build -d
+```
+
+Start local-prod stack:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.localprod.yml up --build -d
+```
+
+Stop containers:
 
 ```bash
 docker compose down
 ```
 
-Reset DB volumes:
+Reset local data:
 
 ```bash
 docker compose down -v
-docker compose up --build
 ```
 
----
-
-## Data Pipeline + Graph Ingestion
-
-### 1) Run extraction pipeline
-
-Example single document:
+Rebuild conflicts manually:
 
 ```bash
-cd extracting_data
-python scripts/run_pipeline.py \
-	--slug legislation-3452 \
-	--url "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3452&LegislationType=2&isMod=false"
+docker compose exec -T nGQL python scripts/rebuild_conflicts.py
 ```
-
-Structured output location:
-
-- `extracting_data/data/structured/`
-
-### 2) Ingest into NebulaGraph
-
-From root (or `nGQL` folder):
-
-```bash
-cd nGQL
-python ingest_structured_data.py --max-documents 0
-```
-
-`--max-documents 0` means ingest all available documents.
-
-> Note: if `extracting_data/data/structured/docs/` is empty, ingestion falls back to summaries. This allows basic retrieval but with less rich context.
-
----
-
-## Run Locally (without Docker for app services)
-
-If you want app services on your host while DBs stay in Docker:
-
-### Backend
-
-```bash
-pip install -r requirements.txt
-cd nGQL
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8001
-```
-
-### Frontend
-
-```bash
-cd front_end
-npm install
-npm run dev -- --hostname 0.0.0.0 --port 3000
-```
-
----
-
-## Main API Endpoints
-
-From `nGQL`:
-
-- `GET /health` — service health
-- `POST /api/v1/chat` — legal assistant chat
-- `GET /api/v1/legislation` — list laws from graph
-- `GET /api/v1/legislation/{doc_slug}` — law details + sections
-- `POST /api/v1/regulations/upload` — upload PDF/JSON and process
-- `GET /api/v1/stream/logs` — SSE stream for app + audit logs
-
-Example chat request:
-
-```bash
-curl -X POST http://127.0.0.1:8001/api/v1/chat \
-	-H "Content-Type: application/json" \
-	-d '{
-		"user_id": "00000000-0000-0000-0000-000000000000",
-		"session_id": "11111111-1111-1111-1111-111111111111",
-		"message": "ما هي المتطلبات الأساسية؟",
-		"history": []
-	}'
-```
-
----
-
-## Validation & Testing
-
-### Extraction tests
-
-```bash
-python -m pytest extracting_data/tests -q
-```
-
-### Compose validation
-
-```bash
-docker compose config
-```
-
-### Quick functional smoke
-
-1. Open `http://localhost:3000`
-2. Login using seeded account
-3. Open assistant page and send a message
-4. Confirm chat session/messages persist after refresh
-
----
 
 ## Troubleshooting
 
-### Assistant replies with "لا تتوفر بيانات كافية في قاعدة المعرفة"
+### Assistant returns `لا تتوفر بيانات كافية في قاعدة المعرفة.`
 
-Check in order:
+Your local graph is empty or weakly populated. Run:
 
-1. Ingestion completed (`python ingest_structured_data.py --max-documents 0`).
-2. Nebula services are up (`docker compose ps`).
-3. Backend can reach Nebula (`NEBULA_HOST`, `NEBULA_PORT`, credentials in `.env`).
-4. `GOOGLE_API_KEY` is valid and not quota-exhausted.
+```bash
+./scripts/bootstrap-local.sh sample
+```
 
-### Frontend cannot reach backend
+or:
 
-- In Docker: use `NQGL_CHAT_API_URL=http://nGQL:8001/api/v1/chat`.
-- On host: use `http://127.0.0.1:8001/api/v1/chat`.
+```bash
+./scripts/bootstrap-local.sh full
+```
 
-### Backend startup fails on config imports
+### A teammate's users or graph data are missing locally
 
-- Ensure `requirements.txt` installed (includes `pydantic-settings`).
+That is expected. Each developer has local Docker volumes by default.
 
-### Slow compose startup
+### New month starts and chat writes fail
 
-- Current compose installs dependencies on container startup (`pip install`, `npm ci`).
-- For faster boot, replace runtime install with dedicated Dockerfiles/images.
+That should now be handled automatically by `authz.ensure_chat_partition_for(...)` plus backend startup/schema sync. If it still fails, inspect PostgreSQL logs and rerun bootstrap.
 
----
+### Frontend auth looks logged out after refresh
 
-## Operational Notes
+Check:
 
-- The root compose is configured for development mode (hot reload enabled for backend/frontend).
-- `nGQL` initializes Nebula schema on startup and continues if Nebula is temporarily unavailable.
-- Extraction pipeline architecture details are documented in `extracting_data/ARCHITECTURE.md`.
+- backend `/api/v1/auth/refresh` returns `200`
+- the refresh cookie is present
+- `JWT_SECRET` is set consistently in `.env`
 
----
+## More Detail
 
-## Seeded Accounts (fresh PostgreSQL init)
-
-- Super Admin: `superadmin@regtech.gov.jo` / `SuperAdmin123!`
-- Admin: `admin1@regtech.gov.jo` / `Admin12345!`
-- Viewer: `viewer1@regtech.gov.jo` / `Viewer12345!`
-
+See [`docs/PROJECT_DOCUMENTATION.md`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/docs/PROJECT_DOCUMENTATION.md).

@@ -8,7 +8,7 @@
 
 import dynamic          from "next/dynamic";
 import { useEffect, useState } from "react";
-import { AlertTriangle, Info } from "lucide-react";
+import { Info } from "lucide-react";
 
 import ProtectedRoute   from "@/components/auth/ProtectedRoute";
 import DataTable        from "@/components/ui/DataTable";
@@ -37,6 +37,15 @@ const SEVERITY_COLOR: Record<string, string> = {
 };
 
 const COLUMNS: Column<Record<string, unknown>>[] = [
+  { key: "type", header: "Type", sortable: true },
+  {
+    key: "source", header: "Source",
+    render: (v) => String((v as { titleAr?: string; docSlug?: string } | null)?.titleAr ?? (v as { docSlug?: string } | null)?.docSlug ?? "—"),
+  },
+  {
+    key: "target", header: "Target",
+    render: (v) => String((v as { titleAr?: string; docSlug?: string } | null)?.titleAr ?? (v as { docSlug?: string } | null)?.docSlug ?? "—"),
+  },
   { key: "summary",  header: "Summary",
     render: (v) => <span className="line-clamp-2 text-xs text-slate-600">{String(v)}</span>,
     className: "max-w-xs",
@@ -47,7 +56,7 @@ const COLUMNS: Column<Record<string, unknown>>[] = [
   { key: "status", header: "Status", sortable: true,
     render: (v) => {
       const cls: Record<string, string> = {
-        open: "badge-open", under_review: "badge-review", resolved: "badge-resolved",
+        open: "badge-open", reviewed: "badge-review", resolved: "badge-resolved", ignored: "badge-draft",
       };
       return <span className={`badge ${cls[String(v)] ?? ""}`}>{String(v).replace("_", " ")}</span>;
     },
@@ -96,7 +105,7 @@ export default function ConflictsPage() {
   };
 
   return (
-    <ProtectedRoute requiredPermissions={["regulation.read"]}>
+    <ProtectedRoute requiredPermissions={["conflict.read"]}>
       <div className="space-y-8">
         <div>
           <h1 className="page-title">

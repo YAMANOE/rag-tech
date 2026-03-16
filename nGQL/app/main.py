@@ -6,11 +6,18 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.audit import router as audit_router
+from app.api.auth import router as auth_router
 from app.api.chat import router as chat_router
+from app.api.conflicts import router as conflicts_router
 from app.api.legislation import router as legislation_router
+from app.api.sessions import router as sessions_router
 from app.api.stream import QueueLogHandler, router as stream_router
 from app.api.upload import router as upload_router
+from app.api.users import router as users_router
 from app.core.config import settings
+from app.db.postgres import AsyncSessionLocal
+from app.db.schema_sync import sync_runtime_schema
 from app.nebula.schema_init import init_nebula_schema
 
 logging.basicConfig(level=logging.INFO)
@@ -23,6 +30,11 @@ logging.getLogger().addHandler(_stream_handler)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    async with AsyncSessionLocal() as session:
+        await sync_runtime_schema(session)
+        await session.commit()
+        logger.info("Runtime schema synchronization completed.")
+
     logger.info("Initializing NebulaGraph schema for space '%s'", settings.nebula_space)
     try:
         init_nebula_schema()
@@ -41,19 +53,29 @@ app = FastAPI(title=settings.app_name, lifespan=lifespan)
 # CORS — allow Next.js frontend in dev and Docker
 app.add_middleware(
     CORSMiddleware,  # ty: ignore[invalid-argument-type]
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=settings.allowed_cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+app.include_router(auth_router)
 app.include_router(chat_router)
+app.include_router(sessions_router)
+app.include_router(users_router)
+app.include_router(audit_router)
+app.include_router(conflicts_router)
 app.include_router(upload_router)
 app.include_router(legislation_router)
 app.include_router(stream_router)
 
 
 @app.get("/health")
-async def health() -> dict[str, str]:
-    return {"status": "ok"}
-
+async def health() -> dict[str, object]:
+    return {
+        "status": "ok",
+        "services": {
+            "postgres": "ok",
+            "nebula": "ok",
+        },
+    }

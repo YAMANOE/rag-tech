@@ -28,6 +28,12 @@ class Settings(BaseSettings):
     # ── Application ──────────────────────────────────────────────────────
     app_name: str = Field(default="RegTech nGQL Backend", alias="APP_NAME")
     app_env: str = Field(default="development", alias="APP_ENV")
+    frontend_origin: str = Field(default="http://127.0.0.1:3000", alias="FRONTEND_ORIGIN")
+    cors_allowed_origins: str = Field(
+        default="http://127.0.0.1:3000,http://localhost:3000",
+        alias="CORS_ALLOWED_ORIGINS",
+    )
+    api_internal_origin: str = Field(default="http://nGQL:8001", alias="API_INTERNAL_ORIGIN")
 
     # ── PostgreSQL ───────────────────────────────────────────────────────
     db_host: str = Field(default="127.0.0.1", alias="DB_HOST")
@@ -74,6 +80,23 @@ class Settings(BaseSettings):
         default=5.0, alias="INGESTION_EMBEDDING_MIN_INTERVAL_SECONDS"
     )
 
+    # ── Auth ─────────────────────────────────────────────────────────────
+    jwt_secret: str = Field(default="change-me-local-only", alias="JWT_SECRET")
+    access_token_ttl_seconds: Annotated[int, Field(ge=60)] = Field(
+        default=900, alias="ACCESS_TOKEN_TTL_SECONDS"
+    )
+    refresh_token_ttl_seconds: Annotated[int, Field(ge=300)] = Field(
+        default=604800, alias="REFRESH_TOKEN_TTL_SECONDS"
+    )
+    auth_refresh_cookie_name: str = Field(default="regtech_rt", alias="AUTH_REFRESH_COOKIE_NAME")
+    auth_cookie_secure: bool = Field(default=False, alias="AUTH_COOKIE_SECURE")
+
+    # ── Bootstrap ────────────────────────────────────────────────────────
+    bootstrap_dataset: str = Field(default="sample", alias="BOOTSTRAP_DATASET")
+    bootstrap_max_documents: Annotated[int, Field(ge=0)] = Field(
+        default=0, alias="BOOTSTRAP_MAX_DOCUMENTS"
+    )
+
     # ── Validators ───────────────────────────────────────────────────────
     @field_validator("gemini_model", mode="before")
     @classmethod
@@ -88,6 +111,14 @@ class Settings(BaseSettings):
             f"postgresql+asyncpg://{self.db_user}:{self.db_password}"
             f"@{self.db_host}:{self.db_port}/{self.db_name}"
         )
+
+    @property
+    def allowed_cors_origins(self) -> list[str]:
+        return [
+            origin.strip()
+            for origin in self.cors_allowed_origins.split(",")
+            if origin.strip()
+        ]
 
 
 settings = Settings()

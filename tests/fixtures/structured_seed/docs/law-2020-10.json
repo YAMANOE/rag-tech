@@ -1,0 +1,66 @@
+{
+  "document": {
+    "doc_id": "sample-doc-1",
+    "doc_slug": "law-2020-10",
+    "title_ar": "قانون افتراضي رقم 10 لسنة 2020",
+    "title_en": "Sample Law 10 of 2020",
+    "doc_type": "law",
+    "doc_number": "10",
+    "issue_year": "2020",
+    "publication_date": "2020-01-01",
+    "effective_date": "2020-01-15",
+    "status": "active",
+    "status_normalized": "active",
+    "legal_basis_text": "استنادا الى احكام الدستور",
+    "primary_topic": "labor",
+    "primary_topic_ar": "العمل"
+  },
+  "versions": [
+    {
+      "version_id": "sample-doc-1-v1",
+      "doc_slug": "law-2020-10",
+      "version_number": 1,
+      "version_type": "initial",
+      "effective_from": "2020-01-15",
+      "effective_to": "",
+      "is_current": true,
+      "amendment_doc_id": ""
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "sample-doc-1-v1-s1",
+      "version_id": "sample-doc-1-v1",
+      "doc_slug": "law-2020-10",
+      "section_label": "المادة 1",
+      "normalized_text": "تنظم هذه المادة قواعد العمل الاساسية.",
+      "original_text": "تنظم هذه المادة قواعد العمل الاساسية.",
+      "section_type": "article",
+      "section_number": "1",
+      "parent_section_id": ""
+    }
+  ],
+  "entities": [],
+  "topic_assignments": [
+    {
+      "topic_id": "labor",
+      "topic_name_ar": "العمل",
+      "topic_name_en": "Labor"
+    }
+  ],
+  "entity_roles": [],
+  "relationships": [
+    {
+      "rel_type": "SUPERSEDES",
+      "source_doc_id": "sample-doc-1",
+      "target_doc_id": "sample-doc-2",
+      "target_doc_slug": "law-2020-11"
+    },
+    {
+      "rel_type": "REFERS_TO",
+      "source_doc_id": "sample-doc-1",
+      "target_doc_id": "sample-doc-4",
+      "target_doc_slug": "law-2025-99"
+    }
+  ]
+}

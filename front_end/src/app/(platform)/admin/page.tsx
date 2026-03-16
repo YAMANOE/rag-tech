@@ -5,6 +5,7 @@ import { Shield, ArrowUpCircle } from "lucide-react";
 
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import { useAuth } from "@/contexts/AuthContext";
+import { usePermission } from "@/hooks/usePermission";
 import { api } from "@/lib/api";
 import type { Role } from "@/types/auth";
 
@@ -21,6 +22,7 @@ type UserRow = {
 export default function AdminUsersPage() {
   const { user } = useAuth();
   const isRtl = user?.preferredLang === "ar";
+  const canManageUsers = usePermission("user.write");
 
   const [users, setUsers] = useState<UserRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -89,7 +91,7 @@ export default function AdminUsersPage() {
   }, [filter, search, users]);
 
   return (
-    <ProtectedRoute requiredPermissions={["admin.users.read"]}>
+    <ProtectedRoute requiredPermissions={["user.read"]}>
       <div className="space-y-6">
         <div className="page-heading">
           <div>
@@ -177,14 +179,20 @@ export default function AdminUsersPage() {
                         {entry.lastLogin ? new Date(entry.lastLogin).toLocaleString() : (isRtl ? "لا يوجد" : "Never")}
                       </td>
                       <td className="px-6 py-3">
-                        <button
-                          onClick={() => handlePromote(entry.userId)}
-                          disabled={!isViewerOnly}
-                          className="inline-flex items-center gap-1 rounded-md border border-brand-200 px-2 py-1 text-xs text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40"
-                        >
-                          <ArrowUpCircle className="h-3.5 w-3.5" />
-                          {isRtl ? "ترقية إلى مسؤول" : "Promote to Admin"}
-                        </button>
+                        {canManageUsers ? (
+                          <button
+                            onClick={() => handlePromote(entry.userId)}
+                            disabled={!isViewerOnly}
+                            className="inline-flex items-center gap-1 rounded-md border border-brand-200 px-2 py-1 text-xs text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40"
+                          >
+                            <ArrowUpCircle className="h-3.5 w-3.5" />
+                            {isRtl ? "ترقية إلى مسؤول" : "Promote to Admin"}
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400">
+                            {isRtl ? "قراءة فقط" : "Read only"}
+                          </span>
+                        )}
                       </td>
                     </tr>
                   );

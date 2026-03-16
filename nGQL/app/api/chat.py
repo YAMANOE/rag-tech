@@ -59,6 +59,75 @@ def _generate_title(message: str) -> str:
     return title[:80] if title else "محادثة قانونية"
 
 
+async def execute_chat_request(
+    db: AsyncSession,
+    *,
+    user_id: str,
+    session_id: str,
+    message: str,
+    request_history: list[dict[str, Any]],
+) -> dict[str, object]:
+    has_permission = await has_chatbot_query_permission(db, user_id)
+    if not has_permission:
+        await log_audit(
+            db,
+            user_id=user_id,
+            action_code="assistant.query",
+            entity_type="assistant",
+            entity_id=session_id,
+            outcome="denied",
+            reason="Missing assistant.query permission",
+            details={"source": "assistant-api"},
+        )
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
+
+    db_history = await get_session_messages(db, session_id, user_id)
+    combined_history = db_history + request_history
+    agent_result = await legal_agent.run(
+        message,
+        combined_history,
+        str(user_id),
+        str(session_id),
+    )
+
+    reply = str(agent_result.get("reply", ""))
+    sources_raw = agent_result.get("sources", [])
+    sources = [str(item) for item in sources_raw] if isinstance(sources_raw, list) else []
+
+    user_message_row, assistant_message_row = await append_chat_exchange(
+        db,
+        session_id=session_id,
+        user_id=user_id,
+        user_message=message,
+        ai_reply=reply,
+        sources=sources,
+    )
+
+    current_title = await get_session_title(db, session_id) or ""
+    if not current_title.strip():
+        new_title = _generate_title(message)
+        await update_session_title(db, session_id, new_title)
+        current_title = new_title
+
+    await log_audit(
+        db,
+        user_id=user_id,
+        action_code="assistant.query",
+        entity_type="assistant",
+        entity_id=session_id,
+        outcome="success",
+        details={"source": "assistant-api", "sources": sources},
+    )
+
+    return {
+        "reply": reply,
+        "sources": sources,
+        "session_title": current_title,
+        "userMessage": user_message_row,
+        "assistantMessage": assistant_message_row,
+    }
+
+
 @router.post("/chat", response_model=ChatResponse)
 async def chat_endpoint(
     payload: ChatRequest,
@@ -70,58 +139,27 @@ async def chat_endpoint(
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="user_id/session_id must be valid UUID") from exc
 
-    has_permission = await has_chatbot_query_permission(db, user_id)
-    if not has_permission:
-        await log_audit(
-            db,
-            user_id=user_id,
-            session_id=session_id,
-            outcome="denied",
-            reason="Missing chatbot.query permission",
-        )
-        await db.commit()
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
-
     try:
-        db_history = await get_session_messages(db, session_id, user_id)
         request_history = [
             {"role": str(item.get("role", "user")), "content": str(item.get("content", ""))}
             for item in payload.history
             if isinstance(item, dict)
         ]
-
-        combined_history = db_history + request_history
-        agent_result = await legal_agent.run(
-            payload.message,
-            combined_history,
-            str(user_id),
-            str(session_id),
-        )
-
-        reply = str(agent_result.get("reply", ""))
-        sources_raw = agent_result.get("sources", [])
-        sources = [str(item) for item in sources_raw] if isinstance(sources_raw, list) else []
-
-        await append_chat_exchange(
+        result = await execute_chat_request(
             db,
-            session_id=session_id,
             user_id=user_id,
-            user_message=payload.message,
-            ai_reply=reply,
+            session_id=session_id,
+            message=payload.message,
+            request_history=request_history,
         )
-
-        # Auto-name the conversation from the first user message
-        current_title = await get_session_title(db, session_id) or ""
-        if not current_title.strip():
-            new_title = _generate_title(payload.message)
-            await update_session_title(db, session_id, new_title)
-            current_title = new_title
-
-        await log_audit(db, user_id=user_id, session_id=session_id, outcome="success")
         await db.commit()
-
-        return ChatResponse(reply=reply, sources=sources, session_title=current_title)
+        return ChatResponse(
+            reply=str(result["reply"]),
+            sources=[str(source) for source in result["sources"]],
+            session_title=str(result["session_title"]),
+        )
     except HTTPException:
+        await db.rollback()
         raise
     except RuntimeError as exc:
         await db.rollback()

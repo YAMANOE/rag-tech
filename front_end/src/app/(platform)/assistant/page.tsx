@@ -240,7 +240,7 @@ export default function AssistantPage() {
 
   if (bootLoading) {
     return (
-      <ProtectedRoute requiredPermissions={["assistant.use"]}>
+      <ProtectedRoute requiredPermissions={["assistant.query"]}>
         <div className="flex h-[calc(100vh-4rem-3rem)] items-center justify-center rounded-xl border border-border bg-surface shadow-card">
           <Loader2 className="h-8 w-8 animate-spin text-brand-700" />
         </div>
@@ -249,7 +249,7 @@ export default function AssistantPage() {
   }
 
   return (
-    <ProtectedRoute requiredPermissions={["assistant.use"]}>
+    <ProtectedRoute requiredPermissions={["assistant.query"]}>
       <div className="flex h-[calc(100vh-4rem-3rem)] gap-4 overflow-hidden">
         <ChatHistorySidebar
           activeId={activeSessionId}

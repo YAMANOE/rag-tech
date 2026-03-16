@@ -7,13 +7,13 @@ ON CONFLICT (role_code) DO NOTHING;
 
 INSERT INTO authz.permissions (permission_code, description, resource_type, action_type)
 VALUES
+    ('regulation.read', 'View legislation metadata and details.', 'regulation', 'read'),
     ('regulation.upload', 'Upload new regulation source documents and parsed content.', 'regulation', 'create'),
-    ('regulation.metadata.update', 'Edit regulation metadata and classification fields.', 'metadata', 'update'),
-    ('regulation.version.approve', 'Approve regulation versions for publication in the system.', 'regulation_version', 'approve'),
-    ('conflict.dashboard.read', 'View detected conflicts and conflict dashboard analytics.', 'conflict', 'read'),
-    ('chatbot.query', 'Use the Arabic-capable regulatory chatbot in read-only mode.', 'chatbot', 'query'),
+    ('assistant.query', 'Use the Arabic-capable regulatory chatbot in read-only mode.', 'chatbot', 'query'),
     ('audit.read', 'View audit log records and trace system actions.', 'audit', 'read'),
-    ('user.manage_roles', 'Assign or revoke user roles.', 'user', 'assign')
+    ('conflict.read', 'View detected conflicts and conflict dashboard analytics.', 'conflict', 'read'),
+    ('user.read', 'Read user directory and role assignments.', 'user', 'read'),
+    ('user.write', 'Create, update, and delete users and role assignments.', 'user', 'manage')
 ON CONFLICT (permission_code) DO NOTHING;
 
 INSERT INTO authz.role_permissions (role_id, permission_id)
@@ -26,20 +26,20 @@ JOIN authz.permissions p
     OR (
         r.role_code = 'admin'
         AND p.permission_code IN (
+            'regulation.read',
             'regulation.upload',
-            'regulation.metadata.update',
-            'regulation.version.approve',
-            'conflict.dashboard.read',
-            'chatbot.query',
+            'assistant.query',
             'audit.read',
-            'user.manage_roles'
+            'conflict.read',
+            'user.read'
         )
     )
     OR (
         r.role_code = 'viewer'
         AND p.permission_code IN (
-            'conflict.dashboard.read',
-            'chatbot.query'
+            'regulation.read',
+            'assistant.query',
+            'conflict.read'
         )
     )
 ON CONFLICT (role_id, permission_id) DO NOTHING;

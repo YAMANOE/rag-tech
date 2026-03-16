@@ -68,14 +68,14 @@ const NAV_ITEMS: {
     labelAr:     "المساعد الذكي",
     labelEn:     "AI Assistant",
     icon:        Bot,
-    permissions: ["assistant.use"],
+    permissions: ["assistant.query"],
   },
   {
     href:        "/admin",
     labelAr:     "لوحة إدارة المستخدمين",
     labelEn:     "Admin Panel",
     icon:        Users,
-    permissions: ["admin.users.read"],
+    permissions: ["user.read"],
   },
   {
     // Requires `audit.read` — granted to admins/reviewers, hidden for viewers
@@ -86,12 +86,12 @@ const NAV_ITEMS: {
     permissions: ["audit.read"],
   },
   {
-    // Super Admin only — requires admin.users.write
+    // Super Admin only — requires user.write
     href:        "/admin/manage-users",
     labelAr:     "إدارة المسؤولين",
     labelEn:     "Admin Management",
     icon:        Users,
-    permissions: ["admin.users.write"],
+    permissions: ["user.write"],
   },
 ];
 

@@ -64,7 +64,7 @@ export default function LegislationViewer({
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data: DocumentDetail = await res.json();
         setDetail(data);
-      } catch (err) {
+      } catch {
         setError(isRtl ? "تعذّر تحميل بيانات القانون." : "Failed to load document data.");
       } finally {
         setLoading(false);

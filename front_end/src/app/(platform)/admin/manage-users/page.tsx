@@ -45,7 +45,7 @@ function AccessDenied() {
 
 export default function ManageUsersPage() {
   return (
-    <ProtectedRoute requiredPermissions={["admin.users.write"]} fallback={<AccessDenied />}>
+    <ProtectedRoute requiredPermissions={["user.write"]} fallback={<AccessDenied />}>
       <ManageUsersContent />
     </ProtectedRoute>
   );

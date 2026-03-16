@@ -17,7 +17,6 @@ import axios, {
   type AxiosRequestConfig,
   type InternalAxiosRequestConfig,
 } from "axios";
-import Cookies from "js-cookie";
 
 // ─── Base URL ─────────────────────────────────────────────────────────────────
 
@@ -110,36 +109,17 @@ apiClient.interceptors.response.use(
     originalRequest._retry = true;
     isRefreshing = true;
 
-    const refreshToken = Cookies.get("jpip_rt");
-
-    if (!refreshToken) {
-      // No refresh token → force logout
-      redirectToLogin();
-      return Promise.reject(error);
-    }
-
     try {
       const { data } = await authApi.post<{
         accessToken: string;
-        refreshToken: string;
         expiresIn: number;
-      }>("/auth/refresh", { refreshToken });
+      }>("/auth/refresh");
 
       // Update the in-memory token
       if (typeof window !== "undefined") {
         (window as Window & { __jpip_token?: string | null }).__jpip_token =
           data.accessToken;
       }
-      Cookies.set("jpip_at", data.accessToken, {
-        expires:  new Date(Date.now() + data.expiresIn * 1000),
-        secure:   process.env.NODE_ENV === "production",
-        sameSite: "strict",
-      });
-      Cookies.set("jpip_rt", data.refreshToken, {
-        expires:  7,
-        secure:   process.env.NODE_ENV === "production",
-        sameSite: "strict",
-      });
 
       processQueue(null, data.accessToken);
 
@@ -177,8 +157,7 @@ export const api = {
     register: (body: { fullName: string; email: string; password: string }) =>
       authApi.post("/auth/register", body),
     logout:  () => authApi.post("/auth/logout"),
-    refresh: (refreshToken: string) =>
-      authApi.post("/auth/refresh", { refreshToken }),
+    refresh: () => authApi.post("/auth/refresh"),
     me:      () => apiClient.get("/auth/me"),
   },
 
@@ -207,6 +186,7 @@ export const api = {
       apiClient.get("/conflicts", { params }),
     getById: (id: string) => apiClient.get(`/conflicts/${id}`),
     graph:   () => apiClient.get("/conflicts/graph"),
+    rebuild: () => apiClient.post("/conflicts/rebuild"),
     resolve: (id: string, body: { resolution: string }) =>
       apiClient.patch(`/conflicts/${id}/resolve`, body),
   },

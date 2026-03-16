@@ -1,5 +1,8 @@
-import { ok } from "@/server/http";
+import { NextRequest } from "next/server";
 
-export async function POST() {
-  return ok({ success: true });
+import { proxyRequest } from "@/server/proxy";
+
+
+export async function POST(request: NextRequest) {
+  return proxyRequest(request, "/api/v1/auth/logout");
 }

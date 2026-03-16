@@ -16,7 +16,7 @@ export interface Column<T> {
   className?: string;
 }
 
-interface DataTableProps<T extends Record<string, unknown>> {
+interface DataTableProps<T extends object> {
   columns:    Column<T>[];
   data:       T[];
   rowKey:     keyof T;
@@ -25,7 +25,7 @@ interface DataTableProps<T extends Record<string, unknown>> {
   onRowClick?: (row: T) => void;
 }
 
-export default function DataTable<T extends Record<string, unknown>>({
+export default function DataTable<T extends object>({
   columns,
   data,
   rowKey,
@@ -41,8 +41,8 @@ export default function DataTable<T extends Record<string, unknown>>({
 
   const sorted = [...data].sort((a, b) => {
     if (!sortKey) return 0;
-    const av = a[sortKey] ?? "";
-    const bv = b[sortKey] ?? "";
+    const av = (a as Record<string, unknown>)[sortKey] ?? "";
+    const bv = (b as Record<string, unknown>)[sortKey] ?? "";
     const cmp = String(av).localeCompare(String(bv), undefined, { numeric: true });
     return sortDir === "asc" ? cmp : -cmp;
   });
@@ -106,7 +106,7 @@ export default function DataTable<T extends Record<string, unknown>>({
             ) : (
               paginated.map((row) => (
                 <tr
-                  key={String(row[rowKey])}
+                  key={String((row as Record<string, unknown>)[String(rowKey)])}
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
                   className={cn(
                     "transition-colors hover:bg-surface-subtle",
@@ -114,7 +114,7 @@ export default function DataTable<T extends Record<string, unknown>>({
                   )}
                 >
                   {columns.map((col) => {
-                    const rawVal = row[String(col.key)];
+                    const rawVal = (row as Record<string, unknown>)[String(col.key)];
                     return (
                       <td
                         key={String(col.key)}

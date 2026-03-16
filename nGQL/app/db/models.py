@@ -18,9 +18,12 @@ class User(Base):
 
     user_id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True)
     email: Mapped[str] = mapped_column(String(255), nullable=False)
+    password_hash: Mapped[str | None] = mapped_column(Text, nullable=True)
     full_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     is_deleted: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    created_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class Role(Base):
@@ -100,3 +103,59 @@ class AuditLog(Base):
     event_timestamp: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
+
+
+class RefreshToken(Base):
+    __tablename__ = "refresh_tokens"
+    __table_args__ = {"schema": "authz"}
+
+    token_id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True)
+    user_id: Mapped[str] = mapped_column(UUID(as_uuid=False), ForeignKey("authz.users.user_id"), nullable=False)
+    token_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    created_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    rotated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class ConflictRecord(Base):
+    __tablename__ = "conflicts"
+    __table_args__ = {"schema": "analysis"}
+
+    conflict_id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True)
+    conflict_key: Mapped[str] = mapped_column(Text, nullable=False)
+    conflict_type: Mapped[str] = mapped_column(Text, nullable=False)
+    severity: Mapped[str] = mapped_column(String(20), nullable=False)
+    score: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="open")
+    source_doc_id: Mapped[str] = mapped_column(Text, nullable=False)
+    source_doc_slug: Mapped[str] = mapped_column(Text, nullable=False)
+    source_title_ar: Mapped[str | None] = mapped_column(Text, nullable=True)
+    target_doc_id: Mapped[str | None] = mapped_column(Text, nullable=True)
+    target_doc_slug: Mapped[str | None] = mapped_column(Text, nullable=True)
+    target_title_ar: Mapped[str | None] = mapped_column(Text, nullable=True)
+    source_version_id: Mapped[str | None] = mapped_column(Text, nullable=True)
+    target_version_id: Mapped[str | None] = mapped_column(Text, nullable=True)
+    source_section_id: Mapped[str | None] = mapped_column(Text, nullable=True)
+    target_section_id: Mapped[str | None] = mapped_column(Text, nullable=True)
+    summary: Mapped[str] = mapped_column(Text, nullable=False)
+    evidence: Mapped[list | dict] = mapped_column(JSONB, nullable=False, default=list)
+    detector_version: Mapped[str] = mapped_column(Text, nullable=False)
+    detected_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class ConflictRun(Base):
+    __tablename__ = "conflict_runs"
+    __table_args__ = {"schema": "analysis"}
+
+    run_id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True)
+    detector_version: Mapped[str] = mapped_column(Text, nullable=False)
+    scope: Mapped[str] = mapped_column(Text, nullable=False)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    status: Mapped[str] = mapped_column(Text, nullable=False)
+    documents_scanned: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    conflicts_found: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    notes: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)

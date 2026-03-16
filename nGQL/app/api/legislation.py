@@ -2,9 +2,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.db.postgres import get_db_session
 from app.nebula.retrieval import get_document_sections, list_all_documents
 
 router = APIRouter(prefix="/api/v1", tags=["legislation"])
@@ -31,6 +34,17 @@ class DocumentListItem(BaseModel):
     title_en: str
 
 
+class RegulationListItem(BaseModel):
+    id: str
+    docSlug: str
+    titleAr: str
+    titleEn: str
+    status: str
+    category: str
+    publishedAt: str
+    conflictCount: int
+
+
 @router.get("/legislation", response_model=list[DocumentListItem])
 async def list_legislation() -> list[dict[str, Any]]:
     """List all legislation documents from NebulaGraph."""
@@ -50,6 +64,63 @@ async def list_legislation() -> list[dict[str, Any]]:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=f"Failed to fetch legislation list: {exc}",
+        ) from exc
+
+
+@router.get("/regulations")
+async def list_regulations(
+    db: AsyncSession = Depends(get_db_session),
+) -> dict[str, Any]:
+    try:
+        docs = await list_all_documents()
+        conflict_counts_result = await db.execute(
+            text(
+                """
+                SELECT doc_slug, COUNT(*)::int AS total
+                FROM (
+                  SELECT source_doc_slug AS doc_slug FROM analysis.conflicts WHERE status IN ('open', 'reviewed')
+                  UNION ALL
+                  SELECT target_doc_slug AS doc_slug FROM analysis.conflicts WHERE status IN ('open', 'reviewed') AND target_doc_slug IS NOT NULL
+                ) items
+                GROUP BY doc_slug
+                """
+            )
+        )
+        conflict_counts = {
+            str(row.doc_slug): int(row.total)
+            for row in conflict_counts_result.mappings().all()
+            if row.doc_slug
+        }
+        items = []
+        for doc in docs:
+            status_value = str(doc.get("status_normalized", "") or "active").lower()
+            if "repeal" in status_value:
+                ui_status = "repealed"
+            elif "supersed" in status_value or "amend" in status_value:
+                ui_status = "superseded"
+            elif "draft" in status_value:
+                ui_status = "draft"
+            else:
+                ui_status = "active"
+
+            items.append(
+                {
+                    "id": str(doc.get("doc_slug", "")),
+                    "docSlug": str(doc.get("doc_slug", "")),
+                    "titleAr": str(doc.get("title_ar", "")),
+                    "titleEn": str(doc.get("title_en", "") or doc.get("title_ar", "")),
+                    "status": ui_status,
+                    "category": str(doc.get("primary_topic_ar", "") or doc.get("doc_type", "") or "General"),
+                    "publishedAt": str(doc.get("publication_date", "") or ""),
+                    "conflictCount": int(conflict_counts.get(str(doc.get("doc_slug", "")), 0)),
+                }
+            )
+        items.sort(key=lambda item: str(item["publishedAt"]), reverse=True)
+        return {"items": items, "total": len(items)}
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Failed to fetch regulations list: {exc}",
         ) from exc
 
 

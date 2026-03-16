@@ -17,11 +17,49 @@ def _commands() -> list[str]:
 
     return [
         "CREATE SPACE IF NOT EXISTS regtech(partition_num=10, replica_factor=1, vid_type=fixed_string(64));",
-        "CREATE TAG IF NOT EXISTS Document(doc_id string, doc_slug string, title_ar string, title_en string);",
-        "CREATE TAG IF NOT EXISTS Version(version_id string, version_label string, issue_date string);",
-        f"CREATE TAG IF NOT EXISTS Section(section_id string, doc_slug string, section_label string, normalized_text string, raw_text string, embedding FIXED_STRING({max(dim * 8, 2048)}));",
+        (
+            "CREATE TAG IF NOT EXISTS Document("
+            "doc_id string, doc_slug string, title_ar string, title_en string, "
+            "doc_type string, doc_number string, issue_year string, "
+            "publication_date string, effective_date string, status string, status_normalized string, "
+            "legal_basis_text string, primary_topic string, primary_topic_ar string"
+            ");"
+        ),
+        (
+            "CREATE TAG IF NOT EXISTS Version("
+            "version_id string, version_label string, issue_date string, doc_slug string, "
+            "version_number string, version_type string, effective_from string, effective_to string, "
+            "is_current string, amendment_doc_id string"
+            ");"
+        ),
+        (
+            f"CREATE TAG IF NOT EXISTS Section(section_id string, doc_slug string, section_label string, "
+            f"normalized_text string, raw_text string, version_id string, section_type string, "
+            f"section_number string, parent_section_id string, embedding FIXED_STRING({max(dim * 8, 2048)}));"
+        ),
         "ALTER TAG Section ADD (doc_slug string);",
         "ALTER TAG Section ADD (normalized_text string);",
+        "ALTER TAG Document ADD (doc_type string);",
+        "ALTER TAG Document ADD (doc_number string);",
+        "ALTER TAG Document ADD (issue_year string);",
+        "ALTER TAG Document ADD (publication_date string);",
+        "ALTER TAG Document ADD (effective_date string);",
+        "ALTER TAG Document ADD (status string);",
+        "ALTER TAG Document ADD (status_normalized string);",
+        "ALTER TAG Document ADD (legal_basis_text string);",
+        "ALTER TAG Document ADD (primary_topic string);",
+        "ALTER TAG Document ADD (primary_topic_ar string);",
+        "ALTER TAG Version ADD (doc_slug string);",
+        "ALTER TAG Version ADD (version_number string);",
+        "ALTER TAG Version ADD (version_type string);",
+        "ALTER TAG Version ADD (effective_from string);",
+        "ALTER TAG Version ADD (effective_to string);",
+        "ALTER TAG Version ADD (is_current string);",
+        "ALTER TAG Version ADD (amendment_doc_id string);",
+        "ALTER TAG Section ADD (version_id string);",
+        "ALTER TAG Section ADD (section_type string);",
+        "ALTER TAG Section ADD (section_number string);",
+        "ALTER TAG Section ADD (parent_section_id string);",
         "CREATE TAG IF NOT EXISTS Entity(entity_id string, name_ar string, entity_type string);",
         "CREATE TAG IF NOT EXISTS Topic(topic_id string, name_ar string, name_en string);",
         "CREATE EDGE IF NOT EXISTS HAS_VERSION(created_at string);",

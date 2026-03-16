@@ -144,6 +144,19 @@ CREATE TABLE authz.password_reset_tokens (
     CONSTRAINT uq_password_reset_token_hash UNIQUE (token_hash)
 );
 
+CREATE TABLE authz.refresh_tokens (
+    token_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL,
+    token_hash TEXT NOT NULL,
+    expires_at TIMESTAMPTZ NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    last_used_at TIMESTAMPTZ,
+    rotated_at TIMESTAMPTZ,
+    revoked_at TIMESTAMPTZ,
+    CONSTRAINT fk_refresh_tokens_user FOREIGN KEY (user_id) REFERENCES authz.users(user_id) ON DELETE CASCADE,
+    CONSTRAINT uq_refresh_tokens_hash UNIQUE (token_hash)
+);
+
 ALTER TABLE authz.users
     ADD CONSTRAINT fk_users_created_by FOREIGN KEY (created_by) REFERENCES authz.users(user_id),
     ADD CONSTRAINT fk_users_updated_by FOREIGN KEY (updated_by) REFERENCES authz.users(user_id),
@@ -205,3 +218,7 @@ CREATE INDEX idx_audit_logs_details_gin
 
 CREATE INDEX idx_password_reset_user_expires
     ON authz.password_reset_tokens (user_id, expires_at);
+
+CREATE INDEX idx_refresh_tokens_user_active
+    ON authz.refresh_tokens (user_id, expires_at)
+    WHERE revoked_at IS NULL;

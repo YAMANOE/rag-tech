@@ -1,0 +1,63 @@
+{
+  "document": {
+    "doc_id": "sample-doc-3",
+    "doc_slug": "law-2020-10-duplicate",
+    "title_ar": "قانون افتراضي مكرر رقم 10 لسنة 2020",
+    "title_en": "Duplicate Sample Law 10 of 2020",
+    "doc_type": "law",
+    "doc_number": "10",
+    "issue_year": "2020",
+    "publication_date": "2020-03-01",
+    "effective_date": "2020-03-10",
+    "status": "active",
+    "status_normalized": "active",
+    "legal_basis_text": "",
+    "primary_topic": "labor",
+    "primary_topic_ar": "العمل"
+  },
+  "versions": [
+    {
+      "version_id": "sample-doc-3-v1",
+      "doc_slug": "law-2020-10-duplicate",
+      "version_number": 1,
+      "version_type": "initial",
+      "effective_from": "2020-03-10",
+      "effective_to": "2020-12-31",
+      "is_current": true,
+      "amendment_doc_id": ""
+    },
+    {
+      "version_id": "sample-doc-3-v2",
+      "doc_slug": "law-2020-10-duplicate",
+      "version_number": 2,
+      "version_type": "amendment",
+      "effective_from": "2020-06-01",
+      "effective_to": "",
+      "is_current": true,
+      "amendment_doc_id": "sample-doc-2"
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "sample-doc-3-v1-s1",
+      "version_id": "sample-doc-3-v1",
+      "doc_slug": "law-2020-10-duplicate",
+      "section_label": "المادة 1",
+      "normalized_text": "نص تشريعي تجريبي لاختبار التنازع بين النسخ.",
+      "original_text": "نص تشريعي تجريبي لاختبار التنازع بين النسخ.",
+      "section_type": "article",
+      "section_number": "1",
+      "parent_section_id": ""
+    }
+  ],
+  "entities": [],
+  "topic_assignments": [
+    {
+      "topic_id": "labor",
+      "topic_name_ar": "العمل",
+      "topic_name_en": "Labor"
+    }
+  ],
+  "entity_roles": [],
+  "relationships": []
+}

@@ -23,7 +23,7 @@ import { api } from "@/lib/api";
 import type { AuditLog } from "@/types/api";
 import { cn } from "@/lib/utils";
 
-const COLUMNS: Column<any>[] = [
+const COLUMNS: Column<AuditLog>[] = [
   { key: "actorEmail",  header: "Actor Email", sortable: true,
     render: (v) => <span className="font-mono text-xs text-slate-700">{String(v)}</span>,
   },
@@ -250,7 +250,7 @@ export default function AuditLogsPage() {
                   {isRtl ? "جارٍ تحميل سجلات التدقيق..." : "Loading historical trail..."}
                 </div>
               ) : (
-                <DataTable columns={COLUMNS} data={filtered as any} rowKey="id" pageSize={10} />
+                <DataTable columns={COLUMNS} data={filtered} rowKey="id" pageSize={10} />
               )}
             </div>
           </div>

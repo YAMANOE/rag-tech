@@ -54,11 +54,24 @@ COMMENT ON COLUMN authz.chat_messages.user_id IS 'Owning user for the message re
 COMMENT ON COLUMN authz.chat_messages.related_audit_log_id IS 'Optional link to an audit event when a message or response is relevant to a traceable workflow.';
 COMMENT ON COLUMN authz.chat_messages.created_at IS 'Partition key. Time-based partitioning is essential for long-term performance, backup efficiency, and controlled archival of old chat history.';
 
-CREATE TABLE authz.chat_messages_2026_03
-    PARTITION OF authz.chat_messages
-    FOR VALUES FROM ('2026-03-01 00:00:00+00') TO ('2026-04-01 00:00:00+00');
-
-COMMENT ON TABLE authz.chat_messages_2026_03 IS 'Initial monthly partition for March 2026. Create future monthly partitions ahead of time or automate with pg_partman.';
+CREATE OR REPLACE FUNCTION authz.ensure_chat_partition_for(target_ts timestamptz)
+RETURNS void
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    month_start timestamptz := date_trunc('month', target_ts AT TIME ZONE 'UTC') AT TIME ZONE 'UTC';
+    month_end timestamptz := month_start + interval '1 month';
+    part_name text := format('chat_messages_%s', to_char(month_start, 'YYYY_MM'));
+BEGIN
+    PERFORM pg_advisory_xact_lock(hashtext('authz.' || part_name));
+    EXECUTE format(
+        'CREATE TABLE IF NOT EXISTS authz.%I PARTITION OF authz.chat_messages FOR VALUES FROM (%L) TO (%L)',
+        part_name,
+        month_start,
+        month_end
+    );
+END;
+$$;
 
 CREATE OR REPLACE FUNCTION authz.sync_chat_session_activity()
 RETURNS TRIGGER
@@ -105,3 +118,6 @@ CREATE INDEX idx_chat_messages_related_audit_log
 
 COMMENT ON INDEX authz.idx_chat_sessions_user_last_activity IS 'Supports listing a user''s sessions sorted by most recent activity.';
 COMMENT ON INDEX authz.idx_chat_messages_session_created_at IS 'Supports ordered history loading for one chat session for RAG context and UI display.';
+
+SELECT authz.ensure_chat_partition_for(NOW());
+SELECT authz.ensure_chat_partition_for(NOW() + interval '1 month');

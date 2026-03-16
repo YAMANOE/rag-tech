@@ -5,22 +5,13 @@
  * Format: <resource>.<sub-resource>.<action>
  */
 export type Permission =
-  // Legislation
   | "regulation.read"
   | "regulation.upload"
-  | "regulation.delete"
-  // AI Assistant
-  | "assistant.use"
-  // Admin – users
-  | "admin.users.read"
-  | "admin.users.write"
-  | "admin.users.create"
-  | "admin.users.delete"
-  // Admin – roles
-  | "admin.roles.read"
-  | "admin.roles.write"
-  // Audit logs
-  | "audit.read";
+  | "assistant.query"
+  | "audit.read"
+  | "conflict.read"
+  | "user.read"
+  | "user.write";
 
 export type Role = "super_admin" | "admin" | "viewer";
 
@@ -49,7 +40,6 @@ export interface LoginCredentials {
 
 export interface AuthTokenResponse {
   accessToken:  string;
-  refreshToken: string;
   expiresIn:    number;
   user:         CurrentUser;
 }

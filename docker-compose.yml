@@ -1,23 +1,87 @@
 services:
   nGQL:
-    image: ghcr.io/astral-sh/uv:python3.11-bookworm-slim
-    container_name: regtech-ngql
-    working_dir: /app/nGQL
+    image: regtech/backend:${IMAGE_TAG:-local}
+    restart: unless-stopped
     env_file:
       - ./.env
     environment:
       DB_HOST: postgres
+      DB_PORT: 5432
       NEBULA_HOST: nebula-graphd
-      PYTHONUNBUFFERED: "1"
-    command: >
-      sh -lc "uv venv /opt/venv &&
-      uv pip install --python /opt/venv/bin/python -r /app/requirements.txt &&
-      /opt/venv/bin/uvicorn app.main:app --reload --host 0.0.0.0 --port 8001"
-    ports:
-      - "8001:8001"
-    volumes:
-      - ./:/app
-      - uv_cache:/root/.cache/uv
+      NEBULA_PORT: 9669
+      NEBULA_STORAGED_HOST: nebula-storaged
+      NEBULA_STORAGED_PORT: 9779
+      FRONTEND_ORIGIN: http://127.0.0.1:${FRONTEND_PORT:-3000}
+      CORS_ALLOWED_ORIGINS: http://127.0.0.1:${FRONTEND_PORT:-3000},http://localhost:${FRONTEND_PORT:-3000}
+      API_INTERNAL_ORIGIN: http://nGQL:8001
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nebula-metad:
+        condition: service_started
+      nebula-storaged:
+        condition: service_started
+      nebula-graphd:
+        condition: service_started
+    networks:
+      - nebula-net
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  front_end:
+    image: regtech/frontend:${IMAGE_TAG:-local}
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      NEXT_PUBLIC_API_URL: /api/v1
+      API_INTERNAL_ORIGIN: http://nGQL:8001
+      NQGL_CHAT_API_URL: http://nGQL:8001/api/v1/chat
+    depends_on:
+      nGQL:
+        condition: service_healthy
+    networks:
+      - nebula-net
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"fetch('http://' + process.env.HOSTNAME + ':3000/login').then((r)=>process.exit(r.ok ? 0 : 1)).catch(()=>process.exit(1))\"",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  bootstrap:
+    image: regtech/backend:${IMAGE_TAG:-local}
+    profiles: ["bootstrap"]
+    env_file:
+      - ./.env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      NEBULA_HOST: nebula-graphd
+      NEBULA_PORT: 9669
+      NEBULA_STORAGED_HOST: nebula-storaged
+      NEBULA_STORAGED_PORT: 9779
+    command:
+      - python
+      - scripts/bootstrap_local_data.py
+      - --dataset
+      - ${BOOTSTRAP_DATASET:-sample}
+      - --max-documents
+      - ${BOOTSTRAP_MAX_DOCUMENTS:-0}
     depends_on:
       postgres:
         condition: service_healthy
@@ -26,31 +90,8 @@ services:
     networks:
       - nebula-net
 
-  front_end:
-    image: node:20-alpine
-    container_name: regtech-frontend
-    working_dir: /app/front_end
-    env_file:
-      - ./.env
-    environment:
-      NQGL_CHAT_API_URL: http://nGQL:8001/api/v1/chat
-      NEXT_PUBLIC_API_URL: /api/v1
-      CHOKIDAR_USEPOLLING: "true"
-    command: sh -lc "npm ci && npm run dev -- --hostname 0.0.0.0 --port 3000"
-    ports:
-      - "3000:3000"
-    volumes:
-      - ./:/app
-      - frontend_node_modules:/app/front_end/node_modules
-    depends_on:
-      nGQL:
-        condition: service_started
-    networks:
-      - nebula-net
-
   postgres:
     image: ${POSTGRES_IMAGE:-postgres:16}
-    container_name: ${POSTGRES_CONTAINER_NAME:-regtech-postgres}
     restart: ${POSTGRES_RESTART_POLICY:-unless-stopped}
     env_file:
       - ./.env
@@ -71,10 +112,11 @@ services:
       timeout: 5s
       retries: 8
       start_period: 15s
+    networks:
+      - nebula-net
 
   nebula-metad:
     image: vesoft/nebula-metad:v3.8.0
-    container_name: nebula-metad
     command:
       - --meta_server_addrs=nebula-metad:9559
       - --local_ip=nebula-metad
@@ -91,7 +133,6 @@ services:
 
   nebula-storaged:
     image: vesoft/nebula-storaged:v3.8.0
-    container_name: nebula-storaged
     depends_on:
       - nebula-metad
     command:
@@ -110,7 +151,6 @@ services:
 
   nebula-graphd:
     image: vesoft/nebula-graphd:v3.8.0
-    container_name: nebula-graphd
     depends_on:
       - nebula-metad
       - nebula-storaged
@@ -134,4 +174,3 @@ volumes:
   nebula_metad_data:
   nebula_storaged_data:
   frontend_node_modules:
-  uv_cache:
