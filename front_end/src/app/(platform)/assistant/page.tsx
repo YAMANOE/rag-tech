@@ -92,9 +92,7 @@ export default function AssistantPage() {
   }, []);
 
   const createSession = useCallback(async () => {
-    const { data } = await api.assistant.createSession({
-      title: isRtl ? "استفسار جديد" : "New inquiry",
-    });
+    const { data } = await api.assistant.createSession();
 
     const sessionId = data.sessionId as string;
     setActiveSessionId(sessionId);
@@ -109,7 +107,7 @@ export default function AssistantPage() {
 
     await loadSessions();
     return sessionId;
-  }, [isRtl, lang, loadSessions]);
+  }, [lang, loadSessions]);
 
   useEffect(() => {
     const bootstrap = async () => {
@@ -146,8 +144,16 @@ export default function AssistantPage() {
     const text = input.trim();
     if (!text || loading) return;
 
+    const optimisticUserMessage: ChatMessage = {
+      id: `pending-user-${Date.now()}`,
+      role: "user",
+      content: text,
+      timestamp: new Date().toISOString(),
+    };
+
     setInput("");
     setLoading(true);
+    setMessages((prev) => [...prev, optimisticUserMessage]);
 
     try {
       let sessionId = activeSessionId;
@@ -159,8 +165,13 @@ export default function AssistantPage() {
       const userMessage = data.userMessage as ChatMessage;
       const assistantMessage = data.assistantMessage as ChatMessage;
 
-      setMessages((prev) => [...prev, userMessage, assistantMessage]);
+      setMessages((prev) => {
+        const withoutOptimistic = prev.filter((msg) => msg.id !== optimisticUserMessage.id);
+        return [...withoutOptimistic, userMessage, assistantMessage];
+      });
       await loadSessions();
+    } catch {
+      setMessages((prev) => prev.filter((msg) => msg.id !== optimisticUserMessage.id));
     } finally {
       setLoading(false);
       inputRef.current?.focus();

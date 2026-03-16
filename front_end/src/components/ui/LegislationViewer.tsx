@@ -10,6 +10,12 @@ import { useEffect, useState } from "react";
 import { X, ScrollText, Loader2, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+type DocumentLookupItem = {
+  doc_slug: string;
+  title_ar: string;
+  title_en: string;
+};
+
 // ─── Public types ─────────────────────────────────────────────────────────────
 
 export interface LegislationInfo {
@@ -37,6 +43,32 @@ interface DocumentDetail {
   sections: Section[];
 }
 
+function normalizeLookupText(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[\u064B-\u0652]/g, "")
+    .replace(/[\u0640]/g, "")
+    .replace(/[\u061F\u060C،؛,:.\-_/()\[\]{}"'`]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function resolveDocSlugByLawName(items: DocumentLookupItem[], lawName: string): string | null {
+  const target = normalizeLookupText(lawName);
+  if (!target) return null;
+
+  const exact = items.find((item) => normalizeLookupText(item.title_ar) === target);
+  if (exact) return exact.doc_slug;
+
+  const contains = items.find((item) => {
+    const ar = normalizeLookupText(item.title_ar);
+    const en = normalizeLookupText(item.title_en);
+    return ar.includes(target) || target.includes(ar) || en.includes(target);
+  });
+
+  return contains?.doc_slug ?? null;
+}
+
 // ─── Component ────────────────────────────────────────────────────────────────
 
 interface Props {
@@ -55,12 +87,25 @@ export default function LegislationViewer({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!legislation.docSlug) return;
     setLoading(true);
     setError(null);
     void (async () => {
       try {
-        const res = await fetch(`/api/v1/legislation/${encodeURIComponent(legislation.docSlug!)}`);
+        let targetDocSlug = legislation.docSlug;
+
+        if (!targetDocSlug) {
+          const listRes = await fetch("/api/v1/legislation");
+          if (!listRes.ok) throw new Error(`HTTP ${listRes.status}`);
+          const items = (await listRes.json()) as DocumentLookupItem[];
+          targetDocSlug = resolveDocSlugByLawName(items, legislation.lawName) ?? undefined;
+        }
+
+        if (!targetDocSlug) {
+          setDetail(null);
+          return;
+        }
+
+        const res = await fetch(`/api/v1/legislation/${encodeURIComponent(targetDocSlug)}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data: DocumentDetail = await res.json();
         setDetail(data);
@@ -70,7 +115,7 @@ export default function LegislationViewer({
         setLoading(false);
       }
     })();
-  }, [legislation.docSlug, isRtl]);
+  }, [legislation.docSlug, legislation.lawName, isRtl]);
 
   const titleAr = detail?.title_ar || legislation.lawName;
   const bannerAr = `يعرض الآن: ${titleAr}`;

@@ -83,7 +83,11 @@ export default function LegislationPage() {
       articleNumber: "1",
       lawName: String(row.titleAr ?? row.titleEn ?? "Unknown legislation"),
       url: typeof row.sourceUrl === "string" && row.sourceUrl ? row.sourceUrl : undefined,
-      docSlug: typeof row.docSlug === "string" && row.docSlug ? row.docSlug : undefined,
+      docSlug:
+        (typeof row.docSlug === "string" && row.docSlug) ||
+        (typeof row.id === "string" && row.id)
+          ? String((row.docSlug as string | undefined) ?? (row.id as string))
+          : undefined,
     };
     setSelectedLegislation(info);
   };

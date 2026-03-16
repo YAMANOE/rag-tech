@@ -57,9 +57,10 @@ export async function POST(request: NextRequest) {
     const aiPayload = (await aiResponse.json()) as {
       reply?: string;
       sources?: string[];
+      session_title?: string;
     };
 
-    const latestMessages = await client.query<{
+    const latestExchange = await client.query<{
       message_id: string;
       message_role: "user" | "assistant";
       message_text: string;
@@ -70,19 +71,14 @@ export async function POST(request: NextRequest) {
         FROM authz.chat_messages
         WHERE chat_session_id = $1 AND user_id = $2
         ORDER BY created_at DESC
-        LIMIT 30
+        LIMIT 2
       `,
       [sessionId, user.userId],
     );
 
-    const recent = latestMessages.rows;
-    const assistantRow =
-      recent.find((row) => row.message_role === "assistant" && row.message_text === (aiPayload.reply ?? "")) ??
-      recent.find((row) => row.message_role === "assistant");
-
-    const userRow =
-      recent.find((row) => row.message_role === "user" && row.message_text === message) ??
-      recent.find((row) => row.message_role === "user");
+    const recent = [...latestExchange.rows].reverse();
+    const userRow = recent.find((row) => row.message_role === "user");
+    const assistantRow = recent.find((row) => row.message_role === "assistant");
 
     return ok({
       userMessage: {
@@ -97,6 +93,7 @@ export async function POST(request: NextRequest) {
         content: aiPayload.reply ?? "",
         timestamp: assistantRow?.created_at ?? new Date().toISOString(),
       },
+      sessionTitle: aiPayload.session_title ?? null,
       sources: Array.isArray(aiPayload.sources) ? aiPayload.sources : [],
     });
   } catch {
