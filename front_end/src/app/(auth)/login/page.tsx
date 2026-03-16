@@ -68,7 +68,7 @@ export default function LoginPage() {
             </svg>
           </div>
           <h1 className="font-arabic text-2xl font-bold text-slate-900">
-            الانس
+            الْأُنْس
           </h1>
           <p className="mt-0.5 text-xs font-medium text-brand-600">
             رفيقك الذكي في استكشاف التشريعات الأردنية

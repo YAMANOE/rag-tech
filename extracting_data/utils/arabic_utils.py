@@ -211,9 +211,10 @@ RE_ANNEX = re.compile(
     re.MULTILINE | re.UNICODE,
 )
 
-# Legal basis patterns — covers "صادر بمقتضى المادة (31) من الدستور" style too
+# Legal basis patterns — covers "صادر بمقتضى/بموجب المادة (31) من الدستور" style too
 RE_LEGAL_BASIS = re.compile(
-    r"((?:صادر\s+)?بمقتضى|استناداً?\s+(?:لأحكام|إلى)|بناءً?\s+على(?:\s+أحكام)?|"
+    r"((?:صادر\s+)?بمقتضى|(?:صادر\s+)?بموجب(?=\s+(?:المادة|أحكام|القانون|الدستور))|"
+    r"استناداً?\s+(?:لأحكام|إلى)|بناءً?\s+على(?:\s+أحكام)?|"
     r"عملاً?\s+بأحكام|تطبيقاً?\s+لأحكام|وفقاً?\s+لأحكام|"
     r"استناداً?\s+إلى\s+أحكام)"
     r"(.{10,300}?)(?=\n|$)",
@@ -222,7 +223,7 @@ RE_LEGAL_BASIS = re.compile(
 
 # Cross-reference to another law in text
 RE_DOC_REFERENCE = re.compile(
-    rf"(?:القانون|النظام|قرار|الاتفاقية)\s+رقم\s*[\(\（]?\s*({_NUM_PAT})\s*[\)\）]?\s*لسنة\s*({_NUM_PAT}{{4}})",
+    rf"(القانون|النظام|قرار|الاتفاقية|قانون|نظام)\s+رقم\s*[\(\（]?\s*({_NUM_PAT})\s*[\)\）]?\s*لسنة\s*({_NUM_PAT}{{4}})",
     re.UNICODE,
 )
 
@@ -252,13 +253,15 @@ RE_DATE_DMY = re.compile(
 
 # Amendment trigger patterns
 RE_AMEND = re.compile(
-    r"(يُعدَّل|تُعدَّل|يُعدَّلُ|تُعدَّلُ|جرى تعديل|يُعدّل|تُعدّل|التعديل|بتعديل)",
+    r"(يُعدَّل|تُعدَّل|يُعدَّلُ|تُعدَّلُ|جرى تعديل|يُعدّل|تُعدّل|التعديل|بتعديل"
+    r"|يعدل القانون رقم|معدلاً بالقانون|معدلا بالقانون|تعديل القانون رقم)",
     re.UNICODE,
 )
 
 # Repeal trigger patterns
 RE_REPEAL = re.compile(
-    r"(يُلغى|تُلغى|يُلغى|تُلغى|ملغى|ملغاة|يُلغى\s+القانون|إلغاء)",
+    r"(يُلغى|تُلغى|يُلغى|تُلغى|ملغى|ملغاة|يُلغى\s+القانون|إلغاء"
+    r"|يلغى القانون رقم|يحل محل|يستبدل|إلغاء القانون)",
     re.UNICODE,
 )
 
@@ -510,13 +513,15 @@ class ArabicTextUtils:
     def extract_cross_references(text: str) -> list[dict]:
         """
         Find references to other legislation: رقم (X) لسنة YYYY.
-        Returns list of {'doc_number': str, 'year': str, 'start': int}.
+        Returns list of {'token': str, 'doc_number': str, 'year': str, 'start': int, 'raw': str}.
+        token is the leading Arabic word (e.g. 'القانون', 'قانون', 'النظام').
         """
         results = []
         for m in RE_DOC_REFERENCE.finditer(text):
             results.append({
-                "doc_number": ArabicTextUtils.convert_arabic_to_western_digits(m.group(1)),
-                "year": ArabicTextUtils.convert_arabic_to_western_digits(m.group(2)),
+                "token": m.group(1),
+                "doc_number": ArabicTextUtils.convert_arabic_to_western_digits(m.group(2)),
+                "year": ArabicTextUtils.convert_arabic_to_western_digits(m.group(3)),
                 "start": m.start(),
                 "raw": m.group(0),
             })
@@ -582,7 +587,7 @@ class ArabicTextUtils:
         return dates
 
     @staticmethod
-    def detect_doc_type(title: str, type_map: dict[str, str], source_url: str = "") -> str:
+    def detect_doc_type(title: str, type_map: dict, source_url: str = "") -> str:
         """
         Detect document type from title by matching Arabic type keywords.
         Handles three failure modes:
@@ -597,8 +602,7 @@ class ArabicTextUtils:
         title_norm = _re.sub(r"\u0640+", "", title.strip())
 
         # Try longest match first (e.g., "مرسوم ملكي" before "مرسوم")
-        sorted_keys_raw: list[str] = [str(key) for key in type_map.keys()]
-        sorted_keys: list[str] = sorted(sorted_keys_raw, key=lambda key: len(key), reverse=True)
+        sorted_keys = sorted(type_map.keys(), key=len, reverse=True)
 
         # Pass 1: startswith on normalised title
         for arabic_type in sorted_keys:

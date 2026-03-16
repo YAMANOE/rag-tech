@@ -41,7 +41,11 @@ def _tokenize_query(query_text: str) -> list[str]:
         if token in _ARABIC_STOPWORDS or token in _EN_STOPWORDS:
             continue
         filtered.append(token)
-    return filtered
+
+    if filtered:
+        return filtered
+
+    return tokens[:6]
 
 
 def _connect_pool() -> ConnectionPool:
@@ -147,7 +151,7 @@ def _run_vector_query_sync(query_embedding: list[float], top_k: int) -> list[dic
       s.Section.section_label AS section_label,
       s.Section.normalized_text AS normalized_text,
       s.Section.embedding AS embedding
-    LIMIT 2000;
+        LIMIT {settings.nebula_section_scan_limit};
     """
 
     pool = _connect_pool()
@@ -305,7 +309,7 @@ def _run_keyword_query_sync(query_text: str, top_k: int) -> list[dict[str, Any]]
       s.Section.doc_slug AS doc_slug,
       s.Section.section_label AS section_label,
       s.Section.normalized_text AS normalized_text
-    LIMIT 2000;
+        LIMIT {settings.nebula_section_scan_limit};
     """
 
     normalized_query = _normalize_text(query_text)

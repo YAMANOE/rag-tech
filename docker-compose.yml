@@ -1,4 +1,53 @@
 services:
+  nGQL:
+    image: ghcr.io/astral-sh/uv:python3.11-bookworm-slim
+    container_name: regtech-ngql
+    working_dir: /app/nGQL
+    env_file:
+      - ./.env
+    environment:
+      DB_HOST: postgres
+      NEBULA_HOST: nebula-graphd
+      PYTHONUNBUFFERED: "1"
+    command: >
+      sh -lc "uv venv /opt/venv &&
+      uv pip install --python /opt/venv/bin/python -r /app/requirements.txt &&
+      /opt/venv/bin/uvicorn app.main:app --reload --host 0.0.0.0 --port 8001"
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./:/app
+      - uv_cache:/root/.cache/uv
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nebula-graphd:
+        condition: service_started
+    networks:
+      - nebula-net
+
+  front_end:
+    image: node:20-alpine
+    container_name: regtech-frontend
+    working_dir: /app/front_end
+    env_file:
+      - ./.env
+    environment:
+      NQGL_CHAT_API_URL: http://nGQL:8001/api/v1/chat
+      NEXT_PUBLIC_API_URL: /api/v1
+      CHOKIDAR_USEPOLLING: "true"
+    command: sh -lc "npm ci && npm run dev -- --hostname 0.0.0.0 --port 3000"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app
+      - frontend_node_modules:/app/front_end/node_modules
+    depends_on:
+      nGQL:
+        condition: service_started
+    networks:
+      - nebula-net
+
   postgres:
     image: ${POSTGRES_IMAGE:-postgres:16}
     container_name: ${POSTGRES_CONTAINER_NAME:-regtech-postgres}
@@ -84,3 +133,5 @@ volumes:
     name: ${POSTGRES_VOLUME_NAME:-regtech_postgres_data}
   nebula_metad_data:
   nebula_storaged_data:
+  frontend_node_modules:
+  uv_cache:

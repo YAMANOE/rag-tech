@@ -104,7 +104,7 @@ export default function Navbar() {
           <polygon points="12,2 13.74,8.4 19.82,5.77 15.9,11.11 21.75,14.22 15.13,14.49 16.34,21.01 12,16 7.66,21.01 8.87,14.49 2.25,14.22 8.1,11.11 4.18,5.77 10.26,8.4" />
         </svg>
         <span className="font-arabic text-base font-bold text-brand-700">
-          الانس
+          الْأُنْس
         </span>
         <span className="hidden rounded bg-petra-100 px-2 py-0.5 text-xs font-medium text-petra-700 sm:block">
           {isRtl ? "منصة التشريعات" : "Legislation Platform"}

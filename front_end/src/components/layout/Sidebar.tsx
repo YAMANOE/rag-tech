@@ -150,9 +150,9 @@ export default function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
 
         {!isCollapsed && (
           <div className="min-w-0">
-            {/* الانس — El Messiri calligraphic feel */}
+            {/* الْأُنْس — El Messiri calligraphic feel */}
             <p className="font-arabic truncate text-lg font-bold leading-tight text-[#D2B48C]">
-              الانس
+              الْأُنْس
             </p>
             <p className="truncate text-[10px] font-medium leading-tight text-red-200/70">
               {isRtl ? "المملكة الأردنية الهاشمية" : "Hashemite Kingdom of Jordan"}

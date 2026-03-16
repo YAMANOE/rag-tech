@@ -49,6 +49,9 @@ class Settings(BaseSettings):
     nebula_section_embedding_dim: Annotated[int, Field(gt=0)] = Field(
         default=768, alias="NEBULA_SECTION_EMBEDDING_DIM"
     )
+    nebula_section_scan_limit: Annotated[int, Field(ge=100)] = Field(
+        default=20000, alias="NEBULA_SECTION_SCAN_LIMIT"
+    )
 
     # ── Google / Gemini ──────────────────────────────────────────────────
     google_api_key: str = Field(default="", alias="GOOGLE_API_KEY")

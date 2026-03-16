@@ -27,7 +27,7 @@ try:
 
 except ImportError:
     # Fallback: ASCII-only slug without python-slugify
-    def _safe_slug(text: str) -> str:
+    def _safe_slug(text: str) -> str:  # type: ignore[misc]
         text = re.sub(r"[^\w\s-]", "", text, flags=re.UNICODE)
         text = re.sub(r"\s+", "-", text.strip())
         return text[:60].lower()

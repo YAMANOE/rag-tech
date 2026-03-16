@@ -127,10 +127,6 @@ class LOBFetcher:
 
                 # Wait for content selector (use config or argument override)
                 effective_wait = wait_selector or self.settings.LOB_SELECTORS["wait_for"]
-                if isinstance(effective_wait, list):
-                    effective_wait = effective_wait[0] if effective_wait else "body"
-                if not isinstance(effective_wait, str) or not effective_wait.strip():
-                    effective_wait = "body"
                 try:
                     await page.wait_for_selector(
                         effective_wait,

@@ -19,8 +19,8 @@ if __name__ == "__main__":
         "--max-documents",
         dest="max_documents",
         type=int,
-        default=10,
-        help="Maximum number of documents to ingest in this run (default: 10)",
+        default=0,
+        help="Maximum number of documents to ingest in this run (default: 0 = all)",
     )
     parser.add_argument(
         "--embedding-min-interval-seconds",

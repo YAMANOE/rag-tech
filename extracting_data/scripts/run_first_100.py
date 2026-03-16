@@ -635,7 +635,7 @@ class LOBListingScraper:
             )
             return True
 
-        reason = str(res.get("reason", ""))
+        reason = res.get("reason", "")
         logger.debug(f"[Scraper] next_page: {reason}")
         if "last page" in reason:
             return False
@@ -917,18 +917,6 @@ def _run_one(
                     "pipeline_errors":     [str(exc)],
                     "attempt":             attempt,
                 }
-
-    return {
-        **item,
-        "pipeline_success":    False,
-        "pipeline_sections":   0,
-        "pipeline_entities":   0,
-        "pipeline_topics":     0,
-        "pipeline_relationships": 0,
-        "validation_passed":   False,
-        "pipeline_errors":     ["unreachable retry fallback"],
-        "attempt":             retries,
-    }
 
 
 # ── Batch runner ──────────────────────────────────────────────────────────────

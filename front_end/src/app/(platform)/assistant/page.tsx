@@ -93,7 +93,7 @@ export default function AssistantPage() {
 
   const createSession = useCallback(async () => {
     const { data } = await api.assistant.createSession({
-      title: "",
+      title: isRtl ? "استفسار جديد" : "New inquiry",
     });
 
     const sessionId = data.sessionId as string;

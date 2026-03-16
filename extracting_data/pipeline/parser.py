@@ -165,7 +165,7 @@ class LOBParser:
             title_ar=text.split("\n")[0][:200],
             context_text=ATU.remove_lob_artifacts(text)[:1500],
             doc_slug=doc_slug,
-            notes=parse_notes,
+            parse_notes=parse_notes,
         )
         clean_text = ATU.remove_lob_artifacts(text)
         sections = self._segment_sections(clean_text, parse_notes)
@@ -321,9 +321,7 @@ class LOBParser:
         lob_base = self.settings.LOB_BASE_URL
 
         for a_tag in soup.find_all("a", href=True):
-            href_attr = a_tag.get("href", "")
-            href = href_attr[0] if isinstance(href_attr, list) else str(href_attr)
-            href = href.strip()
+            href = a_tag["href"].strip()
             label = a_tag.get_text(strip=True)
 
             # Detect PDF links or explicitly named attachment links
@@ -483,12 +481,10 @@ class LOBParser:
                     # the article itself or an earlier sibling paragraph (ب-, ج-…).
                     flush_pending()
                     order += 1
-                    if m_par_letter:
-                        par_num = m_par_letter.group(1)
-                    elif m_par_ordinal:
-                        par_num = m_par_ordinal.group(1)
-                    else:
-                        continue
+                    par_num = (
+                        m_par_letter.group(1) if m_par_letter
+                        else m_par_ordinal.group(1)
+                    )
                     pending_section = _new_pending(
                         stype="paragraph",
                         number=par_num,
