@@ -15,14 +15,14 @@
   "legal_basis_text": null,
   "primary_topic": "topic-transport-law",
   "primary_topic_ar": "قانون النقل والمواصلات",
-  "primary_topic_confidence": 0.55,
-  "entity_count": 5,
-  "section_count": 34,
+  "primary_topic_confidence": 1.0,
+  "entity_count": 4,
+  "section_count": 63,
   "article_count": 31,
   "relationship_count": 0,
   "has_legal_basis": false,
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1408&LegislationType=2&isMod=false",
   "json_path": "docs/law-2010-32.json",
   "summary_path": "summaries/law-2010-32_summary.json",
-  "structured_at": "2026-03-14T18:01:38.764311+00:00"
+  "structured_at": "2026-03-16T09:36:56.674392+00:00"
 }

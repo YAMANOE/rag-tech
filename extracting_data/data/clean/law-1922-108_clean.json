@@ -1,0 +1,81 @@
+{
+  "doc_slug": "law-1922-108",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-1922-108_20260316_095738.txt",
+  "cleaned_at": "2026-03-16T09:57:45.065681+00:00",
+  "original_text": "قانون\n\nرقم 108 \n\nلسنة 1922\n\nقانون رسوم المشروبات الروحية\n\n108\n\nقانون رسوم المشروبات الروحية\n\n1922\n\nالمنشور على الصفحة32\n\nالمادة 1\n\n1- يستوفى باسم الخزينة مأة في المئة من قيم ما يرد الى منطقة شرق الاردن من الكحول وجميع المشروبات الروحية ومما هو\n\nموجود فيها مما ورد قبلا\n\nالمادة 2\n\n2- تقدر قيم هذه المواد من قبل المجالس البلدية وعند الاعتراض تدقق في مجالس الادارة والقرارات التي تصدر من هذه المجالس\n\nبهذا الشان تعتبر قطعية\n\nالمادة 3\n\n3- يصرح للمستشار المالي بالانفاق حتى عشرة في المئة من اصل الرسم في سبيل تحققه وتحصيله\n\nالمادة 4\n\n4-يستوفى الرسم مضاعفا في المواد المهربة\n\nالمادة 5\n\n5-يعطى نصف الجزا لمن يخبر بوجود شيء مهرب من هذه المواد.\n\nالمادة 6\n\n6- المستشار المالي مأمور بتنفيذ احكام هذا القانون 25 تشرين اول سنة 1922",
+  "normalized_text": "قانون\n\nرقم 108 \n\nلسنه 1922\n\nقانون رسوم المشروبات الروحيه\n\n108\n\nقانون رسوم المشروبات الروحيه\n\n1922\n\nالمنشور علي الصفحة32\n\nالماده 1\n\n1- يستوفي باسم الخزينه ماه في المئه من قيم ما يرد الي منطقه شرق الاردن من الكحول وجميع المشروبات الروحيه ومما هو\n\nموجود فيها مما ورد قبلا\n\nالماده 2\n\n2- تقدر قيم هذه المواد من قبل المجالس البلديه وعند الاعتراض تدقق في مجالس الاداره والقرارات التي تصدر من هذه المجالس\n\nبهذا الشان تعتبر قطعيه\n\nالماده 3\n\n3- يصرح للمستشار المالي بالانفاق حتي عشره في المئه من اصل الرسم في سبيل تحققه وتحصيله\n\nالماده 4\n\n4-يستوفي الرسم مضاعفا في المواد المهربه\n\nالماده 5\n\n5-يعطي نصف الجزا لمن يخبر بوجود شيء مهرب من هذه المواد.\n\nالماده 6\n\n6- المستشار المالي مامور بتنفيذ احكام هذا القانون 25 تشرين اول سنه 1922",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 729,
+      "chars_after": 729,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 729,
+      "chars_after": 729,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 729,
+      "chars_after": 729,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 729,
+      "chars_after": 728,
+      "changes": 1
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 728,
+      "chars_after": 728,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 728,
+      "chars_after": 718,
+      "changes": 10
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 718,
+      "chars_after": 718,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 718,
+      "chars_after": 718,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 718,
+      "chars_after": 718,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 718,
+      "chars_after": 718,
+      "changes": 0
+    }
+  ]
+}

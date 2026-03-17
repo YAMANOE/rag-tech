@@ -13,16 +13,16 @@
   "status_normalized": "active",
   "source_status_text": "نافذ",
   "legal_basis_text": "بمقتضى أي قانون آخر.",
-  "primary_topic": "topic-banking-financial-services",
-  "primary_topic_ar": "القانون المصرفي والخدمات المالية",
-  "primary_topic_confidence": 0.45,
+  "primary_topic": "topic-digital-assets-law",
+  "primary_topic_ar": "قانون الأصول الرقمية والعملات الافتراضية",
+  "primary_topic_confidence": 1.0,
   "entity_count": 3,
-  "section_count": 24,
+  "section_count": 48,
   "article_count": 18,
   "relationship_count": 1,
   "has_legal_basis": true,
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3439&LegislationType=2&isMod=false",
   "json_path": "docs/law-2025-14.json",
   "summary_path": "summaries/law-2025-14_summary.json",
-  "structured_at": "2026-03-14T17:58:33.253620+00:00"
+  "structured_at": "2026-03-16T09:34:22.530439+00:00"
 }

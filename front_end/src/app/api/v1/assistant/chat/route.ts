@@ -40,6 +40,7 @@ export async function POST(request: NextRequest) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Authorization: request.headers.get("authorization") ?? "",
       },
       body: JSON.stringify({
         user_id: user.userId,
@@ -57,8 +58,26 @@ export async function POST(request: NextRequest) {
     const aiPayload = (await aiResponse.json()) as {
       reply?: string;
       sources?: string[];
+      resources?: Array<{
+        doc_slug?: string;
+        section_label?: string;
+        excerpt?: string;
+      }>;
       session_title?: string;
     };
+
+    const references = Array.isArray(aiPayload.resources)
+      ? aiPayload.resources
+          .filter((item) => item && typeof item.doc_slug === "string" && item.doc_slug.trim())
+          .map((item, idx) => ({
+            id: `${item.doc_slug ?? "doc"}-${idx}`,
+            titleAr: String(item.doc_slug ?? ""),
+            titleEn: String(item.doc_slug ?? ""),
+            excerpt: String(item.excerpt ?? ""),
+            docSlug: String(item.doc_slug ?? ""),
+            sectionLabel: String(item.section_label ?? ""),
+          }))
+      : [];
 
     const latestExchange = await client.query<{
       message_id: string;
@@ -70,7 +89,7 @@ export async function POST(request: NextRequest) {
         SELECT message_id, message_role, message_text, created_at
         FROM authz.chat_messages
         WHERE chat_session_id = $1 AND user_id = $2
-        ORDER BY created_at DESC
+        ORDER BY created_at DESC, message_id DESC
         LIMIT 2
       `,
       [sessionId, user.userId],
@@ -92,6 +111,7 @@ export async function POST(request: NextRequest) {
         role: "assistant",
         content: aiPayload.reply ?? "",
         timestamp: assistantRow?.created_at ?? new Date().toISOString(),
+        references,
       },
       sessionTitle: aiPayload.session_title ?? null,
       sources: Array.isArray(aiPayload.sources) ? aiPayload.sources : [],

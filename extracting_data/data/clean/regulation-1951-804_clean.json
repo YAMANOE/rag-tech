@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1951-804",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1951-804_20260316_104036.txt",
+  "cleaned_at": "2026-03-16T10:40:44.440888+00:00",
+  "original_text": "نظام\n\nرقم 804 \n\nلسنة 1951\n\nنظام رقم (1) لسنة 1951 / نظام صادر بموجب المادة الثانية من قانون تشكيلات المحاكم الشرعية رقم (41) لسنة 1951\n\n804\n\nنظام رقم (1) لسنة 1951 / نظام صادر بموجب المادة الثانية من قانون تشكيلات المحاكم الشرعية رقم (41) لسنة 1951\n\n1951\n\nالمنشور على الصفحة1013\n\nالمادة 1\n\nالمادة 1- يسمى هذا النظام (نظام محاكم الاستئناف الشرعية) ويعمل به من تاريخ نشره في الجريدة الرسمية.\n\nالمادة 2\n\nالماده 2- يعتبر مجلس التدقيقات الشرعية في عمان محكمة استئناف للمحاكم الشرعية الابتدائية في الالوية التالية: \n\n(لواء عجلون - لواء البلقاء - لواء الكرك - لواء معان).\n\nالمادة 3\n\nالمادة 3- تعتبر محكمة الاستئناف الشرعية في القدس محكمة استئناف للمحاكم الشرعية الابتدائية في الالوية التالية:\n\n( لواء نابلس - لواء القدس - لواء الخليل ).\n\n5-4-1951",
+  "normalized_text": "نظام\n\nرقم 804 \n\nلسنه 1951\n\nنظام رقم (1) لسنه 1951 / نظام صادر بموجب الماده الثانيه من قانون تشكيلات المحاكم الشرعيه رقم (41) لسنه 1951\n\n804\n\nنظام رقم (1) لسنه 1951 / نظام صادر بموجب الماده الثانيه من قانون تشكيلات المحاكم الشرعيه رقم (41) لسنه 1951\n\n1951\n\nالمنشور علي الصفحة1013\n\nالماده 1\n\nالماده 1- يسمي هذا النظام (نظام محاكم الاستئناف الشرعيه) ويعمل به من تاريخ نشره في الجريده الرسميه.\n\nالماده 2\n\nالماده 2- يعتبر مجلس التدقيقات الشرعيه في عمان محكمه استئناف للمحاكم الشرعيه الابتدائيه في الالويه التاليه: \n\n(لواء عجلون - لواء البلقاء - لواء الكرك - لواء معان).\n\nالماده 3\n\nالماده 3- تعتبر محكمه الاستئناف الشرعيه في القدس محكمه استئناف للمحاكم الشرعيه الابتدائيه في الالويه التاليه:\n\n( لواء نابلس - لواء القدس - لواء الخليل ).\n\n5-4-1951",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 747,
+      "chars_after": 747,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 747,
+      "chars_after": 747,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 747,
+      "chars_after": 747,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 747,
+      "chars_after": 747,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 747,
+      "chars_after": 747,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 747,
+      "chars_after": 739,
+      "changes": 8
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 739,
+      "chars_after": 739,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 739,
+      "chars_after": 739,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 739,
+      "chars_after": 739,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 739,
+      "chars_after": 739,
+      "changes": 0
+    }
+  ]
+}

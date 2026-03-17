@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1951-807",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1951-807_20260316_104051.txt",
+  "cleaned_at": "2026-03-16T10:40:58.464242+00:00",
+  "original_text": "نظام\n\nرقم 807 \n\nلسنة 1951\n\nنظام صادر بمقتضى المادة العاشرة من قانون تنظيم المؤسسات العمومية والصناعات الخطرة والمضرة بالصحة (قانون رقم 19 لسنة 1938)\n\n807\n\nنظام صادر بمقتضى المادة العاشرة من قانون تنظيم المؤسسات العمومية والصناعات الخطرة والمضرة بالصحة (قانون رقم 19 لسنة 1938)\n\n1951\n\nالمنشور على الصفحة730\n\nالمادة 1\n\nتضاف عبارة ( ومعامل الطوب ) بعد عبارة ( الفخار والقرميد والبلاط ) في البند الحادي عشر من النظام رقم 1 لسنة 1949.\n\nالمادة 2\n\nيعمل بهذا النظام من تاريخ نشره في الجريدة الرسمية.\n\nادرج فيما يلي نص نظام المجلس الاستشاري للاذاعة والدعاية الذي اقره مجلس الوزراء العالي في جلسته المنعقدة بتاريخ\n\n20-12-1950 واقترن بتصديق حضرة صاحب الجلالة الملك المعظم.",
+  "normalized_text": "نظام\n\nرقم 807 \n\nلسنه 1951\n\nنظام صادر بمقتضي الماده العاشره من قانون تنظيم المؤسسات العموميه والصناعات الخطره والمضره بالصحه (قانون رقم 19 لسنه 1938)\n\n807\n\nنظام صادر بمقتضي الماده العاشره من قانون تنظيم المؤسسات العموميه والصناعات الخطره والمضره بالصحه (قانون رقم 19 لسنه 1938)\n\n1951\n\nالمنشور علي الصفحة730\n\nالماده 1\n\nتضاف عباره ( ومعامل الطوب ) بعد عباره ( الفخار والقرميد والبلاط ) في البند الحادي عشر من النظام رقم 1 لسنه 1949.\n\nالماده 2\n\nيعمل بهذا النظام من تاريخ نشره في الجريده الرسميه.\n\nادرج فيما يلي نص نظام المجلس الاستشاري للاذاعه والدعايه الذي اقره مجلس الوزراء العالي في جلسته المنعقده بتاريخ\n\n20-12-1950 واقترن بتصديق حضره صاحب الجلاله الملك المعظم.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 667,
+      "chars_after": 667,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 667,
+      "chars_after": 667,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 667,
+      "chars_after": 667,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 667,
+      "chars_after": 667,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 667,
+      "chars_after": 667,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 667,
+      "chars_after": 661,
+      "changes": 6
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 661,
+      "chars_after": 661,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 661,
+      "chars_after": 661,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 661,
+      "chars_after": 661,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 661,
+      "chars_after": 661,
+      "changes": 0
+    }
+  ]
+}

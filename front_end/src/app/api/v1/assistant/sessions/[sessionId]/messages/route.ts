@@ -33,9 +33,10 @@ export async function GET(
       message_role: "user" | "assistant";
       message_text: string;
       created_at: string;
+      retrieval_context: { resources?: Array<{ doc_slug?: string; section_label?: string; excerpt?: string }> } | null;
     }>(
       `
-        SELECT message_id, message_role, message_text, created_at
+        SELECT message_id, message_role, message_text, created_at, retrieval_context
         FROM authz.chat_messages
         WHERE chat_session_id = $1
         ORDER BY created_at ASC, message_id ASC
@@ -49,6 +50,19 @@ export async function GET(
         role: row.message_role,
         content: row.message_text,
         timestamp: row.created_at,
+        references:
+          row.message_role === "assistant" && Array.isArray(row.retrieval_context?.resources)
+            ? row.retrieval_context?.resources
+                ?.filter((item) => item && typeof item.doc_slug === "string" && item.doc_slug.trim())
+                .map((item, idx) => ({
+                  id: `${item.doc_slug ?? "doc"}-${idx}`,
+                  titleAr: String(item.doc_slug ?? ""),
+                  titleEn: String(item.doc_slug ?? ""),
+                  excerpt: String(item.excerpt ?? ""),
+                  docSlug: String(item.doc_slug ?? ""),
+                  sectionLabel: String(item.section_label ?? ""),
+                }))
+            : [],
       })),
     });
   } catch {

@@ -27,6 +27,12 @@ export interface LegislationInfo {
   url?: string;
   /** NebulaGraph doc_slug — when present, real sections are fetched */
   docSlug?: string;
+  /** Optional section label that was retrieved by the model */
+  focusSectionLabel?: string;
+  /** Optional retrieved excerpt used in model answer */
+  excerpt?: string;
+  /** True when opened from chat references/resources */
+  fromReference?: boolean;
 }
 
 interface Section {
@@ -85,6 +91,38 @@ export default function LegislationViewer({
   const [detail, setDetail] = useState<DocumentDetail | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const displayedSections = (() => {
+    if (!detail) return [] as Section[];
+    if (!legislation.fromReference) return detail.sections;
+
+    const focusLabel = (legislation.focusSectionLabel || legislation.articleNumber || "").trim().toLowerCase();
+    if (focusLabel) {
+      const byLabel = detail.sections.filter(
+        (section) => String(section.section_label || "").trim().toLowerCase() === focusLabel,
+      );
+      if (byLabel.length > 0) return byLabel;
+    }
+
+    const excerpt = (legislation.excerpt || "").trim();
+    if (excerpt) {
+      const snippet = excerpt.slice(0, 64).toLowerCase();
+      const byExcerpt = detail.sections.filter((section) =>
+        String(section.normalized_text || "").toLowerCase().includes(snippet),
+      );
+      if (byExcerpt.length > 0) return byExcerpt;
+
+      return [
+        {
+          section_id: `${detail.doc_slug}-retrieved-excerpt`,
+          section_label: legislation.focusSectionLabel || "retrieved_excerpt",
+          normalized_text: excerpt,
+        },
+      ];
+    }
+
+    return detail.sections.slice(0, 3);
+  })();
 
   useEffect(() => {
     setLoading(true);
@@ -181,7 +219,7 @@ export default function LegislationViewer({
             )}
           </div>
         ) : detail && detail.sections.length > 0 ? (
-          <RealDocumentContent detail={detail} isRtl={isRtl} />
+          <RealDocumentContent detail={detail} sections={displayedSections} isRtl={isRtl} fromReference={Boolean(legislation.fromReference)} />
         ) : legislation.url ? (
           <iframe
             src={legislation.url}
@@ -208,10 +246,14 @@ export default function LegislationViewer({
 
 function RealDocumentContent({
   detail,
+  sections,
   isRtl,
+  fromReference,
 }: {
   detail: DocumentDetail;
+  sections: Section[];
   isRtl: boolean;
+  fromReference: boolean;
 }) {
   return (
     <div
@@ -234,12 +276,14 @@ function RealDocumentContent({
         )}
         <div className="my-2" style={{ borderTop: "1px solid #D2B48C" }} />
         <p className="text-center text-[9px] text-stone-400">
-          {isRtl ? `${detail.sections.length} قسم في قاعدة البيانات` : `${detail.sections.length} section(s) in database`}
+          {fromReference
+            ? (isRtl ? `عرض المقاطع المستخدمة في الإجابة (${sections.length})` : `Showing retrieved section(s) used in answer (${sections.length})`)
+            : (isRtl ? `${detail.sections.length} قسم في قاعدة البيانات` : `${detail.sections.length} section(s) in database`)}
         </p>
       </div>
 
       {/* Sections */}
-      {detail.sections.map((section) => (
+      {sections.map((section) => (
         <div
           key={section.section_id}
           className="rounded-lg bg-white p-4 shadow-sm"

@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1989-8",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1989-8_20260316_101956.txt",
+  "cleaned_at": "2026-03-16T10:20:03.458886+00:00",
+  "original_text": "نظام\n\nرقم 8 \n\nلسنة 1989\n\nنظام تشكيل محكمة بداية في لواء مادبا\n\n8\n\nنظام تشكيل محكمة بداية في لواء مادبا\n\n1989\n\nمن عدد الجريدة الرسمية رقم 3612\n\n بتاريخ 03/01/1989\n\nالمادة 1\n\nالمادة (1):\n\nيسمى هذا النظام ( نظام تشكيل محكمة بداية في لواء مادبا لسنة 1989 ) ويعمل به بعد مرور ثلاثين يوما على تاريخ نشره\n\nفي الجريدة الرسمية.\n\nالمادة 2\n\nالمادة (2):\n\nتشكل محكمة بداية في لواء مادبا ويكون مكان انعقادها في مدينة مادبا وتكون دائرة اختصاصها لواء مادبا والاقضية والنواحي\n\nالتابعة له وفق ما هو مبين في الفقرة (2) من الجدول (1) الملحق بنظام التقسيمات الادارية رقم (35) لسنة 1985 وما طرأ\n\nعليه من تعديلات.\n\nالمادة 3\n\nالمادة (3):\n\nيلغى أي نص في أي نظام آخر تتعارض احكامه مع هذا النظام.",
+  "normalized_text": "نظام\n\nرقم 8 \n\nلسنه 1989\n\nنظام تشكيل محكمه بدايه في لواء مادبا\n\n8\n\nنظام تشكيل محكمه بدايه في لواء مادبا\n\n1989\n\nمن عدد الجريده الرسميه رقم 3612\n\n بتاريخ 03/01/1989\n\nالماده 1\n\nالماده (1):\n\nيسمي هذا النظام ( نظام تشكيل محكمه بدايه في لواء مادبا لسنه 1989 ) ويعمل به بعد مرور ثلاثين يوما علي تاريخ نشره\n\nفي الجريده الرسميه.\n\nالماده 2\n\nالماده (2):\n\nتشكل محكمه بدايه في لواء مادبا ويكون مكان انعقادها في مدينه مادبا وتكون دائره اختصاصها لواء مادبا والاقضيه والنواحي\n\nالتابعه له وفق ما هو مبين في الفقره (2) من الجدول (1) الملحق بنظام التقسيمات الاداريه رقم (35) لسنه 1985 وما طرا\n\nعليه من تعديلات.\n\nالماده 3\n\nالماده (3):\n\nيلغي اي نص في اي نظام اخر تتعارض احكامه مع هذا النظام.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 676,
+      "chars_after": 676,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 676,
+      "chars_after": 676,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 676,
+      "chars_after": 676,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 676,
+      "chars_after": 676,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 676,
+      "chars_after": 676,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 676,
+      "chars_after": 669,
+      "changes": 7
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 669,
+      "chars_after": 669,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 669,
+      "chars_after": 669,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 669,
+      "chars_after": 669,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 669,
+      "chars_after": 669,
+      "changes": 0
+    }
+  ]
+}

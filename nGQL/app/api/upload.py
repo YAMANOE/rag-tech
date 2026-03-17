@@ -7,8 +7,6 @@ Route: POST /api/v1/regulations/upload
 from __future__ import annotations
 
 import asyncio
-import json
-import shutil
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -22,7 +20,7 @@ router = APIRouter(prefix="/api/v1", tags=["upload"])
 
 # Maximum upload size (20 MB)
 MAX_FILE_SIZE_BYTES: int = 20 * 1024 * 1024
-ALLOWED_EXTENSIONS: set[str] = {".pdf", ".json"}
+ALLOWED_EXTENSIONS: set[str] = {".pdf"}
 
 
 # ── Response models ──────────────────────────────────────────────────────────
@@ -167,9 +165,7 @@ async def _run_ingestion(doc_slug: str) -> None:
         structured_dir = str(pipe_settings.STRUCTURED_DOCS_DIR)
 
         logger.info(f"[Upload Pipeline] Ingesting from {structured_dir} into NebulaGraph")
-        await asyncio.to_thread(
-            ingestor.ingest_directory, structured_dir, 1
-        )
+        await asyncio.to_thread(ingestor.ingest_single_document, structured_dir, doc_slug)
         logger.success(f"[Upload Pipeline] Ingestion complete for {doc_slug}")
     except Exception as exc:
         logger.error(f"[Upload Pipeline] Ingestion failed for {doc_slug}: {exc}")
@@ -187,10 +183,10 @@ async def _run_ingestion(doc_slug: str) -> None:
     },
 )
 async def upload_regulation(
-    file: UploadFile = File(..., description="PDF or JSON file to process"),
+    file: UploadFile = File(..., description="PDF file to process"),
 ) -> UploadResponse:
     """
-    Upload a PDF or JSON file containing legislation text.
+    Upload a PDF file containing legislation text.
 
     The file is processed through the extraction pipeline:
     1. Text extraction (PDF → plain text)
@@ -222,21 +218,13 @@ async def upload_regulation(
 
     # ── Extract text ─────────────────────────────────────────────────────
     try:
-        if ext == ".pdf":
-            with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
-                tmp.write(contents)
-                tmp_path = Path(tmp.name)
-            try:
-                raw_text = _extract_text_from_pdf(tmp_path)
-            finally:
-                tmp_path.unlink(missing_ok=True)
-        else:
-            # JSON file — extract text from the structured data
-            data = json.loads(contents.decode("utf-8"))
-            if isinstance(data, dict):
-                raw_text = data.get("text", data.get("content", json.dumps(data, ensure_ascii=False)))
-            else:
-                raw_text = json.dumps(data, ensure_ascii=False)
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
+            tmp.write(contents)
+            tmp_path = Path(tmp.name)
+        try:
+            raw_text = _extract_text_from_pdf(tmp_path)
+        finally:
+            tmp_path.unlink(missing_ok=True)
     except Exception as exc:
         logger.error(f"[Upload] Text extraction failed: {exc}")
         raise HTTPException(
@@ -262,14 +250,14 @@ async def upload_regulation(
             f"Pipeline processing failed: {exc}",
         ) from exc
 
-    # ── Trigger ingestion (fire-and-forget) ──────────────────────────────
-    asyncio.create_task(_run_ingestion(doc_slug))
+    # ── Trigger ingestion and wait for completion ─────────────────────────
+    await _run_ingestion(doc_slug)
 
     return UploadResponse(
         success=True,
         doc_slug=doc_slug,
-        message=f"Document '{doc_slug}' processed successfully. Ingestion to graph database started.",
-        section_count=summary.get("section_count", 0) if isinstance(summary, dict) else 0,
-        entity_count=summary.get("entity_count", 0) if isinstance(summary, dict) else 0,
-        relationship_count=summary.get("relationship_count", 0) if isinstance(summary, dict) else 0,
+        message=f"Document '{doc_slug}' processed and ingested into graph database successfully.",
+        section_count=(summary.get("section_count") or summary.get("sections") or 0) if isinstance(summary, dict) else 0,
+        entity_count=(summary.get("entity_count") or summary.get("entities") or 0) if isinstance(summary, dict) else 0,
+        relationship_count=(summary.get("relationship_count") or summary.get("relationships") or 0) if isinstance(summary, dict) else 0,
     )

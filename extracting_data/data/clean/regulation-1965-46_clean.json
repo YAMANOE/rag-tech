@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1965-46",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1965-46_20260316_103058.txt",
+  "cleaned_at": "2026-03-16T10:31:05.149962+00:00",
+  "original_text": "نظام\n\nرقم 46 \n\nلسنة 1965\n\nنظام محكمة بدائية لواء الزرقاء / صادر بمقتضى المادة 4 من قانون تشكيل الحاكم النظامية رقم (26) لسنة 1952\n\n46\n\nنظام محكمة بدائية لواء الزرقاء / صادر بمقتضى المادة 4 من قانون تشكيل الحاكم النظامية رقم (26) لسنة 1952\n\n1965\n\nالمنشور على الصفحة644\n\nمن عدد الجريدة الرسمية رقم 1113\n\n بتاريخ 06/12/1952\n\nالمادة 1\n\nيسمى هذا النظام ( نظام محكمة بدائية لواء الزرقاء لسنة 1965) ويعمل به اعتبارا من تاريخ 1965/5/20.\n\nالمادة 2\n\nتشكل محكمة بدائية في لواء الزرقاء ويكون مكان انعقادها مدينة الزرقاء ودائرة اختصاصها لواء الزرقاء.\n\nالمادة 3\n\nيستثنى من دائرة اختصاص محكمة عمان البدائية لواء الزرقاء.",
+  "normalized_text": "نظام\n\nرقم 46 \n\nلسنه 1965\n\nنظام محكمه بدائيه لواء الزرقاء / صادر بمقتضي الماده 4 من قانون تشكيل الحاكم النظاميه رقم (26) لسنه 1952\n\n46\n\nنظام محكمه بدائيه لواء الزرقاء / صادر بمقتضي الماده 4 من قانون تشكيل الحاكم النظاميه رقم (26) لسنه 1952\n\n1965\n\nالمنشور علي الصفحة644\n\nمن عدد الجريده الرسميه رقم 1113\n\n بتاريخ 06/12/1952\n\nالماده 1\n\nيسمي هذا النظام ( نظام محكمه بدائيه لواء الزرقاء لسنه 1965) ويعمل به اعتبارا من تاريخ 1965/5/20.\n\nالماده 2\n\nتشكل محكمه بدائيه في لواء الزرقاء ويكون مكان انعقادها مدينه الزرقاء ودائره اختصاصها لواء الزرقاء.\n\nالماده 3\n\nيستثني من دائره اختصاص محكمه عمان البدائيه لواء الزرقاء.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 612,
+      "chars_after": 612,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 612,
+      "chars_after": 612,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 612,
+      "chars_after": 612,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 612,
+      "chars_after": 612,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 612,
+      "chars_after": 612,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 612,
+      "chars_after": 605,
+      "changes": 7
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 605,
+      "chars_after": 605,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 605,
+      "chars_after": 605,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 605,
+      "chars_after": 605,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 605,
+      "chars_after": 605,
+      "changes": 0
+    }
+  ]
+}

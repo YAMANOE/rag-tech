@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from uuid import UUID, uuid4
 
 from sqlalchemy import and_, select
@@ -33,6 +33,29 @@ async def has_chatbot_query_permission(session: AsyncSession, user_id: str) -> b
                 User.is_deleted.is_(False),
                 UserRole.revoked_at.is_(None),
                 Permission.permission_code == "chatbot.query",
+            )
+        )
+        .limit(1)
+    )
+    result = await session.execute(permission_stmt)
+    return result.scalar_one_or_none() is not None
+
+
+async def has_permission(session: AsyncSession, user_id: str, permission_code: str) -> bool:
+    permission_stmt = (
+        select(Permission.permission_id)
+        .select_from(User)
+        .join(UserRole, UserRole.user_id == User.user_id)
+        .join(Role, Role.role_id == UserRole.role_id)
+        .join(RolePermission, RolePermission.role_id == Role.role_id)
+        .join(Permission, Permission.permission_id == RolePermission.permission_id)
+        .where(
+            and_(
+                User.user_id == user_id,
+                User.is_active.is_(True),
+                User.is_deleted.is_(False),
+                UserRole.revoked_at.is_(None),
+                Permission.permission_code == permission_code,
             )
         )
         .limit(1)
@@ -109,10 +132,13 @@ async def append_chat_exchange(
     user_id: str,
     user_message: str,
     ai_reply: str,
+    sources: list[str] | None = None,
+    resources: list[dict[str, str]] | None = None,
 ) -> None:
     await ensure_chat_session(session, session_id, user_id)
 
     now = datetime.now(timezone.utc)
+    assistant_now = now + timedelta(microseconds=1)
     session.add(
         ChatMessage(
             message_id=str(uuid4()),
@@ -132,9 +158,9 @@ async def append_chat_exchange(
             user_id=user_id,
             message_role="assistant",
             message_text=ai_reply,
-            retrieval_context={},
-            response_metadata={"agent": "langgraph-gemini-flash"},
-            created_at=now,
+            retrieval_context={"resources": resources or []},
+            response_metadata={"agent": "langgraph-gemini-flash", "sources": sources or []},
+            created_at=assistant_now,
         )
     )
 

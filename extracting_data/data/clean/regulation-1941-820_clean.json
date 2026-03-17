@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1941-820",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1941-820_20260316_104234.txt",
+  "cleaned_at": "2026-03-16T10:42:40.808560+00:00",
+  "original_text": "نظام\n\nرقم 820 \n\nلسنة 1941\n\nنظام الدفاع للتعدين.\n\n820\n\nنظام الدفاع للتعدين.\n\n1941\n\nالمنشور على الصفحة165\n\nمن عدد الجريدة الرسمية رقم 709\n\n بتاريخ 06/01/1941\n\nالمادة 1\n\nيسمى هذا النظام ( نظام الدفاع للتعدين ) ويعمل به من تاريخ نشره في الجريدة الرسمية.\n\nالمادة 2\n\nفي هذا النظام وفي الاوامر الصادرة بمقتضاه ، يكون للاصطلاحات المحددة في قانون التعدين لسنة 1926 المعاني المعطاة\n\nلها في ذلك القانون الا اذا دلت القرينة على خلاف ذلك.\n\nالمادة 3\n\nبالرغم عما ورد في قانون التعدين لسنة 1926 يحق لرئيس الوزراء ان ينقب عن اي شيء ويستخرج المعادن ويقلع الحجارة او\n\nيستغل باي واسطة اخرى اي شيء تشمله احكام ذلك القانون وان يبيع ذلك الشيء او يصدره بالطريقة التي يراها مناسبة.\n\nالمادة 4\n\nيجوز لرئيس الوزراء بأمر يصدره في هذا الشأن ان يخول الصلاحيات الممنوحة له بموجب هذا النظام الى شخص او اشخاص كما\n\nيرى ذلك مناسبا مع مراعاة الاوامر والقيود التي قد يصدرها ، وله بصورة عامة ان يصدر الاوامر المقتضاة من اجل تنفيذ\n\nاحكام هذا النظام.",
+  "normalized_text": "نظام\n\nرقم 820 \n\nلسنه 1941\n\nنظام الدفاع للتعدين.\n\n820\n\nنظام الدفاع للتعدين.\n\n1941\n\nالمنشور علي الصفحة165\n\nمن عدد الجريده الرسميه رقم 709\n\n بتاريخ 06/01/1941\n\nالماده 1\n\nيسمي هذا النظام ( نظام الدفاع للتعدين ) ويعمل به من تاريخ نشره في الجريده الرسميه.\n\nالماده 2\n\nفي هذا النظام وفي الاوامر الصادره بمقتضاه ، يكون للاصطلاحات المحدده في قانون التعدين لسنه 1926 المعاني المعطاه\n\nلها في ذلك القانون الا اذا دلت القرينه علي خلاف ذلك.\n\nالماده 3\n\nبالرغم عما ورد في قانون التعدين لسنه 1926 يحق لرئيس الوزراء ان ينقب عن اي شيء ويستخرج المعادن ويقلع الحجاره او\n\nيستغل باي واسطه اخري اي شيء تشمله احكام ذلك القانون وان يبيع ذلك الشيء او يصدره بالطريقه التي يراها مناسبه.\n\nالماده 4\n\nيجوز لرئيس الوزراء بامر يصدره في هذا الشان ان يخول الصلاحيات الممنوحه له بموجب هذا النظام الي شخص او اشخاص كما\n\nيري ذلك مناسبا مع مراعاه الاوامر والقيود التي قد يصدرها ، وله بصوره عامه ان يصدر الاوامر المقتضاه من اجل تنفيذ\n\nاحكام هذا النظام.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 918,
+      "chars_after": 918,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 918,
+      "chars_after": 918,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 918,
+      "chars_after": 918,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 918,
+      "chars_after": 917,
+      "changes": 1
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 917,
+      "chars_after": 917,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 917,
+      "chars_after": 909,
+      "changes": 8
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 909,
+      "chars_after": 909,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 909,
+      "chars_after": 909,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 909,
+      "chars_after": 909,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 909,
+      "chars_after": 909,
+      "changes": 0
+    }
+  ]
+}

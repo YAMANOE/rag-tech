@@ -28,6 +28,8 @@ class Settings(BaseSettings):
     # ── Application ──────────────────────────────────────────────────────
     app_name: str = Field(default="RegTech nGQL Backend", alias="APP_NAME")
     app_env: str = Field(default="development", alias="APP_ENV")
+    jwt_secret: str = Field(default="dev-jpip-change-this-secret", alias="JWT_SECRET")
+    jwt_allow_legacy_unsigned_dev: bool = Field(default=False, alias="JWT_ALLOW_LEGACY_UNSIGNED_DEV")
 
     # ── PostgreSQL ───────────────────────────────────────────────────────
     db_host: str = Field(default="127.0.0.1", alias="DB_HOST")
@@ -73,6 +75,35 @@ class Settings(BaseSettings):
     ingestion_embedding_min_interval_seconds: Annotated[float, Field(ge=0.0)] = Field(
         default=5.0, alias="INGESTION_EMBEDDING_MIN_INTERVAL_SECONDS"
     )
+    ingestion_embedding_retry_attempts: Annotated[int, Field(ge=0)] = Field(
+        default=20, alias="INGESTION_EMBEDDING_RETRY_ATTEMPTS"
+    )
+    ingestion_embedding_retry_delay_seconds: Annotated[int, Field(ge=1)] = Field(
+        default=30, alias="INGESTION_EMBEDDING_RETRY_DELAY_SECONDS"
+    )
+    ingestion_require_embeddings: bool = Field(default=True, alias="INGESTION_REQUIRE_EMBEDDINGS")
+    redis_url: str = Field(default="redis://127.0.0.1:6379/0", alias="REDIS_URL")
+    chat_cache_ttl_seconds: Annotated[int, Field(ge=0)] = Field(default=900, alias="CHAT_CACHE_TTL_SECONDS")
+    celery_broker_url: str = Field(default="amqp://guest:guest@127.0.0.1:5672//", alias="CELERY_BROKER_URL")
+    celery_result_backend: str = Field(default="redis://127.0.0.1:6379/1", alias="CELERY_RESULT_BACKEND")
+    sensitive_doc_keywords: str = Field(
+        default="سري,سريه,سريّة,sensitive,classified",
+        alias="SENSITIVE_DOC_KEYWORDS",
+    )
+    draft_doc_keywords: str = Field(
+        default="مسودة,مسوّدة,draft,مشروع",
+        alias="DRAFT_DOC_KEYWORDS",
+    )
+    embedding_model_candidates: str = Field(
+        default="models/gemini-embedding-001,gemini-embedding-001,models/text-embedding-004,text-embedding-004",
+        alias="EMBEDDING_MODEL_CANDIDATES",
+    )
+    search_semantic_weight: Annotated[float, Field(ge=0.0)] = Field(
+        default=0.8, alias="SEARCH_SEMANTIC_WEIGHT"
+    )
+    search_keyword_weight: Annotated[float, Field(ge=0.0)] = Field(
+        default=0.2, alias="SEARCH_KEYWORD_WEIGHT"
+    )
 
     # ── Validators ───────────────────────────────────────────────────────
     @field_validator("gemini_model", mode="before")
@@ -81,6 +112,11 @@ class Settings(BaseSettings):
         """Remove stray whitespace / quotes from the model name."""
         return str(v).strip().strip('"').strip("'")
 
+    @field_validator("embedding_model_candidates", mode="before")
+    @classmethod
+    def _strip_embedding_candidates(cls, v: str) -> str:
+        return str(v).strip()
+
     # ── Derived properties ───────────────────────────────────────────────
     @property
     def postgres_async_dsn(self) -> str:
@@ -88,6 +124,24 @@ class Settings(BaseSettings):
             f"postgresql+asyncpg://{self.db_user}:{self.db_password}"
             f"@{self.db_host}:{self.db_port}/{self.db_name}"
         )
+
+    @property
+    def embedding_models(self) -> list[str]:
+        models: list[str] = []
+        for item in self.embedding_model_candidates.split(","):
+            name = item.strip()
+            if not name or name in models:
+                continue
+            models.append(name)
+        return models
+
+    @property
+    def sensitive_keywords(self) -> list[str]:
+        return [item.strip().lower() for item in self.sensitive_doc_keywords.split(",") if item.strip()]
+
+    @property
+    def draft_keywords(self) -> list[str]:
+        return [item.strip().lower() for item in self.draft_doc_keywords.split(",") if item.strip()]
 
 
 settings = Settings()

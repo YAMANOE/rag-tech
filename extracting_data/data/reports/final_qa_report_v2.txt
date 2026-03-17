@@ -21,6 +21,6 @@ RESULT: 11/11 checks passed  |  0 failures
 Key metrics:
   documents : 99 rows, 99 unique slugs
   sections  : 8512 rows
-  entities  : 579 rows, 298 unique names
-  topics    : 120 rows, 99 docs covered
+  entities  : 549 rows, 270 unique names
+  topics    : 147 rows, 99 docs covered
   doc_types : {'law': 96, 'regulation': 2, 'constitution': 1}

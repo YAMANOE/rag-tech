@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
     if (!user) return fail("Unauthorized.", 401);
 
     const body = (await request.json().catch(() => ({}))) as { title?: string };
-    const title = body.title?.trim() || null;
+    const title = body.title?.trim() || "";
 
     const { rows } = await db.query<{ chat_session_id: string }>(
       `

@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.authz_middleware import authz_middleware
 from app.api.chat import router as chat_router
 from app.api.legislation import router as legislation_router
 from app.api.stream import QueueLogHandler, router as stream_router
@@ -37,6 +38,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
+app.middleware("http")(authz_middleware)
 
 # CORS — allow Next.js frontend in dev and Docker
 app.add_middleware(

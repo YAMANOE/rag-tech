@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1947-954",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1947-954_20260316_104145.txt",
+  "cleaned_at": "2026-03-16T10:41:51.849586+00:00",
+  "original_text": "نظام\n\nرقم 954 \n\nلسنة 1947\n\nنظام اللوازم\n\n954\n\nنظام اللوازم\n\n1947\n\nالمنشور على الصفحة951\n\nمن عدد الجريدة الرسمية رقم 919\n\n بتاريخ 09/16/1947\n\nالمادة 1\n\n1- تعدل المادة السابعة من نظام اللوازم المنشور في العدد (344) من الجريدة الرسمية كما يلي:-\n\nتشكل لجنة عطاءات مركزية في عمان للمشتريات المحلية من رئيس وعضوين يعينهم رئيس الوزراء ويعين ايضا سكرتيرا لهذه\n\nاللجنة.\n\nالمادة 2\n\n2- يعمل بهذا النظام من بداية شهر ايلول سنة 1947.\n\n1947/8/8.",
+  "normalized_text": "نظام\n\nرقم 954 \n\nلسنه 1947\n\nنظام اللوازم\n\n954\n\nنظام اللوازم\n\n1947\n\nالمنشور علي الصفحة951\n\nمن عدد الجريده الرسميه رقم 919\n\n بتاريخ 09/16/1947\n\nالماده 1\n\n1- تعدل الماده السابعه من نظام اللوازم المنشور في العدد (344) من الجريده الرسميه كما يلي:-\n\nتشكل لجنه عطاءات مركزيه في عمان للمشتريات المحليه من رئيس وعضوين يعينهم رئيس الوزراء ويعين ايضا سكرتيرا لهذه\n\nاللجنه.\n\nالماده 2\n\n2- يعمل بهذا النظام من بدايه شهر ايلول سنه 1947.\n\n1947/8/8.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 439,
+      "chars_after": 439,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 439,
+      "chars_after": 439,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 439,
+      "chars_after": 439,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 439,
+      "chars_after": 437,
+      "changes": 2
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 437,
+      "chars_after": 437,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 437,
+      "chars_after": 431,
+      "changes": 6
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 431,
+      "chars_after": 431,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 431,
+      "chars_after": 431,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 431,
+      "chars_after": 431,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 431,
+      "chars_after": 431,
+      "changes": 0
+    }
+  ]
+}

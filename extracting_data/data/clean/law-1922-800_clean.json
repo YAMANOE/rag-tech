@@ -1,0 +1,81 @@
+{
+  "doc_slug": "law-1922-800",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-1922-800_20260316_095757.txt",
+  "cleaned_at": "2026-03-16T09:58:03.051182+00:00",
+  "original_text": "قانون\n\nرقم 800 \n\nلسنة 1922\n\nذيل لقانون بشأن اعفاء بقايا الاموال الاميرية لسني 1921-1922-1923\n\n800\n\nذيل لقانون بشأن اعفاء بقايا الاموال الاميرية لسني 1921-1922-1923\n\n1922\n\nالمنشور على الصفحة3\n\nالمادة 0\n\nعملا بحكم الاستثناء الوارد في المادة 39 من القانون الاساسي ينفذ القانون المدرجة صيغته تاليا من تاريخ نشره في\n\nالجريدة الرسمية فورا حيث قد رؤي أن تنفيذه على هذا الوجه ضروري للمصلحة العامة.\n\nذيل للقانون بشأن اعفاء بقايا الأموال الأميرية لسني 1921 ، 1922، 1923\n\nإن التعبير (الاموال الاميرية) الوارد ذكرها في المادة الاولى من القانون بشأن اعفاء بقايا الاموال الاميرية لسني\n\n1921 و1922و 1923 المنشور في العدد (148) من الجريدة الرسمية المؤرخ في 15 كانون الثاني 1927 يشمل اجرة الارض التي\n\nتخص الحكومة.\n\nفي 11 تموز سنة 1927",
+  "normalized_text": "قانون\n\nرقم 800 \n\nلسنه 1922\n\nذيل لقانون بشان اعفاء بقايا الاموال الاميريه لسني 1921-1922-1923\n\n800\n\nذيل لقانون بشان اعفاء بقايا الاموال الاميريه لسني 1921-1922-1923\n\n1922\n\nالمنشور علي الصفحة3\n\nالماده 0\n\nعملا بحكم الاستثناء الوارد في الماده 39 من القانون الاساسي ينفذ القانون المدرجه صيغته تاليا من تاريخ نشره في\n\nالجريده الرسميه فورا حيث قد رؤي ان تنفيذه علي هذا الوجه ضروري للمصلحه العامه.\n\nذيل للقانون بشان اعفاء بقايا الاموال الاميريه لسني 1921 ، 1922، 1923\n\nان التعبير (الاموال الاميريه) الوارد ذكرها في الماده الاولي من القانون بشان اعفاء بقايا الاموال الاميريه لسني\n\n1921 و1922و 1923 المنشور في العدد (148) من الجريده الرسميه المؤرخ في 15 كانون الثاني 1927 يشمل اجره الارض التي\n\nتخص الحكومه.\n\nفي 11 تموز سنه 1927",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 732,
+      "chars_after": 732,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 732,
+      "chars_after": 732,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 732,
+      "chars_after": 732,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 732,
+      "chars_after": 729,
+      "changes": 3
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 729,
+      "chars_after": 729,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 729,
+      "chars_after": 717,
+      "changes": 12
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 717,
+      "chars_after": 717,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 717,
+      "chars_after": 717,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 717,
+      "chars_after": 717,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 717,
+      "chars_after": 717,
+      "changes": 0
+    }
+  ]
+}

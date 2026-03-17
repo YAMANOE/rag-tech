@@ -1,0 +1,81 @@
+{
+  "doc_slug": "law-1922-810",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-1922-810_20260316_095803.txt",
+  "cleaned_at": "2026-03-16T09:58:09.202781+00:00",
+  "original_text": "قانون\n\nرقم 810 \n\nلسنة 1922\n\nقانون ايداع انفاذ مقررات البلديات بشأن الجزاء النقدي لمأموري الملكية\n\n810\n\nقانون ايداع انفاذ مقررات البلديات بشأن الجزاء النقدي لمأموري الملكية\n\n1922\n\nالمنشور على الصفحة19\n\nالمادة 1\n\n\" اللائحة القانونية \"\n\nالمادةالاولى - \n\nتنفذ مقررات المجالس البلدية بشأن الجزاء النقدي من قبل الحكام الاداريين تبعا لاحكام القانون المؤرخ في 14 تشرين\n\n الثاني سنة 1921.\n\nالمادة 2\n\nالمادة الثانية - \n\nيعتبر هذا القانون من تاريخ نشره.\n\nالمادة 3\n\nالمادة الثالثة - \n\nالمستشار الملكي والمستشار القضائي مأموران بتنفيذ احكام هذا القانون.",
+  "normalized_text": "قانون\n\nرقم 810 \n\nلسنه 1922\n\nقانون ايداع انفاذ مقررات البلديات بشان الجزاء النقدي لماموري الملكيه\n\n810\n\nقانون ايداع انفاذ مقررات البلديات بشان الجزاء النقدي لماموري الملكيه\n\n1922\n\nالمنشور علي الصفحة19\n\nالماده 1\n\n\" اللائحه القانونيه \"\n\nالمادةالاولي - \n\nتنفذ مقررات المجالس البلديه بشان الجزاء النقدي من قبل الحكام الاداريين تبعا لاحكام القانون المؤرخ في 14 تشرين\n\n الثاني سنه 1921.\n\nالماده 2\n\nالماده الثانيه - \n\nيعتبر هذا القانون من تاريخ نشره.\n\nالماده 3\n\nالماده الثالثه - \n\nالمستشار الملكي والمستشار القضائي ماموران بتنفيذ احكام هذا القانون.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 552,
+      "chars_after": 552,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 552,
+      "chars_after": 552,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 552,
+      "chars_after": 552,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 552,
+      "chars_after": 551,
+      "changes": 1
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 551,
+      "chars_after": 551,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 551,
+      "chars_after": 540,
+      "changes": 11
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 540,
+      "chars_after": 540,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 540,
+      "chars_after": 540,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 540,
+      "chars_after": 540,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 540,
+      "chars_after": 540,
+      "changes": 0
+    }
+  ]
+}

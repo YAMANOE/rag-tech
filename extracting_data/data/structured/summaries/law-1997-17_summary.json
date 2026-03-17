@@ -12,17 +12,17 @@
   "status": "active",
   "status_normalized": "active",
   "source_status_text": "نافذ",
-  "legal_basis_text": null,
+  "legal_basis_text": "بموجب المادة (14) من القانون.",
   "primary_topic": "topic-education-law",
   "primary_topic_ar": "قانون التعليم",
-  "primary_topic_confidence": 0.5,
-  "entity_count": 30,
-  "section_count": 49,
+  "primary_topic_confidence": 0.9,
+  "entity_count": 13,
+  "section_count": 122,
   "article_count": 35,
   "relationship_count": 0,
-  "has_legal_basis": false,
+  "has_legal_basis": true,
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=257&LegislationType=2&isMod=false",
   "json_path": "docs/law-1997-17.json",
   "summary_path": "summaries/law-1997-17_summary.json",
-  "structured_at": "2026-03-14T18:08:34.189796+00:00"
+  "structured_at": "2026-03-16T09:42:28.947725+00:00"
 }

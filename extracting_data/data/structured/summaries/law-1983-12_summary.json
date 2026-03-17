@@ -13,8 +13,8 @@
   "status_normalized": "active",
   "source_status_text": "نافذ",
   "legal_basis_text": null,
-  "primary_topic": "topic-agricultural-insurance-law",
-  "primary_topic_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
+  "primary_topic": "topic-international-agreements-law",
+  "primary_topic_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
   "primary_topic_confidence": 1.0,
   "entity_count": 0,
   "section_count": 5,
@@ -24,5 +24,5 @@
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1101&LegislationType=2&isMod=false",
   "json_path": "docs/law-1983-12.json",
   "summary_path": "summaries/law-1983-12_summary.json",
-  "structured_at": "2026-03-14T18:13:27.745387+00:00"
+  "structured_at": "2026-03-16T09:46:43.103718+00:00"
 }

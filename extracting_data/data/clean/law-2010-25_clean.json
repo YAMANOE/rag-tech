@@ -1,0 +1,81 @@
+{
+  "doc_slug": "law-2010-25",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-2010-25_20260316_093624.txt",
+  "cleaned_at": "2026-03-16T09:36:33.187379+00:00",
+  "original_text": "قانون\n\nرقم 25 \n\nلسنة 2010\n\nقانون التصديق على اتفاقية الشراكة لإقامة منطقة تجارة حرة بين المملكة الاردنية الهاشمية والجمهورية التركية\n\n25\n\nقانون التصديق على اتفاقية الشراكة لإقامة منطقة تجارة حرة بين المملكة الاردنية الهاشمية والجمهورية التركية\n\n2010\n\nالمنشور على الصفحة4227\n\nمن عدد الجريدة الرسمية رقم 5042\n\n بتاريخ 07/15/2010\n\nالمادة 1\n\nيسمى هذا القانون ( قانون التصديق على اتفاقية الشراكة لإقامة منطقة تجارة حرة بين المملكة الأردنية الهاشمية \n\nوالجمهورية التركية لسنة 2010 ) ويعمل به من تاريخ نشره في الجريدة الرسمية 0\n\nالمادة 2\n\nتعتبر اتفاقية الشراكة لإقامة منطقة تجارة حرة بين المملكة الأردنية الهاشمية والجمهورية التركية الملحقة بهذا \n\nالقانون وملاحقها صحيحة ونافذة بالنسبة لجميع الغايات المتوخاة منها 0\n\nالمادة 3\n\nرئيس الوزراء والوزراء مكلفون بتنفيذ احكام هذا القانون 0",
+  "normalized_text": "قانون\n\nرقم 25 \n\nلسنه 2010\n\nقانون التصديق علي اتفاقيه الشراكه لاقامه منطقه تجاره حره بين المملكه الاردنيه الهاشميه والجمهوريه التركيه\n\n25\n\nقانون التصديق علي اتفاقيه الشراكه لاقامه منطقه تجاره حره بين المملكه الاردنيه الهاشميه والجمهوريه التركيه\n\n2010\n\nالمنشور علي الصفحة4227\n\nمن عدد الجريده الرسميه رقم 5042\n\n بتاريخ 07/15/2010\n\nالماده 1\n\nيسمي هذا القانون ( قانون التصديق علي اتفاقيه الشراكه لاقامه منطقه تجاره حره بين المملكه الاردنيه الهاشميه \n\nوالجمهوريه التركيه لسنه 2010 ) ويعمل به من تاريخ نشره في الجريده الرسميه 0\n\nالماده 2\n\nتعتبر اتفاقيه الشراكه لاقامه منطقه تجاره حره بين المملكه الاردنيه الهاشميه والجمهوريه التركيه الملحقه بهذا \n\nالقانون وملاحقها صحيحه ونافذه بالنسبه لجميع الغايات المتوخاه منها 0\n\nالماده 3\n\nرئيس الوزراء والوزراء مكلفون بتنفيذ احكام هذا القانون 0",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 782,
+      "chars_after": 782,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 782,
+      "chars_after": 782,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 782,
+      "chars_after": 782,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 782,
+      "chars_after": 782,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 782,
+      "chars_after": 782,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 782,
+      "chars_after": 775,
+      "changes": 7
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 775,
+      "chars_after": 775,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 775,
+      "chars_after": 775,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 775,
+      "chars_after": 775,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 775,
+      "chars_after": 775,
+      "changes": 0
+    }
+  ]
+}

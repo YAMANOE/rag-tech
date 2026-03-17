@@ -4,6 +4,7 @@ import asyncio
 import json
 import math
 import re
+import threading
 from contextlib import suppress
 from typing import Any
 
@@ -22,6 +23,23 @@ _EN_STOPWORDS = {
     "the", "a", "an", "what", "is", "are", "of", "in", "on", "for", "to", "and", "or", "today",
     "weather", "legal", "basis", "law",
 }
+
+_EN_ARABIC_LEGAL_HINTS = {
+    "bribery": "رشوة",
+    "bribe": "رشوة",
+    "penalty": "عقوبة",
+    "punishment": "عقوبة",
+    "law": "قانون",
+    "article": "مادة",
+    "constitution": "دستور",
+    "criminal": "جنائي",
+    "crime": "جريمة",
+    "amendment": "تعديل",
+    "draft": "مسودة",
+}
+
+_pool_singleton: ConnectionPool | None = None
+_pool_lock = threading.Lock()
 
 
 def _normalize_text(value: str) -> str:
@@ -43,20 +61,37 @@ def _tokenize_query(query_text: str) -> list[str]:
         filtered.append(token)
 
     if filtered:
-        return filtered
+        expanded = list(filtered)
+        for token in filtered:
+            hint = _EN_ARABIC_LEGAL_HINTS.get(token)
+            if hint and hint not in expanded:
+                expanded.append(hint)
+        return expanded
 
     return tokens[:6]
 
 
 def _connect_pool() -> ConnectionPool:
-    cfg = Config()
-    cfg.max_connection_pool_size = 5
+    global _pool_singleton
 
-    pool = ConnectionPool()
-    ok = pool.init([(settings.nebula_host, settings.nebula_port)], cfg)
-    if not ok:
-        raise RuntimeError("Failed to initialize Nebula connection pool.")
-    return pool
+    if _pool_singleton is not None:
+        return _pool_singleton
+
+    with _pool_lock:
+        if _pool_singleton is not None:
+            return _pool_singleton
+
+        cfg = Config()
+        cfg.max_connection_pool_size = 12
+
+        pool = ConnectionPool()
+        ok = pool.init([(settings.nebula_host, settings.nebula_port)], cfg)
+        if not ok:
+            raise RuntimeError("Failed to initialize Nebula connection pool.")
+
+        _pool_singleton = pool
+
+    return _pool_singleton
 
 
 def _open_session(pool: ConnectionPool):
@@ -126,7 +161,8 @@ def _run_vector_query_sync(query_embedding: list[float], top_k: int) -> list[dic
     YIELD
       Section.doc_slug AS doc_slug,
       Section.section_label AS section_label,
-      Section.normalized_text AS normalized_text
+            Section.normalized_text AS normalized_text,
+            Section.raw_text AS raw_text
     USING INDEX section_embedding_index
     ORDER BY vector_distance(Section.embedding, [{embedding_literal}], "cosine") ASC
     LIMIT {top_k};
@@ -138,7 +174,8 @@ def _run_vector_query_sync(query_embedding: list[float], top_k: int) -> list[dic
     RETURN
       s.Section.doc_slug AS doc_slug,
       s.Section.section_label AS section_label,
-      s.Section.normalized_text AS normalized_text
+            s.Section.normalized_text AS normalized_text,
+            s.Section.raw_text AS raw_text
     ORDER BY vector_distance(s.Section.embedding, [{embedding_literal}], "cosine") ASC
     LIMIT {top_k};
     """
@@ -150,14 +187,14 @@ def _run_vector_query_sync(query_embedding: list[float], top_k: int) -> list[dic
       s.Section.doc_slug AS doc_slug,
       s.Section.section_label AS section_label,
       s.Section.normalized_text AS normalized_text,
+    s.Section.raw_text AS raw_text,
       s.Section.embedding AS embedding
         LIMIT {settings.nebula_section_scan_limit};
     """
 
     pool = _connect_pool()
+    session = _open_session(pool)
     try:
-        session = _open_session(pool)
-        try:
             try:
                 raw = session.execute_json(vector_query_with_index)
                 parsed = json.loads(raw)
@@ -217,18 +254,16 @@ def _run_vector_query_sync(query_embedding: list[float], top_k: int) -> list[dic
                             "doc_slug": row.get("doc_slug", ""),
                             "section_label": row.get("section_label", ""),
                             "normalized_text": row.get("normalized_text", ""),
+                            "raw_text": row.get("raw_text", ""),
                         },
                     )
                 )
 
             scored.sort(key=lambda item: item[0], reverse=True)
             return [item[1] for item in scored[:top_k]]
-        finally:
-            with suppress(Exception):
-                session.release()
     finally:
         with suppress(Exception):
-            pool.close()
+            session.release()
 
 
 def _run_traversal_query_sync(node_ref: str, max_hops: int) -> list[dict[str, Any]]:
@@ -263,9 +298,8 @@ def _run_traversal_query_sync(node_ref: str, max_hops: int) -> list[dict[str, An
     """
 
     pool = _connect_pool()
+    session = _open_session(pool)
     try:
-        session = _open_session(pool)
-        try:
             merged_rows: list[dict[str, Any]] = []
             for query in (doc_query, section_query):
                 try:
@@ -289,12 +323,9 @@ def _run_traversal_query_sync(node_ref: str, max_hops: int) -> list[dict[str, An
                 unique.append(row)
 
             return unique[: max(1, 25 * max_hops)]
-        finally:
-            with suppress(Exception):
-                session.release()
     finally:
         with suppress(Exception):
-            pool.close()
+            session.release()
 
 
 async def query_similar_sections_by_embedding(query_embedding: list[float], top_k: int = 3) -> list[dict[str, Any]]:
@@ -308,7 +339,8 @@ def _run_keyword_query_sync(query_text: str, top_k: int) -> list[dict[str, Any]]
     RETURN
       s.Section.doc_slug AS doc_slug,
       s.Section.section_label AS section_label,
-      s.Section.normalized_text AS normalized_text
+            s.Section.normalized_text AS normalized_text,
+            s.Section.raw_text AS raw_text
         LIMIT {settings.nebula_section_scan_limit};
     """
 
@@ -318,9 +350,8 @@ def _run_keyword_query_sync(query_text: str, top_k: int) -> list[dict[str, Any]]
         return []
 
     pool = _connect_pool()
+    session = _open_session(pool)
     try:
-        session = _open_session(pool)
-        try:
             raw = session.execute_json(section_scan_query)
             parsed = json.loads(raw)
             scanned_rows = _extract_rows(parsed)
@@ -349,18 +380,16 @@ def _run_keyword_query_sync(query_text: str, top_k: int) -> list[dict[str, Any]]
                                 "doc_slug": row.get("doc_slug", ""),
                                 "section_label": row.get("section_label", ""),
                                 "normalized_text": text,
+                                "raw_text": row.get("raw_text", ""),
                             },
                         )
                     )
 
             scored.sort(key=lambda item: item[0], reverse=True)
             return [item[1] for item in scored[:top_k]]
-        finally:
-            with suppress(Exception):
-                session.release()
     finally:
         with suppress(Exception):
-            pool.close()
+            session.release()
 
 
 async def query_sections_by_keyword(query_text: str, top_k: int = 3) -> list[dict[str, Any]]:
@@ -369,6 +398,134 @@ async def query_sections_by_keyword(query_text: str, top_k: int = 3) -> list[dic
 
 async def query_legal_graph_neighbors(node_ref: str, max_hops: int = 2) -> list[dict[str, Any]]:
     return await asyncio.to_thread(_run_traversal_query_sync, node_ref, max_hops)
+
+
+def _run_chronology_query_sync(doc_slug: str) -> list[dict[str, Any]]:
+    escaped = doc_slug.replace('"', '\\"')
+    query = f"""
+    USE {settings.nebula_space};
+    MATCH (d:Document)-[e:AMENDS|SUPERSEDES|REPEALS]->(n:Document)
+    WHERE d.Document.doc_slug == "{escaped}" OR n.Document.doc_slug == "{escaped}"
+    RETURN
+      d.Document.doc_slug AS source_doc_slug,
+      n.Document.doc_slug AS target_doc_slug,
+      type(e) AS edge_type,
+      d.Document.title_ar AS source_title_ar,
+      n.Document.title_ar AS target_title_ar
+    LIMIT 100;
+    """
+
+    pool = _connect_pool()
+    session = _open_session(pool)
+    try:
+            raw = session.execute_json(query)
+            parsed = json.loads(raw)
+            return _extract_rows(parsed)
+    finally:
+        with suppress(Exception):
+            session.release()
+
+
+async def query_document_chronology(doc_slug: str) -> list[dict[str, Any]]:
+    return await asyncio.to_thread(_run_chronology_query_sync, doc_slug)
+
+
+def _run_document_relations_sync(
+    doc_slug: str,
+    edge_types: list[str] | None = None,
+    limit: int = 200,
+) -> list[dict[str, Any]]:
+    escaped = doc_slug.replace('"', '\\"')
+    relation_edges = edge_types or [
+        "AMENDS",
+        "REPEALS",
+        "BASED_ON",
+        "IMPLEMENTS",
+        "SUPPLEMENTS",
+        "SUPERSEDES",
+        "REFERS_TO",
+    ]
+    relation_edges = [edge.strip().upper() for edge in relation_edges if edge.strip()]
+    if not relation_edges:
+        return []
+
+    edge_selector = "|".join(relation_edges)
+    safe_limit = max(1, min(limit, 1000))
+    query = f"""
+    USE {settings.nebula_space};
+    MATCH (a:Document)-[e:{edge_selector}]-(b:Document)
+    WHERE a.Document.doc_slug == "{escaped}" OR b.Document.doc_slug == "{escaped}"
+    RETURN
+      a.Document.doc_slug AS source_doc_slug,
+      b.Document.doc_slug AS target_doc_slug,
+      type(e) AS edge_type,
+      a.Document.title_ar AS source_title_ar,
+      b.Document.title_ar AS target_title_ar
+    LIMIT {safe_limit};
+    """
+
+    pool = _connect_pool()
+    session = _open_session(pool)
+    try:
+            raw = session.execute_json(query)
+            parsed = json.loads(raw)
+            return _extract_rows(parsed)
+    finally:
+        with suppress(Exception):
+            session.release()
+
+
+def _run_document_conflicts_sync(doc_slug: str, limit: int = 200) -> list[dict[str, Any]]:
+    return _run_document_relations_sync(
+        doc_slug=doc_slug,
+        edge_types=["AMENDS", "REPEALS", "SUPERSEDES"],
+        limit=limit,
+    )
+
+
+def _run_document_versions_sync(doc_slug: str, limit: int = 500) -> list[dict[str, Any]]:
+    escaped = doc_slug.replace('"', '\\"')
+    safe_limit = max(1, min(limit, 2000))
+    query = f"""
+    USE {settings.nebula_space};
+    MATCH (d:Document)-[:HAS_VERSION]->(v:Version)
+    WHERE d.Document.doc_slug == "{escaped}"
+    OPTIONAL MATCH (v)-[:HAS_SECTION]->(s:Section)
+    RETURN
+      d.Document.doc_slug AS doc_slug,
+      v.Version.version_id AS version_id,
+      v.Version.version_label AS version_label,
+      v.Version.issue_date AS issue_date,
+      s.Section.section_id AS section_id,
+      s.Section.section_label AS section_label
+    LIMIT {safe_limit};
+    """
+
+    pool = _connect_pool()
+    session = _open_session(pool)
+    try:
+            raw = session.execute_json(query)
+            parsed = json.loads(raw)
+            return _extract_rows(parsed)
+    finally:
+        with suppress(Exception):
+            session.release()
+
+
+async def query_document_relations(
+    doc_slug: str,
+    edge_types: list[str] | None = None,
+    limit: int = 200,
+) -> list[dict[str, Any]]:
+    return await asyncio.to_thread(_run_document_relations_sync, doc_slug, edge_types, limit)
+
+
+async def query_document_conflicts(doc_slug: str, limit: int = 200) -> list[dict[str, Any]]:
+    return await asyncio.to_thread(_run_document_conflicts_sync, doc_slug, limit)
+
+
+async def query_document_versions(doc_slug: str, limit: int = 500) -> list[dict[str, Any]]:
+    return await asyncio.to_thread(_run_document_versions_sync, doc_slug, limit)
 
 
 def _run_list_documents_sync() -> list[dict[str, Any]]:
@@ -383,18 +540,14 @@ def _run_list_documents_sync() -> list[dict[str, Any]]:
     LIMIT 500;
     """
     pool = _connect_pool()
+    session = _open_session(pool)
     try:
-        session = _open_session(pool)
-        try:
             raw = session.execute_json(query)
             parsed = json.loads(raw)
             return _extract_rows(parsed)
-        finally:
-            with suppress(Exception):
-                session.release()
     finally:
         with suppress(Exception):
-            pool.close()
+            session.release()
 
 
 def _run_get_document_sections_sync(doc_slug: str) -> list[dict[str, Any]]:
@@ -423,9 +576,8 @@ def _run_get_document_sections_sync(doc_slug: str) -> list[dict[str, Any]]:
     LIMIT 500;
     """
     pool = _connect_pool()
+    session = _open_session(pool)
     try:
-        session = _open_session(pool)
-        try:
             doc_rows: list[dict[str, Any]] = []
             try:
                 raw = session.execute_json(doc_query)
@@ -457,12 +609,9 @@ def _run_get_document_sections_sync(doc_slug: str) -> list[dict[str, Any]]:
                     for s in section_rows
                 ],
             }]
-        finally:
-            with suppress(Exception):
-                session.release()
     finally:
         with suppress(Exception):
-            pool.close()
+            session.release()
 
 
 async def list_all_documents() -> list[dict[str, Any]]:

@@ -16,13 +16,13 @@
   "primary_topic": "topic-agricultural-insurance-law",
   "primary_topic_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
   "primary_topic_confidence": 1.0,
-  "entity_count": 14,
-  "section_count": 31,
+  "entity_count": 7,
+  "section_count": 72,
   "article_count": 23,
   "relationship_count": 0,
   "has_legal_basis": true,
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1742&LegislationType=2&isMod=false",
   "json_path": "docs/law-1997-19.json",
   "summary_path": "summaries/law-1997-19_summary.json",
-  "structured_at": "2026-03-14T18:09:03.226031+00:00"
+  "structured_at": "2026-03-16T09:42:49.329568+00:00"
 }

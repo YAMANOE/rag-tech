@@ -13,16 +13,16 @@
   "status_normalized": "active",
   "source_status_text": "نافذ",
   "legal_basis_text": "بمقتضى أحكام هذا القانون والأنظمة الصادرة بمقتضاه ومؤسس من قبل أشخاص طبيعيين أو اعتباريين أو كليهما يرتبطون طوعاً من خلال ملكيتهم المشتركة وإدارتهم المنتخبة لتحقيق أهدافهم التعاونية المشتركة.",
-  "primary_topic": null,
-  "primary_topic_ar": null,
-  "primary_topic_confidence": null,
-  "entity_count": 10,
-  "section_count": 33,
+  "primary_topic": "topic-commercial-law",
+  "primary_topic_ar": "القانون التجاري",
+  "primary_topic_confidence": 0.9,
+  "entity_count": 7,
+  "section_count": 67,
   "article_count": 25,
   "relationship_count": 1,
   "has_legal_basis": true,
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3436&LegislationType=2&isMod=false",
   "json_path": "docs/law-2025-13.json",
   "summary_path": "summaries/law-2025-13_summary.json",
-  "structured_at": "2026-03-14T17:58:20.992504+00:00"
+  "structured_at": "2026-03-16T09:34:12.311171+00:00"
 }

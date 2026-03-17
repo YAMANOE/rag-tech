@@ -8,6 +8,9 @@ services:
     environment:
       DB_HOST: postgres
       NEBULA_HOST: nebula-graphd
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: amqp://guest:guest@rabbitmq:5672//
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
       PYTHONUNBUFFERED: "1"
     command: >
       sh -lc "uv venv /opt/venv &&
@@ -27,6 +30,10 @@ services:
       postgres:
         condition: service_healthy
       nebula-graphd:
+        condition: service_started
+      redis:
+        condition: service_started
+      rabbitmq:
         condition: service_started
     networks:
       - nebula-net
@@ -135,6 +142,23 @@ services:
       - --heartbeat_interval_secs=2
     ports:
       - "9669:9669"
+    networks:
+      - nebula-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: regtech-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - nebula-net
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: regtech-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
     networks:
       - nebula-net
 

@@ -1,0 +1,130 @@
+{
+  "doc_slug": "regulation-1929-810",
+  "structured_at": "2026-03-16T10:46:30.910535+00:00",
+  "document": {
+    "doc_id": "f30121c1-63d5-50aa-b68e-88208f63a76f",
+    "doc_slug": "regulation-1929-810",
+    "title_ar": "نسخة نظام في اصول المحاكم (المحاكم الشرعية ) صدر بموافقة سمو الامير المعظم محكمة معان الشرعية رقم 810 لسنة 1929",
+    "title_en": null,
+    "doc_type": "regulation",
+    "doc_number": "810",
+    "issue_year": 1929,
+    "issuing_entity_id": "entity-court-mhkm-m-n-lshr-y",
+    "issuing_entity_name_ar": "محكمة معان الشرعية",
+    "official_gazette_number": null,
+    "publication_date": null,
+    "effective_date": null,
+    "repeal_date": null,
+    "status": "active",
+    "status_normalized": "active",
+    "source_status_text": "نافذ",
+    "legal_basis_text": null,
+    "applicability_scope": "unknown",
+    "applicability_sectors": [],
+    "applicability_entities": [],
+    "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1364&LegislationType=3&isMod=false",
+    "fetch_date": "2026-03-16T10:46:30.847967+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1929-810_20260316_104623.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/regulation-1929-810_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+  },
+  "versions": [
+    {
+      "version_id": "regulation-1929-810-v1",
+      "doc_id": "f30121c1-63d5-50aa-b68e-88208f63a76f",
+      "doc_slug": "regulation-1929-810",
+      "version_number": 1,
+      "version_type": "original",
+      "effective_from": null,
+      "effective_to": null,
+      "is_current": true,
+      "amendment_doc_id": null,
+      "amendment_doc_slug": null,
+      "full_text_original": "نظام\n\nرقم 810 \n\nلسنة 1929\n\nنسخة نظام في اصول المحاكم (المحاكم الشرعية ) صدر بموافقة سمو الامير المعظم محكمة معان الشرعية\n\n810\n\nنسخة نظام في اصول المحاكم (المحاكم الشرعية ) صدر بموافقة سمو الامير المعظم محكمة معان الشرعية\n\n1929\n\nالمنشور على الصفحة3\n\nالمادة 1\n\nتشمل صلاحية قاضي معان الشرعي مقاطعة العقبة",
+      "full_text_normalized": "نظام\n\nرقم 810 \n\nلسنه 1929\n\nنسخه نظام في اصول المحاكم (المحاكم الشرعيه ) صدر بموافقه سمو الامير المعظم محكمه معان الشرعيه\n\n810\n\nنسخه نظام في اصول المحاكم (المحاكم الشرعيه ) صدر بموافقه سمو الامير المعظم محكمه معان الشرعيه\n\n1929\n\nالمنشور علي الصفحة3\n\nالماده 1\n\nتشمل صلاحيه قاضي معان الشرعي مقاطعه العقبه",
+      "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1364&LegislationType=3&isMod=false",
+      "version_notes": ""
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "regulation-1929-810-v1-pre-0000",
+      "version_id": "regulation-1929-810-v1",
+      "doc_id": "f30121c1-63d5-50aa-b68e-88208f63a76f",
+      "doc_slug": "regulation-1929-810",
+      "section_type": "preamble",
+      "section_number": null,
+      "section_label": "ديباجة",
+      "parent_section_id": null,
+      "display_order": 0,
+      "original_text": "نظام\nرقم 810 \nلسنة 1929\nنسخة نظام في اصول المحاكم (المحاكم الشرعية ) صدر بموافقة سمو الامير المعظم محكمة معان الشرعية\n810\nنسخة نظام في اصول المحاكم (المحاكم الشرعية ) صدر بموافقة سمو الامير المعظم محكمة معان الشرعية\n1929\nالمنشور على الصفحة3",
+      "normalized_text": "نظام\nرقم 810 \nلسنه 1929\nنسخه نظام في اصول المحاكم (المحاكم الشرعيه ) صدر بموافقه سمو الامير المعظم محكمه معان الشرعيه\n810\nنسخه نظام في اصول المحاكم (المحاكم الشرعيه ) صدر بموافقه سمو الامير المعظم محكمه معان الشرعيه\n1929\nالمنشور علي الصفحة3",
+      "word_count": 42,
+      "compliance_relevant": false,
+      "contains_obligation": false,
+      "contains_prohibition": false,
+      "contains_approval_requirement": false,
+      "contains_deadline": false,
+      "contains_exception": false,
+      "contains_reporting_requirement": false,
+      "applicability_targets": null,
+      "legal_rules_json": null,
+      "evidence_hints_json": null
+    },
+    {
+      "section_id": "regulation-1929-810-v1-art-0002",
+      "version_id": "regulation-1929-810-v1",
+      "doc_id": "f30121c1-63d5-50aa-b68e-88208f63a76f",
+      "doc_slug": "regulation-1929-810",
+      "section_type": "article",
+      "section_number": "1",
+      "section_label": "المادة 1",
+      "parent_section_id": null,
+      "display_order": 2,
+      "original_text": "المادة 1\nتشمل صلاحية قاضي معان الشرعي مقاطعة العقبة",
+      "normalized_text": "الماده 1\nتشمل صلاحيه قاضي معان الشرعي مقاطعه العقبه",
+      "word_count": 9,
+      "compliance_relevant": false,
+      "contains_obligation": false,
+      "contains_prohibition": false,
+      "contains_approval_requirement": false,
+      "contains_deadline": false,
+      "contains_exception": false,
+      "contains_reporting_requirement": false,
+      "applicability_targets": null,
+      "legal_rules_json": null,
+      "evidence_hints_json": null
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "entity-court-mhkm-m-n-lshr-y",
+      "entity_slug": "court-mhkm-m-n-lshr-y",
+      "entity_name_ar": "محكمة معان الشرعية",
+      "entity_name_en": null,
+      "entity_type": "court",
+      "parent_entity_id": null,
+      "notes": ""
+    }
+  ],
+  "topic_assignments": [
+    {
+      "assignment_id": "fe9948f3-b42f-5620-9342-9acc5fa124af",
+      "doc_id": "f30121c1-63d5-50aa-b68e-88208f63a76f",
+      "topic_id": "topic-judiciary-legal-profession",
+      "topic_name_ar": "القضاء والمهن القانونية",
+      "is_primary": true,
+      "confidence": 1.0,
+      "extraction_method": "keyword",
+      "matched_keywords": [
+        "المحاكم",
+        "المحاكم الشرعية",
+        "محكمة"
+      ]
+    }
+  ],
+  "relationships": []
+}

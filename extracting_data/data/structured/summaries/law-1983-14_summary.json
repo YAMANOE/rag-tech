@@ -13,9 +13,9 @@
   "status_normalized": "active",
   "source_status_text": "نافذ",
   "legal_basis_text": null,
-  "primary_topic": null,
-  "primary_topic_ar": null,
-  "primary_topic_confidence": null,
+  "primary_topic": "topic-environmental-law",
+  "primary_topic_ar": "قانون البيئة والموارد الطبيعية",
+  "primary_topic_confidence": 1.0,
   "entity_count": 0,
   "section_count": 4,
   "article_count": 3,
@@ -24,5 +24,5 @@
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=468&LegislationType=2&isMod=false",
   "json_path": "docs/law-1983-14.json",
   "summary_path": "summaries/law-1983-14_summary.json",
-  "structured_at": "2026-03-14T18:14:01.302580+00:00"
+  "structured_at": "2026-03-16T09:47:05.537528+00:00"
 }

@@ -18,6 +18,21 @@ from app.core.config import settings
 logger = logging.getLogger(__name__)
 
 
+def _is_not_found_error(exc: Exception) -> bool:
+    text = str(exc).lower()
+    return "404" in text or "not found" in text
+
+
+def _is_backoff_worthy_error(exc: Exception) -> bool:
+    text = str(exc).lower()
+    return (
+        "429" in text
+        or "quota" in text
+        or "resource_exhausted" in text
+        or "rate limit" in text
+    )
+
+
 def _escape(value: str) -> str:
     return value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 
@@ -120,6 +135,27 @@ def _collect_structured_files(base_path: Path) -> list[Path]:
         slug_map[slug] = p
 
     return list(slug_map.values())
+
+
+def _collect_structured_files_for_slug(base_path: Path, doc_slug: str) -> list[Path]:
+    slug = doc_slug.strip()
+    if not slug:
+        return []
+
+    docs_dir = base_path / "docs"
+    summaries_dir = base_path / "summaries"
+
+    candidates: list[Path] = []
+    doc_file = docs_dir / f"{slug}.json"
+    summary_file = summaries_dir / f"{slug}_summary.json"
+    direct_file = base_path / f"{slug}.json"
+    direct_summary_file = base_path / f"{slug}_summary.json"
+
+    for path in (doc_file, summary_file, direct_file, direct_summary_file):
+        if path.exists() and path.is_file():
+            candidates.append(path)
+
+    return candidates
 
 
 def _run_command(session, command: str) -> None:
@@ -244,12 +280,8 @@ class StructuredGraphIngestor:
         if not settings.google_api_key.strip():
             raise RuntimeError("GOOGLE_API_KEY is required to generate section embeddings.")
 
-        self._embedding_models = [
-            "models/gemini-embedding-001",
-            "gemini-embedding-001",
-            "models/text-embedding-004",
-            "text-embedding-004",
-        ]
+        self._embedding_models = settings.embedding_models
+        self._unsupported_embedding_models: set[str] = set()
         resolved_batch_size = (
             embedding_batch_size if embedding_batch_size is not None else settings.ingestion_embedding_batch_size
         )
@@ -261,6 +293,70 @@ class StructuredGraphIngestor:
         self._embedding_batch_size = max(1, resolved_batch_size)
         self._embedding_min_interval_seconds = max(0.0, resolved_min_interval)
         self._last_embedding_call_at = 0.0
+        self._embedding_disabled_for_run = False
+        self._embedding_disabled_reason = ""
+        self._logged_embedding_unavailable = False
+
+    def _validate_embeddings_or_raise(self, texts: list[str], vectors: list[list[float]], context: str) -> None:
+        if len(vectors) != len(texts):
+            raise RuntimeError(
+                f"Embedding generation mismatch for {context}: expected {len(texts)} vectors, got {len(vectors)}"
+            )
+
+        if not settings.ingestion_require_embeddings:
+            return
+
+        for idx, vector in enumerate(vectors):
+            if not isinstance(vector, list) or len(vector) != settings.nebula_section_embedding_dim:
+                raise RuntimeError(
+                    f"Missing/invalid embedding for {context} item {idx + 1}; "
+                    f"expected dimension {settings.nebula_section_embedding_dim}, got {len(vector) if isinstance(vector, list) else 'non-list'}"
+                )
+
+    def _verify_embedding_integrity(self, session, doc_slug: str | None = None) -> None:
+        where_clause = ""
+        if doc_slug:
+            where_clause = f'WHERE s.Section.doc_slug == "{_escape(doc_slug)}"'
+
+        query = f"""
+        USE {settings.nebula_space};
+        MATCH (s:Section)
+        {where_clause}
+        RETURN s.Section.section_id AS section_id,
+               s.Section.doc_slug AS doc_slug,
+               s.Section.embedding AS embedding
+        LIMIT 1000000;
+        """
+
+        raw = session.execute_json(query)
+        parsed = json.loads(raw)
+        rows = _extract_rows(parsed)
+
+        invalid_rows: list[tuple[str, str]] = []
+        for row in rows:
+            section_id = _str(row.get("section_id"))
+            row_doc_slug = _str(row.get("doc_slug"))
+            embedding_raw = row.get("embedding")
+
+            if not isinstance(embedding_raw, str) or not embedding_raw.strip():
+                invalid_rows.append((section_id, row_doc_slug))
+                continue
+
+            try:
+                values = json.loads(embedding_raw)
+                if not isinstance(values, list) or len(values) != settings.nebula_section_embedding_dim:
+                    invalid_rows.append((section_id, row_doc_slug))
+            except Exception:
+                invalid_rows.append((section_id, row_doc_slug))
+
+        if invalid_rows:
+            sample = ", ".join(
+                f"{section_id or 'unknown'}@{slug or 'unknown'}" for section_id, slug in invalid_rows[:5]
+            )
+            scope = f"doc_slug '{doc_slug}'" if doc_slug else "all documents"
+            raise RuntimeError(
+                f"Embedding integrity check failed for {scope}: {len(invalid_rows)} invalid section embeddings. Sample: {sample}"
+            )
 
     def _wait_for_embedding_rate_limit(self) -> None:
         if self._embedding_min_interval_seconds <= 0:
@@ -275,8 +371,22 @@ class StructuredGraphIngestor:
         if not texts:
             return []
 
+        if self._embedding_disabled_for_run:
+            if not self._logged_embedding_unavailable:
+                logger.warning(
+                    "Embedding disabled for this run after provider failure: %s",
+                    self._embedding_disabled_reason or "unknown",
+                )
+                self._logged_embedding_unavailable = True
+            return [[] for _ in texts]
+
+        candidate_models = [name for name in self._embedding_models if name not in self._unsupported_embedding_models]
+        if not candidate_models:
+            logger.warning("No supported embedding models available; sections will be ingested without vectors.")
+            return [[] for _ in texts]
+
         last_error: Exception | None = None
-        for model_name in self._embedding_models:
+        for model_name in candidate_models:
             try:
                 client = GoogleGenerativeAIEmbeddings(
                     model=model_name,
@@ -287,9 +397,29 @@ class StructuredGraphIngestor:
                 vectors: list[list[float]] = []
                 for i in range(0, len(texts), self._embedding_batch_size):
                     chunk = texts[i : i + self._embedding_batch_size]
-                    self._wait_for_embedding_rate_limit()
-                    chunk_vectors = client.embed_documents(chunk)
-                    self._last_embedding_call_at = time.monotonic()
+                    attempts = 0
+                    while True:
+                        try:
+                            self._wait_for_embedding_rate_limit()
+                            chunk_vectors = client.embed_documents(chunk)
+                            self._last_embedding_call_at = time.monotonic()
+                            break
+                        except Exception as exc:
+                            attempts += 1
+                            if _is_backoff_worthy_error(exc) and settings.ingestion_require_embeddings:
+                                if attempts > settings.ingestion_embedding_retry_attempts:
+                                    raise
+                                delay = settings.ingestion_embedding_retry_delay_seconds
+                                logger.warning(
+                                    "Embedding quota/rate limit hit (model=%s, chunk=%d, attempt=%d). Retrying in %ds...",
+                                    model_name,
+                                    (i // self._embedding_batch_size) + 1,
+                                    attempts,
+                                    delay,
+                                )
+                                time.sleep(delay)
+                                continue
+                            raise
                     vectors.extend(chunk_vectors)
 
                 if len(vectors) == len(texts):
@@ -303,6 +433,22 @@ class StructuredGraphIngestor:
                 )
             except Exception as exc:
                 last_error = exc
+                if _is_not_found_error(exc):
+                    self._unsupported_embedding_models.add(model_name)
+                    logger.warning("Embedding model %s is unavailable and will be skipped for this run.", model_name)
+                    continue
+                if _is_backoff_worthy_error(exc):
+                    if settings.ingestion_require_embeddings:
+                        logger.warning(
+                            "Embedding provider is quota/rate-limited in strict mode; moving to next model candidate."
+                        )
+                        continue
+                    self._embedding_disabled_for_run = True
+                    self._embedding_disabled_reason = str(exc)
+                    logger.warning(
+                        "Embedding provider rate-limited/quota-limited; disabling embeddings for the rest of this run."
+                    )
+                    break
                 continue
 
         logger.warning("Embedding generation unavailable; sections will be ingested without vectors. Last error: %s", last_error)
@@ -363,6 +509,8 @@ class StructuredGraphIngestor:
                 if counters["files"] % 10 == 0:
                     logger.info("Ingestion progress: %d files processed...", counters["files"])
 
+            self._verify_embedding_integrity(session)
+
         finally:
             try:
                 session.release()
@@ -374,6 +522,58 @@ class StructuredGraphIngestor:
                 pass
 
         logger.info("Ingestion completed: %s", counters)
+        return counters
+
+    def ingest_single_document(self, structured_dir: str, doc_slug: str) -> dict[str, Any]:
+        base_path = Path(structured_dir).resolve()
+        if not base_path.exists():
+            raise RuntimeError(f"Structured directory does not exist: {base_path}")
+
+        files = _collect_structured_files_for_slug(base_path, doc_slug)
+        if not files:
+            raise RuntimeError(f"Structured JSON for doc_slug '{doc_slug}' was not found under {base_path}")
+
+        pool = _connect_pool()
+        session = _open_session(pool)
+
+        counters = {
+            "files": 0,
+            "documents": 0,
+            "sections": 0,
+            "relationships": 0,
+            "full_docs": 0,
+            "summaries": 0,
+        }
+
+        try:
+            _run_command(session, f"USE {settings.nebula_space};")
+            for file_path in files:
+                payload = json.loads(file_path.read_text(encoding="utf-8"))
+                is_full = isinstance(payload.get("document"), dict)
+
+                if is_full:
+                    ingested = self._ingest_document_payload(session, payload, counters)
+                    if ingested:
+                        counters["full_docs"] += 1
+                else:
+                    ingested = self._ingest_summary_payload(session, payload, counters)
+                    if ingested:
+                        counters["summaries"] += 1
+
+                counters["files"] += 1
+
+            self._verify_embedding_integrity(session, doc_slug=doc_slug)
+        finally:
+            try:
+                session.release()
+            except Exception:
+                pass
+            try:
+                pool.close()
+            except Exception:
+                pass
+
+        logger.info("Single-document ingestion completed for %s: %s", doc_slug, counters)
         return counters
 
     def _ingest_summary_payload(
@@ -428,6 +628,7 @@ class StructuredGraphIngestor:
         
         # Generate embedding for the summary text
         vectors = self._embed_documents([summary_text])
+        self._validate_embeddings_or_raise([summary_text], vectors, f"summary:{doc_slug}")
         embedding_str = _embedding_text(vectors[0]) if vectors else "[]"
 
         _insert_vertex_dynamic(
@@ -552,6 +753,7 @@ class StructuredGraphIngestor:
             vectors: list[list[float]] = []
             if section_texts:
                 vectors = self._embed_documents(section_texts)
+                self._validate_embeddings_or_raise(section_texts, vectors, f"sections:{doc_slug}")
 
             for idx, section in enumerate(section_rows):
                 vector = vectors[idx] if idx < len(vectors) else []

@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1975-101",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1975-101_20260316_102548.txt",
+  "cleaned_at": "2026-03-16T10:25:57.679991+00:00",
+  "original_text": "نظام\n\nرقم 101 \n\nلسنة 1975\n\nنظام الغاء نظام رسوم الدخول الى المواقع السياحية\n\n101\n\nنظام الغاء نظام رسوم الدخول الى المواقع السياحية\n\n1975\n\nالمنشور على الصفحة2110\n\nمن عدد الجريدة الرسمية رقم 2590\n\n بتاريخ 11/16/1975\n\nالمادة 1\n\nالمادة 1- يسمى هذا النظام (نظام الغاء نظام رسوم الدخول الى المواقع السياحية لسنة 1975) ويعمل به من تاريخ نشره في\n\nالجريدة الرسمية.\n\nالمادة 2\n\nالمادة 2- يلغى (نظام رسوم الدخول الى المواقع السياحية رقم (75) لسنة 1973).\n\n1975/10/29",
+  "normalized_text": "نظام\n\nرقم 101 \n\nلسنه 1975\n\nنظام الغاء نظام رسوم الدخول الي المواقع السياحيه\n\n101\n\nنظام الغاء نظام رسوم الدخول الي المواقع السياحيه\n\n1975\n\nالمنشور علي الصفحة2110\n\nمن عدد الجريده الرسميه رقم 2590\n\n بتاريخ 11/16/1975\n\nالماده 1\n\nالماده 1- يسمي هذا النظام (نظام الغاء نظام رسوم الدخول الي المواقع السياحيه لسنه 1975) ويعمل به من تاريخ نشره في\n\nالجريده الرسميه.\n\nالماده 2\n\nالماده 2- يلغي (نظام رسوم الدخول الي المواقع السياحيه رقم (75) لسنه 1973).\n\n1975/10/29",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 459,
+      "chars_after": 459,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 459,
+      "chars_after": 459,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 459,
+      "chars_after": 459,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 459,
+      "chars_after": 459,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 459,
+      "chars_after": 459,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 459,
+      "chars_after": 453,
+      "changes": 6
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 453,
+      "chars_after": 453,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 453,
+      "chars_after": 453,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 453,
+      "chars_after": 453,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 453,
+      "chars_after": 453,
+      "changes": 0
+    }
+  ]
+}

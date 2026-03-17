@@ -9,7 +9,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { cn } from "@/lib/utils";
 import { api } from "@/lib/api";
 import LegislationViewer, { type LegislationInfo } from "@/components/ui/LegislationViewer";
-import type { ChatMessage } from "@/types/api";
+import type { ChatMessage, ReferenceDoc } from "@/types/api";
 
 type SessionRow = {
   id: string;
@@ -76,7 +76,7 @@ export default function AssistantPage() {
       lastActivityAt: string;
     }) => ({
       id: session.id,
-      title: session.title || (isRtl ? "محادثة بلا عنوان" : "Untitled conversation"),
+      title: session.title || (isRtl ? "محادثة جديدة" : "New conversation"),
       messageCount: session.messageCount,
       lastActivityAt: session.lastActivityAt,
     }));
@@ -278,7 +278,7 @@ export default function AssistantPage() {
             </div>
             <div>
               <p className="text-sm font-semibold text-slate-800">
-                {isRtl ? "المساعد القانوني الذكي" : "AI Legal Assistant"}
+                {isRtl ? "المساعد القانوني الذكي | AI Legal Assistant" : "AI Legal Assistant | المساعد القانوني الذكي"}
               </p>
               <p className="text-xs text-slate-500">
                 {isRtl ? "سجل المحادثة محفوظ تلقائيًا" : "Chat history is persisted automatically"}
@@ -297,6 +297,7 @@ export default function AssistantPage() {
                 msg={msg}
                 isRtl={isRtl}
                 onCitationClick={openViewer}
+                onResourceClick={openViewer}
               />
             ))}
             {loading && <TypingIndicator />}
@@ -369,10 +370,12 @@ function MessageBubble({
   msg,
   isRtl,
   onCitationClick,
+  onResourceClick,
 }: {
   msg: ChatMessage;
   isRtl: boolean;
   onCitationClick: (info: LegislationInfo) => void;
+  onResourceClick: (info: LegislationInfo) => void;
 }) {
   const isUser = msg.role === "user";
   const contentToRender = !isUser ? preprocessCitations(msg.content) : msg.content;
@@ -443,6 +446,36 @@ function MessageBubble({
         <p className={cn("mt-1 text-[10px] opacity-60", isUser ? "text-end text-blue-100" : "text-slate-400")}>
           {new Date(msg.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
         </p>
+        {!isUser && Array.isArray(msg.references) && msg.references.length > 0 && (
+          <div className="mt-2 border-t border-border/70 pt-2">
+            <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+              {isRtl ? "المصادر" : "Resources"}
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {msg.references.slice(0, 6).map((ref: ReferenceDoc) => (
+                <button
+                  key={ref.id}
+                  type="button"
+                  onClick={() =>
+                    onResourceClick({
+                      articleNumber: ref.sectionLabel || "",
+                      lawName: ref.titleAr || ref.titleEn,
+                      docSlug: ref.docSlug,
+                      url: ref.url,
+                      focusSectionLabel: ref.sectionLabel,
+                      excerpt: ref.excerpt,
+                      fromReference: true,
+                    })
+                  }
+                  className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800 hover:bg-amber-100"
+                  title={ref.excerpt || (isRtl ? "عرض القانون" : "View legislation")}
+                >
+                  {(ref.titleAr || ref.titleEn || ref.docSlug || "document").slice(0, 42)}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

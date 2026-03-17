@@ -4,13 +4,14 @@ import asyncio
 import json
 import time
 from dataclasses import dataclass, field
+import re
 from typing import Any
 
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import END, StateGraph
 
-from app.agent.tools import graph_traversal, vector_search
+from app.agent.tools import chronology_checker, conflict_checker, graph_traversal, keyword_search, vector_search
 from app.core.config import settings
 
 
@@ -27,8 +28,8 @@ SYSTEM_PROMPT = """
    - استرجع كلا القانونين
    - قارن موضوعهما وأساسهما القانوني
    - حدد صراحةً: هل يوجد تعارض أم لا، ولماذا
-5. إذا كان السياق غير كافٍ، قل: "لا تتوفر لديّ بيانات كافية لهذا التشريع في قاعدة المعرفة."
-6. أجب باللغة العربية الفصحى.
+5. إذا كان السياق غير كافٍ، أبلغ المستخدم بعدم كفاية بيانات قاعدة المعرفة لكن بنفس لغة المستخدم.
+6. أجب بلغة المستخدم: إن كان السؤال بالعربية فأجب بالعربية، وإن كان بالإنجليزية فأجب بالإنجليزية.
 """.strip()
 
 
@@ -42,9 +43,11 @@ SYNTHESIS_PROMPT = """
 3. **كشف التعارض**: إذا طُلب فحص التعارض بين قوانين:
    - قارن الموضوع الرئيسي `primary_topic` وأساس الإصدار `legal_basis_text`
    - استنتج بوضوح: يوجد تعارض / لا يوجد تعارض / يلزم مزيد من البيانات
-4. **الاقتباس**: اقتبس نص `normalized_text` من السياق عند الإجابة عن محتوى قانون بعينه.
-5. إذا كان السياق فارغاً، قل: "لا تتوفر بيانات كافية في قاعدة المعرفة."
-6. أجب بالعربية الفصحى، بأسلوب قانوني رسمي، مع نقاط واضحة.
+4. **الاقتباس**: اقتبس نص `normalized_text` مع تفضيل `raw_text` متى توفر.
+5. إذا كان السياق فارغاً، قل بعدم كفاية بيانات قاعدة المعرفة بنفس لغة المستخدم.
+6. افحص نتائج `chronology_checker` قبل النتيجة النهائية، واذكر إن كان النص الأصلي قد عُدِّل أو نُسخ.
+7. افحص نتائج `conflict_checker` عند أسئلة التعارض، واذكر نوع العلاقة (AMENDS/REPEALS/SUPERSEDES) وأثرها القانوني.
+8. أجب بلغة المستخدم وبأسلوب قانوني واضح.
 
 **سياق الاسترجاع (JSON):**
 {retrieved_context_json}
@@ -116,7 +119,7 @@ class LegalAssistantAgent:
             temperature=0.1,
             max_retries=settings.gemini_max_retries,
         )
-        self.llm_with_tools = self.llm.bind_tools([vector_search, graph_traversal])
+        self.llm_with_tools = self.llm.bind_tools([vector_search, keyword_search, chronology_checker, conflict_checker, graph_traversal])
 
     def _switch_model(self, model_name: str) -> None:
         self.active_model = model_name
@@ -126,7 +129,7 @@ class LegalAssistantAgent:
             temperature=0.1,
             max_retries=settings.gemini_max_retries,
         )
-        self.llm_with_tools = self.llm.bind_tools([vector_search, graph_traversal])
+        self.llm_with_tools = self.llm.bind_tools([vector_search, keyword_search, chronology_checker, conflict_checker, graph_traversal])
 
     async def _invoke_with_fallback(self, messages: list[BaseMessage], use_tools: bool) -> AIMessage:
         if self.quota_exhausted:
@@ -185,9 +188,27 @@ class LegalAssistantAgent:
                         "type": "tool_call",
                     },
                     {
+                        "name": "keyword_search",
+                        "args": {"query": latest_user_query},
+                        "id": "forced-tool-2",
+                        "type": "tool_call",
+                    },
+                    {
+                        "name": "chronology_checker",
+                        "args": {"query": latest_user_query},
+                        "id": "forced-tool-3",
+                        "type": "tool_call",
+                    },
+                    {
+                        "name": "conflict_checker",
+                        "args": {"query": latest_user_query},
+                        "id": "forced-tool-4",
+                        "type": "tool_call",
+                    },
+                    {
                         "name": "graph_traversal",
                         "args": {"node_ref": latest_user_query},
-                        "id": "forced-tool-2",
+                        "id": "forced-tool-5",
                         "type": "tool_call",
                     },
                 ],
@@ -211,9 +232,27 @@ class LegalAssistantAgent:
                         "type": "tool_call",
                     },
                     {
+                        "name": "keyword_search",
+                        "args": {"query": latest_user_query},
+                        "id": "fallback-tool-2",
+                        "type": "tool_call",
+                    },
+                    {
+                        "name": "chronology_checker",
+                        "args": {"query": latest_user_query},
+                        "id": "fallback-tool-3",
+                        "type": "tool_call",
+                    },
+                    {
+                        "name": "conflict_checker",
+                        "args": {"query": latest_user_query},
+                        "id": "fallback-tool-4",
+                        "type": "tool_call",
+                    },
+                    {
                         "name": "graph_traversal",
                         "args": {"node_ref": latest_user_query},
-                        "id": "fallback-tool-2",
+                        "id": "fallback-tool-5",
                         "type": "tool_call",
                     },
                 ],
@@ -242,24 +281,60 @@ class LegalAssistantAgent:
                         "type": "tool_call",
                     },
                     {
+                        "name": "keyword_search",
+                        "args": {"query": latest_user_query},
+                        "id": "fallback-tool-2",
+                        "type": "tool_call",
+                    },
+                    {
+                        "name": "chronology_checker",
+                        "args": {"query": latest_user_query},
+                        "id": "fallback-tool-3",
+                        "type": "tool_call",
+                    },
+                    {
+                        "name": "conflict_checker",
+                        "args": {"query": latest_user_query},
+                        "id": "fallback-tool-4",
+                        "type": "tool_call",
+                    },
+                    {
                         "name": "graph_traversal",
                         "args": {"node_ref": latest_user_query},
-                        "id": "fallback-tool-2",
+                        "id": "fallback-tool-5",
                         "type": "tool_call",
                     },
                 ],
             )
         return {"messages": [*state.messages, response]}
 
+    @staticmethod
+    def _detect_language_from_state(state: LegalAssistantGraphState) -> str:
+        for msg in reversed(state.messages):
+            if isinstance(msg, HumanMessage):
+                text = str(msg.content)
+                if re.search(r"[\u0600-\u06FF]", text):
+                    return "ar"
+                if re.search(r"[A-Za-z]", text):
+                    return "en"
+        return "ar"
+
     def _fallback_synthesis_text(self, state: LegalAssistantGraphState) -> str:
         context = state.retrieved_context
+        lang = self._detect_language_from_state(state)
         if not context:
-            return "تعذر الوصول إلى نموذج التوليد حالياً، ولم يتم العثور على سياق كافٍ في الرسم البياني للإجابة بدقة."
+            if lang == "en":
+                return "The generation model is temporarily unavailable, and there is not enough context in the knowledge base to answer accurately."
+            return "تعذر الوصول إلى نموذج التوليد حالياً، ولم يتم العثور على سياق كافٍ في قاعدة المعرفة للإجابة بدقة."
 
-        lines = ["تعذر استخدام نموذج التوليد حالياً، وهذه خلاصة مباشرة من قاعدة المعرفة:"]
+        lines = (
+            ["The generation model is temporarily unavailable. Here is a direct summary from the knowledge base:"]
+            if lang == "en"
+            else ["تعذر استخدام نموذج التوليد حالياً، وهذه خلاصة مباشرة من قاعدة المعرفة:"]
+        )
         for item in context[:5]:
             source = str(item.get("source", "")).strip()
-            if source == "vector_search":
+            if source in {"vector_search", "keyword_search", "hybrid_search"}:
                 doc_slug = str(item.get("doc_slug", "")).strip()
                 section_label = str(item.get("section_label", "")).strip()
                 text = str(item.get("normalized_text", "")).strip()
@@ -268,7 +343,24 @@ class LegalAssistantAgent:
             elif source == "graph_traversal":
                 edge_type = str(item.get("edge_type", "")).strip()
                 target_doc = str(item.get("target_doc_slug", "")).strip()
-                lines.append(f"- علاقة قانونية: {edge_type} -> {target_doc}")
+                if lang == "en":
+                    lines.append(f"- Legal relation: {edge_type} -> {target_doc}")
+                else:
+                    lines.append(f"- علاقة قانونية: {edge_type} -> {target_doc}")
+            elif source == "chronology_checker":
+                edge_type = str(item.get("edge_type", "")).strip()
+                related_doc = str(item.get("related_doc_slug", "")).strip()
+                if lang == "en":
+                    lines.append(f"- Amendment chronology: {edge_type} -> {related_doc}")
+                else:
+                    lines.append(f"- تسلسل تعديلات: {edge_type} -> {related_doc}")
+            elif source == "conflict_checker":
+                edge_type = str(item.get("edge_type", "")).strip()
+                related_doc = str(item.get("related_doc_slug", "")).strip()
+                if lang == "en":
+                    lines.append(f"- Conflict signal: {edge_type} -> {related_doc}")
+                else:
+                    lines.append(f"- مؤشر تعارض: {edge_type} -> {related_doc}")
 
         return "\n".join(lines)
 
@@ -287,6 +379,9 @@ class LegalAssistantAgent:
 
         tool_map = {
             "vector_search": vector_search,
+            "keyword_search": keyword_search,
+            "chronology_checker": chronology_checker,
+            "conflict_checker": conflict_checker,
             "graph_traversal": graph_traversal,
         }
 
@@ -357,7 +452,10 @@ class LegalAssistantAgent:
             )
         except Exception:
             response = AIMessage(content=self._fallback_synthesis_text(state))
-        return {"messages": [*state.messages, response]}
+        return {
+            "messages": [*state.messages, response],
+            "retrieved_context": state.retrieved_context,
+        }
 
     def _route_from_agent(self, state: LegalAssistantGraphState) -> str:
         messages = state.messages
@@ -439,6 +537,7 @@ class LegalAssistantAgent:
 
         reply = ""
         sources: list[str] = []
+        resources: list[dict[str, str]] = []
 
         for msg in output_messages:
             if isinstance(msg, AIMessage):
@@ -452,9 +551,41 @@ class LegalAssistantAgent:
                 if source_name:
                     sources.append(source_name)
 
+                doc_slug = str(item.get("doc_slug", "")).strip()
+                section_label = str(item.get("section_label", "")).strip()
+                normalized_text = str(item.get("normalized_text", "")).strip()
+                if doc_slug:
+                    resources.append(
+                        {
+                            "doc_slug": doc_slug,
+                            "section_label": section_label,
+                            "excerpt": normalized_text[:220],
+                        }
+                    )
+
+                related_doc = str(item.get("related_doc_slug", "")).strip()
+                if related_doc:
+                    resources.append(
+                        {
+                            "doc_slug": related_doc,
+                            "section_label": str(item.get("edge_type", "")).strip(),
+                            "excerpt": str(item.get("note", "")).strip(),
+                        }
+                    )
+
+        dedup_resources: list[dict[str, str]] = []
+        seen_keys: set[tuple[str, str]] = set()
+        for item in resources:
+            key = (item.get("doc_slug", ""), item.get("section_label", ""))
+            if not key[0] or key in seen_keys:
+                continue
+            seen_keys.add(key)
+            dedup_resources.append(item)
+
         return {
             "reply": reply or "عذراً، تعذر توليد إجابة حالياً.",
             "sources": sorted(set(sources)),
+            "resources": dedup_resources[:10],
         }
 
 

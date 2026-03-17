@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1936-804",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1936-804_20260316_104506.txt",
+  "cleaned_at": "2026-03-16T10:45:12.730782+00:00",
+  "original_text": "نظام\n\nرقم 804 \n\nلسنة 1936\n\nنظام بمقتضى الفقرة الثانية من المادة الرابعة من قانون جوازات السفر لسنة 1929\n\n804\n\nنظام بمقتضى الفقرة الثانية من المادة الرابعة من قانون جوازات السفر لسنة 1929\n\n1936\n\nالمنشور على الصفحة200\n\nمن عدد الجريدة الرسمية رقم 525\n\n بتاريخ 06/16/1936\n\nالمادة 1\n\n1- يلغى النظام الصادر بمقتضى الفقرة الثانية من المادة الرابعة من قانون جوازات السفر لسنة 1929 والمنشور في العدد\n\n(495) من الجريدة الرسمية ويستعاض عنه بما يلي\n\nيستوفى رسم قدره (100) مل عن تجديد جواز السفر عن كل سنة من مدة تجديده و(200) مل عن اضافة أي عضو او اعضاء من اسرة\n\nحامل الجواز عن كل تظهير اخر علىانه اذا جرى هذا التظهير عند اعطاء الجواز فلا يستوفى رسم عنه\n\nالمادة 2\n\n2- يعمل بهذا النظام من تاريخ نشره في الجريدة الرسمية",
+  "normalized_text": "نظام\n\nرقم 804 \n\nلسنه 1936\n\nنظام بمقتضي الفقره الثانيه من الماده الرابعه من قانون جوازات السفر لسنه 1929\n\n804\n\nنظام بمقتضي الفقره الثانيه من الماده الرابعه من قانون جوازات السفر لسنه 1929\n\n1936\n\nالمنشور علي الصفحة200\n\nمن عدد الجريده الرسميه رقم 525\n\n بتاريخ 06/16/1936\n\nالماده 1\n\n1- يلغي النظام الصادر بمقتضي الفقره الثانيه من الماده الرابعه من قانون جوازات السفر لسنه 1929 والمنشور في العدد\n\n(495) من الجريده الرسميه ويستعاض عنه بما يلي\n\nيستوفي رسم قدره (100) مل عن تجديد جواز السفر عن كل سنه من مده تجديده و(200) مل عن اضافه اي عضو او اعضاء من اسره\n\nحامل الجواز عن كل تظهير اخر عليانه اذا جري هذا التظهير عند اعطاء الجواز فلا يستوفي رسم عنه\n\nالماده 2\n\n2- يعمل بهذا النظام من تاريخ نشره في الجريده الرسميه",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 711,
+      "chars_after": 711,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 711,
+      "chars_after": 711,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 711,
+      "chars_after": 711,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 711,
+      "chars_after": 711,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 711,
+      "chars_after": 711,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 711,
+      "chars_after": 705,
+      "changes": 6
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 705,
+      "chars_after": 705,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 705,
+      "chars_after": 705,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 705,
+      "chars_after": 705,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 705,
+      "chars_after": 705,
+      "changes": 0
+    }
+  ]
+}

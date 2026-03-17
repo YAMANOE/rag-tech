@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1946-601",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1946-601_20260316_104226.txt",
+  "cleaned_at": "2026-03-16T10:42:34.021904+00:00",
+  "original_text": "نظام\n\nرقم 601 \n\nلسنة 1946\n\nنظام حول منع دخول حيوانات الفصيلة البقرية من الحبشة والصومال والارتيريا الى شرق الاردن\n\n601\n\nنظام حول منع دخول حيوانات الفصيلة البقرية من الحبشة والصومال والارتيريا الى شرق الاردن\n\n1946\n\nالمنشور على الصفحة18\n\nمن عدد الجريدة الرسمية رقم 846\n\n بتاريخ 10/16/1946\n\nالمادة 1\n\nبسبب انتشار مرض الطاعون البقري في الصومال والحبشة والارتيريا وعملا بالصلاحية المخولة الي بموجب الفقرة (و) من المادة\n\n19 من قانون امراض الحيوانات لسنة 1926 آمر بما هو آت:-\n\n1- يمنع استيراد ما يأتي من الحبشة والصومال والارتيريا الى شرق الاردن.\n\nأ- الجاموس والبقر والغنم والماعز.\n\nب- الجلود الغير مدبوغة.\n\nج- القش التبن الزبل العلف الاخضر والجاف.\n\nالمادة 2\n\n2- يعمل بهذا النظام من تاريخ 1-1-1946.",
+  "normalized_text": "نظام\n\nرقم 601 \n\nلسنه 1946\n\nنظام حول منع دخول حيوانات الفصيله البقريه من الحبشه والصومال والارتيريا الي شرق الاردن\n\n601\n\nنظام حول منع دخول حيوانات الفصيله البقريه من الحبشه والصومال والارتيريا الي شرق الاردن\n\n1946\n\nالمنشور علي الصفحة18\n\nمن عدد الجريده الرسميه رقم 846\n\n بتاريخ 10/16/1946\n\nالماده 1\n\nبسبب انتشار مرض الطاعون البقري في الصومال والحبشه والارتيريا وعملا بالصلاحيه المخوله الي بموجب الفقره (و) من الماده\n\n19 من قانون امراض الحيوانات لسنه 1926 امر بما هو ات:-\n\n1- يمنع استيراد ما ياتي من الحبشه والصومال والارتيريا الي شرق الاردن.\n\nا- الجاموس والبقر والغنم والماعز.\n\nب- الجلود الغير مدبوغه.\n\nج- القش التبن الزبل العلف الاخضر والجاف.\n\nالماده 2\n\n2- يعمل بهذا النظام من تاريخ 1-1-1946.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 697,
+      "chars_after": 697,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 697,
+      "chars_after": 697,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 697,
+      "chars_after": 697,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 697,
+      "chars_after": 697,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 697,
+      "chars_after": 697,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 697,
+      "chars_after": 691,
+      "changes": 6
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 691,
+      "chars_after": 691,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 691,
+      "chars_after": 691,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 691,
+      "chars_after": 691,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 691,
+      "chars_after": 691,
+      "changes": 0
+    }
+  ]
+}

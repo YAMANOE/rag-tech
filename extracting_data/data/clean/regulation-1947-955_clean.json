@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1947-955",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1947-955_20260316_104152.txt",
+  "cleaned_at": "2026-03-16T10:41:59.052360+00:00",
+  "original_text": "نظام\n\nرقم 955 \n\nلسنة 1947\n\nنظام النقل على الطريق/ صادر بمقتضى المادة 22 من قانون النقل على الطرق رقم 6 لسنة 1937\n\n955\n\nنظام النقل على الطريق/ صادر بمقتضى المادة 22 من قانون النقل على الطرق رقم 6 لسنة 1937\n\n1947\n\nالمنشور على الصفحة869\n\nمن عدد الجريدة الرسمية رقم 929\n\n بتاريخ 12/01/1947\n\nالمادة 1\n\nتلغى الفقرة (ه) من المادة (24) من نظام النقل على الطرق لسنة 1937 المنشور في العدد 755 من الجريدة الرسمية وتستبدل\n\nبالفقرة التالية:\n\nه- تحمل السيارات التي تخص اعضاء السلك السياسي او القنصلي في المملكة الأردنية الهاشمية لوحتين أردنيتين بارقام\n\nخاصة كما قد نص على ذلك في هذا النظام ، وبالاضافة الى ذلك تكتب عبارة (هيئة سياسية) يقابلها حرفا (C.D.) او عبارة\n\n(هيئة قنصلية) يقابلها حرفا (C.C.) حسبما تكون الحالة ، ولا يرسم على اللوحتين العلم الوطني او توضع اية اشارة أخرى\n\nغير ما ذكر.\n\nالمادة 2\n\nيعمل بهذا النظام من تاريخ نشره في الجريدة الرسمية.",
+  "normalized_text": "نظام\n\nرقم 955 \n\nلسنه 1947\n\nنظام النقل علي الطريق/ صادر بمقتضي الماده 22 من قانون النقل علي الطرق رقم 6 لسنه 1937\n\n955\n\nنظام النقل علي الطريق/ صادر بمقتضي الماده 22 من قانون النقل علي الطرق رقم 6 لسنه 1937\n\n1947\n\nالمنشور علي الصفحة869\n\nمن عدد الجريده الرسميه رقم 929\n\n بتاريخ 12/01/1947\n\nالماده 1\n\nتلغي الفقره (ه) من الماده (24) من نظام النقل علي الطرق لسنه 1937 المنشور في العدد 755 من الجريده الرسميه وتستبدل\n\nبالفقره التاليه:\n\nه- تحمل السيارات التي تخص اعضاء السلك السياسي او القنصلي في المملكه الاردنيه الهاشميه لوحتين اردنيتين بارقام\n\nخاصه كما قد نص علي ذلك في هذا النظام ، وبالاضافه الي ذلك تكتب عباره (هيئه سياسيه) يقابلها حرفا (C.D.) او عباره\n\n(هيئه قنصليه) يقابلها حرفا (C.C.) حسبما تكون الحاله ، ولا يرسم علي اللوحتين العلم الوطني او توضع ايه اشاره اخري\n\nغير ما ذكر.\n\nالماده 2\n\nيعمل بهذا النظام من تاريخ نشره في الجريده الرسميه.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 845,
+      "chars_after": 845,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 845,
+      "chars_after": 845,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 845,
+      "chars_after": 843,
+      "changes": 2
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 843,
+      "chars_after": 843,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 843,
+      "chars_after": 843,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 843,
+      "chars_after": 837,
+      "changes": 6
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 837,
+      "chars_after": 837,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 837,
+      "chars_after": 837,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 837,
+      "chars_after": 837,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 837,
+      "chars_after": 837,
+      "changes": 0
+    }
+  ]
+}

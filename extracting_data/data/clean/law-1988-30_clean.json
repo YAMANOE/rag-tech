@@ -1,0 +1,81 @@
+{
+  "doc_slug": "law-1988-30",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-1988-30_20260316_094453.txt",
+  "cleaned_at": "2026-03-16T09:45:01.620724+00:00",
+  "original_text": "قانون\n\nرقم 30 \n\nلسنة 1988\n\nقانون تصديق اتفاقية قرض بين الاردن والصندوق السعودي للتنمية للمساهمة في تمويل مشروع طريق وادي اليتم / ساحل العقبة الجنوبي\n\n30\n\nقانون تصديق اتفاقية قرض بين الاردن والصندوق السعودي للتنمية للمساهمة في تمويل مشروع طريق وادي اليتم / ساحل العقبة الجنوبي\n\n1988\n\nالمنشور على الصفحة2051\n\nمن عدد الجريدة الرسمية رقم 3580\n\n بتاريخ 11/01/1988\n\nالمادة 1\n\n \n1\n\nيسمى هذا القانون (قانون تصديق اتفاقية قرض بين المملكة الأردنية الهاشمية والصندوق السعودي للتنمية للمساهمة في تمويل مشروع طريق وادي اليتم / ساحل العقبة الجنوبي لسنة 1988) ويعمل به من تاريخ نشره في الجريدة الرسمية \n\nالمادة 2\n\nتعتبر الاتفاقية الملحقة بهذا القانون والمعقودة بين حكومة المملكة الاردنية الهاشمية والصندوق السعودي للتنمية صحيحة ونافذة بالنسبة لجميع الغايات المتوخاة منها .\n\n \n\nالمادة 3\n\nرئيس الوزراء والوزراء مكلفون بتنفيذ احكام هذا القانون .",
+  "normalized_text": "قانون\n\nرقم 30 \n\nلسنه 1988\n\nقانون تصديق اتفاقيه قرض بين الاردن والصندوق السعودي للتنميه للمساهمه في تمويل مشروع طريق وادي اليتم / ساحل العقبه الجنوبي\n\n30\n\nقانون تصديق اتفاقيه قرض بين الاردن والصندوق السعودي للتنميه للمساهمه في تمويل مشروع طريق وادي اليتم / ساحل العقبه الجنوبي\n\n1988\n\nالمنشور علي الصفحة2051\n\nمن عدد الجريده الرسميه رقم 3580\n\n بتاريخ 11/01/1988\n\nالماده 1\n\n \n1\n\nيسمي هذا القانون (قانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق السعودي للتنميه للمساهمه في تمويل مشروع طريق وادي اليتم / ساحل العقبه الجنوبي لسنه 1988) ويعمل به من تاريخ نشره في الجريده الرسميه \n\nالماده 2\n\nتعتبر الاتفاقيه الملحقه بهذا القانون والمعقوده بين حكومه المملكه الاردنيه الهاشميه والصندوق السعودي للتنميه صحيحه ونافذه بالنسبه لجميع الغايات المتوخاه منها .\n\n \n\nالماده 3\n\nرئيس الوزراء والوزراء مكلفون بتنفيذ احكام هذا القانون .",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 889,
+      "chars_after": 889,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 889,
+      "chars_after": 889,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 889,
+      "chars_after": 889,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 889,
+      "chars_after": 889,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 889,
+      "chars_after": 889,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 889,
+      "chars_after": 827,
+      "changes": 62
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 827,
+      "chars_after": 827,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 827,
+      "chars_after": 827,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 827,
+      "chars_after": 827,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 827,
+      "chars_after": 827,
+      "changes": 0
+    }
+  ]
+}

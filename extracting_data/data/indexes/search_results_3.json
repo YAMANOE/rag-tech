@@ -1,0 +1,48 @@
+{
+  "scraped_at": "2026-03-16T09:29:58.238777+00:00",
+  "limit": 3,
+  "law_type_ar": null,
+  "active_only": false,
+  "total_scraped": 3,
+  "items": [
+    {
+      "legislation_id": "36",
+      "legislation_type_id": 1,
+      "title_ar": "دستور المملكة الاردنية الهاشمية",
+      "doc_type_ar": "دستور",
+      "doc_type_en": "constitution",
+      "doc_number": null,
+      "issue_year": 1952,
+      "source_status_text": "ساري",
+      "status_normalized": "active",
+      "detail_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=36&LegislationType=1&isMod=false",
+      "doc_slug": "legislation-36"
+    },
+    {
+      "legislation_id": "9",
+      "legislation_type_id": 1,
+      "title_ar": "قانون رقم 3 لسنة 1947 - الدستور الاردني",
+      "doc_type_ar": "دستور",
+      "doc_type_en": "constitution",
+      "doc_number": null,
+      "issue_year": 1947,
+      "source_status_text": "غير ساري",
+      "status_normalized": "repealed",
+      "detail_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=9&LegislationType=1&isMod=false",
+      "doc_slug": "legislation-9"
+    },
+    {
+      "legislation_id": "8",
+      "legislation_type_id": 1,
+      "title_ar": "القانون الاساسي لشرق الاردن",
+      "doc_type_ar": "دستور",
+      "doc_type_en": "constitution",
+      "doc_number": null,
+      "issue_year": 1928,
+      "source_status_text": "غير ساري",
+      "status_normalized": "repealed",
+      "detail_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=8&LegislationType=1&isMod=false",
+      "doc_slug": "legislation-8"
+    }
+  ]
+}
