@@ -32,6 +32,7 @@ Runtime services:
 | `nebula-metad` | Nebula metadata | `9559` |
 | `nebula-storaged` | Nebula storage | `9779` |
 | `nebula-graphd` | Nebula query endpoint | `9669` |
+| `embedding_worker` | Background passage embedding worker | internal only |
 | `bootstrap` | One-shot local bootstrap job | profile only |
 
 ### 2.2 Ownership Boundary
@@ -233,13 +234,41 @@ Before chat writes, the backend also calls the partition helper, so month rollov
 - `raw_text`
 - `embedding`
 
+`Passage` is now the semantic retrieval unit and carries:
+
+- `passage_id`
+- `section_id`
+- `doc_slug`
+- `version_id`
+- `passage_index`
+- `section_label`
+- `section_type`
+- `section_number`
+- `parent_section_id`
+- `raw_text`
+- `normalized_text`
+- `content_hash`
+- `embedding_model`
+- `embedding_status`
+- `embedding`
+
 ### 7.2 Ingestion
 
 [`nGQL/app/nebula/ingest.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/nebula/ingest.py) now:
 
-- loads metadata needed by retrieval and conflict analysis
-- tolerates missing `GOOGLE_API_KEY` by ingesting without vectors
-- populates richer `Document`, `Version`, and `Section` tags
+- treats `extracting_data/data/structured/docs/` as the canonical source when both docs and summaries exist
+- falls back to `extracting_data/data/structured/summaries/` only for slugs missing full JSON
+- ingests richer `Document`, `Version`, and `Section` metadata
+- chunks section text into `Passage` vertices
+- enqueues background embedding jobs into PostgreSQL `analysis.embedding_jobs`
+- records ingestion runs in `analysis.ingestion_runs`
+- does not block structural ingest on embedding provider latency
+
+This is a progressive backfill model:
+
+- the graph becomes usable immediately after structural ingest
+- passage embeddings are computed asynchronously by `embedding_worker`
+- query-time semantic retrieval falls back to metadata and keyword retrieval if embeddings are unavailable or rate-limited
 
 ## 8. Conflict Engine
 
@@ -282,9 +311,106 @@ Conflict records are stored in:
 
 This is intentional duplication. NebulaGraph remains the source for analysis, while PostgreSQL gives the UI a stable, filterable store.
 
-## 9. API Surface
+Additional frontend rule:
 
-### 9.1 Auth
+- regulation list and summary cards expose `conflictCount` in the `0..10` range
+- analytics endpoints also expose `rawConflictCount` for exact totals
+
+## 9. Self-RAG Assistant
+
+### 9.1 Pipeline Structure
+
+Wave 2 replaces the previous looser assistant flow with a clearer modular pipeline:
+
+- `app/agent/guardrails.py`
+- `app/agent/memory.py`
+- `app/agent/suggestions.py`
+- `app/agent/pipeline.py`
+- `app/agent/schemas.py`
+
+The pipeline is intentionally split so each concern is isolated:
+
+1. input assessment and fast-domain guardrails
+2. retrieval orchestration
+3. answer synthesis
+4. output normalization and grounding
+5. suggestion generation
+6. session memory update
+7. streaming/event emission
+
+### 9.2 Input and Output Guardrails
+
+The assistant now performs fast checks before retrieval:
+
+- greeting detection
+- off-topic detection
+- follow-up detection using recent chat state
+- legal-domain signal scoring
+
+Behavior:
+
+- greetings receive a friendly product-aware welcome
+- clearly unrelated questions receive a polite scope clarification
+- legal or follow-up questions proceed to retrieval
+
+Output guardrails then enforce:
+
+- medium-length answers
+- insufficient-context fallback when evidence is empty
+- grounding footer with retrieved legislation slugs when applicable
+
+### 9.3 Retrieval and Synthesis
+
+For in-domain questions, the backend runs:
+
+- vector retrieval
+- graph traversal retrieval
+
+These execute in parallel and are ranked into a compact evidence set. The backend then synthesizes a single grounded answer from:
+
+- the current question
+- the trimmed session history
+- persisted session memory
+- the top-ranked retrieved evidence
+
+### 9.4 Chat Memory and Suggestions
+
+Every assistant exchange now persists extra conversation context:
+
+- retrieval context
+- response metadata
+- suggestion payloads
+- latency information
+- compact session memory in `authz.chat_sessions.metadata`
+
+This lets follow-up questions use prior context without forcing the user to restate the law name every time.
+
+Suggestions are generated from the question and retrieved evidence and can include:
+
+- follow-up prompts
+- summary prompts
+- full-text prompts
+- conflict-check prompts
+
+### 9.5 Streaming Model
+
+The assistant now supports `POST /api/v1/assistant/chat/stream`.
+
+The stream is NDJSON-based and emits:
+
+- early `status` events
+- `delta` events
+- a final `done` event
+- a final `persisted` event after the database write completes
+
+Latency target:
+
+- the first streaming event should appear quickly, normally within the first few seconds
+- if token streaming is unavailable from the model layer, the backend falls back to fast block streaming rather than waiting for one large final response
+
+## 10. API Surface
+
+### 10.1 Auth
 
 - `POST /api/v1/auth/login`
 - `POST /api/v1/auth/register`
@@ -292,38 +418,41 @@ This is intentional duplication. NebulaGraph remains the source for analysis, wh
 - `POST /api/v1/auth/logout`
 - `GET /api/v1/auth/me`
 
-### 9.2 Assistant
+### 10.2 Assistant
 
 - `GET /api/v1/assistant/sessions`
 - `POST /api/v1/assistant/sessions`
 - `GET /api/v1/assistant/sessions/{sessionId}/messages`
 - `DELETE /api/v1/assistant/sessions/{sessionId}`
 - `POST /api/v1/assistant/chat`
+- `POST /api/v1/assistant/chat/stream`
 
-### 9.3 Admin and Audit
+### 10.3 Admin, Audit, and Dashboard
 
 - `GET /api/v1/admin/users`
 - `POST /api/v1/admin/users`
 - `PATCH /api/v1/admin/users/{userId}`
 - `DELETE /api/v1/admin/users/{userId}`
 - `GET /api/v1/audit-logs`
+- `GET /api/v1/dashboard/stats`
+- `GET /api/v1/dashboard/recent-audits`
 
-### 9.4 Legislation and Upload
+### 10.4 Legislation and Upload
 
 - `GET /api/v1/legislation`
 - `GET /api/v1/legislation/{doc_slug}`
 - `GET /api/v1/regulations`
 - `POST /api/v1/regulations/upload`
 
-### 9.5 Conflicts
+### 10.5 Conflicts
 
 - `GET /api/v1/conflicts`
 - `GET /api/v1/conflicts/graph`
 - `POST /api/v1/conflicts/rebuild`
 
-## 10. Local Bootstrap Strategy
+## 11. Local Bootstrap Strategy
 
-### 10.1 Goal
+### 11.1 Goal
 
 Every developer should be able to start from:
 
@@ -334,7 +463,7 @@ Every developer should be able to start from:
 
 while still keeping all data local to their own machine.
 
-### 10.2 Bootstrap Paths
+### 11.2 Bootstrap Paths
 
 Shell wrapper:
 
@@ -353,9 +482,12 @@ Datasets:
 - `sample`: [`tests/fixtures/structured_seed`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/tests/fixtures/structured_seed)
 - `full`: [`extracting_data/data/structured`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/extracting_data/data/structured)
 
-## 11. Smoke Testing
+## 12. Testing
 
-Smoke tests live in [`tests/smoke`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/tests/smoke).
+Test suites live in:
+
+- [`tests/smoke`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/tests/smoke)
+- [`tests/unit`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/tests/unit)
 
 Covered flows:
 
@@ -364,17 +496,30 @@ Covered flows:
 - unauthorized/forbidden behavior
 - regulations listing
 - assistant session + chat persistence
+- assistant streaming persistence
 - audit log read
+- dashboard stats
 - bootstrap script execution
 - conflict rebuild/list/graph
+- guardrails, memory, suggestions, auth token logic, self-RAG pipeline behavior, and conflict engine rules
 
-Run:
+Run smoke only:
 
 ```bash
 ./scripts/smoke-local.sh
 ```
 
-## 12. Main Maintenance Entry Points
+Run the full suite:
+
+```bash
+./scripts/test-local.sh
+```
+
+Latest Wave 2 verification on March 16, 2026:
+
+- `135` tests passed
+
+## 13. Main Maintenance Entry Points
 
 Primary files for future work:
 
@@ -382,15 +527,23 @@ Primary files for future work:
 - [`docker-compose.dev.yml`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/docker-compose.dev.yml)
 - [`docker-compose.localprod.yml`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/docker-compose.localprod.yml)
 - [`nGQL/app/main.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/main.py)
+- [`nGQL/app/agent/pipeline.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/agent/pipeline.py)
+- [`nGQL/app/agent/guardrails.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/agent/guardrails.py)
 - [`nGQL/app/auth/service.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/auth/service.py)
 - [`nGQL/app/db/schema_sync.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/db/schema_sync.py)
 - [`nGQL/app/conflicts/engine.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/conflicts/engine.py)
+- [`nGQL/app/api/dashboard.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/api/dashboard.py)
 - [`front_end/src/server/proxy.ts`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/front_end/src/server/proxy.ts)
+- [`front_end/src/app/(platform)/assistant/page.tsx`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/front_end/src/app/(platform)/assistant/page.tsx)
+- [`front_end/src/app/(platform)/admin/page.tsx`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/front_end/src/app/(platform)/admin/page.tsx)
 - [`tests/smoke/conftest.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/tests/smoke/conftest.py)
+- [`tests/unit/test_pipeline.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/tests/unit/test_pipeline.py)
 
-## 13. Known Limitations
+## 14. Known Limitations
 
 - Conflict analysis is graph-native but still rule-based; it does not yet perform deep semantic contradiction extraction across article text.
 - The upload path still rebuilds conflicts at coarse granularity after ingestion.
 - Local production-like mode is still a developer convenience, not a hardened internet-facing production deployment.
 - NebulaGraph query robustness still depends on the local Nebula version supporting the tag and edge syntax used by schema init.
+- If the model backend does not expose token-level streaming for a given configuration, the assistant falls back to fast block streaming instead of true token streaming.
+- Embedding availability still depends on the configured Gemini embedding model and credentials.

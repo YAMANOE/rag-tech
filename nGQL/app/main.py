@@ -10,6 +10,7 @@ from app.api.audit import router as audit_router
 from app.api.auth import router as auth_router
 from app.api.chat import router as chat_router
 from app.api.conflicts import router as conflicts_router
+from app.api.dashboard import router as dashboard_router
 from app.api.legislation import router as legislation_router
 from app.api.sessions import router as sessions_router
 from app.api.stream import QueueLogHandler, router as stream_router
@@ -65,6 +66,7 @@ app.include_router(sessions_router)
 app.include_router(users_router)
 app.include_router(audit_router)
 app.include_router(conflicts_router)
+app.include_router(dashboard_router)
 app.include_router(upload_router)
 app.include_router(legislation_router)
 app.include_router(stream_router)

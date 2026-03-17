@@ -3,17 +3,20 @@ from __future__ import annotations
 import json
 import logging
 import re
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from nebula3.Config import Config
 from nebula3.gclient.net import ConnectionPool
-from pydantic import SecretStr
 
 from app.core.config import settings
+from app.embedding.repository import (
+    enqueue_embedding_jobs_sync,
+    finish_ingestion_run_sync,
+    start_ingestion_run_sync,
+)
+from app.nebula.passages import build_passages_for_section
 
 logger = logging.getLogger(__name__)
 
@@ -68,58 +71,40 @@ def _open_session(pool: ConnectionPool):
 
 def _collect_structured_files(base_path: Path) -> list[Path]:
     """
-    Collects JSON files for ingestion.
-    Prioritizes 'docs/' (full documents) over 'summaries/'.
+    Collect structured JSON files.
+
+    `docs/` is canonical and overrides `summaries/` for the same slug.
     """
     docs_dir = base_path / "docs"
     summaries_dir = base_path / "summaries"
-    
-    files_full: list[Path] = []
-    files_summary: list[Path] = []
 
-    # 1. Look for full documents
-    if docs_dir.exists():
-        files_full = sorted(docs_dir.glob("*.json"))
-    
-    # 2. Look for summaries
-    if summaries_dir.exists():
-        files_summary = sorted(summaries_dir.glob("*_summary.json"))
+    full_files = sorted(docs_dir.glob("*.json")) if docs_dir.exists() else []
+    summary_files = sorted(summaries_dir.glob("*_summary.json")) if summaries_dir.exists() else []
 
-    # 3. Direct directory check (if base_path itself contains JSONs)
-    if not files_full and not files_summary:
+    if not full_files and not summary_files:
         for path in sorted(base_path.glob("*.json")):
             if path.name == "documents_index.json":
                 continue
             if path.name.endswith("_summary.json"):
-                files_summary.append(path)
+                summary_files.append(path)
             else:
-                files_full.append(path)
+                full_files.append(path)
 
-    # Logging warnings if inconsistent
-    if not files_full and files_summary:
-        logger.warning(
-            "No full documents found in '%s'. Ingesting ONLY summaries. "
-            "Relationships and full text search will be LIMITED.", 
-            docs_dir
-        )
-    elif files_full:
-        logger.info("Found %d full documents for ingestion in '%s'.", len(files_full), docs_dir)
-
-    # Merge: Full documents first, then any summaries not covered by full documents
-    # (Using slug mapping to avoid duplicates)
     slug_map: dict[str, Path] = {}
-    
-    # Add summaries first as a base
-    for p in files_summary:
-        slug = p.name.replace("_summary.json", "")
-        slug_map[slug] = p
-        
-    # Overwrite/Add with full documents (priority)
-    for p in files_full:
-        slug = p.stem
-        slug_map[slug] = p
+    for path in summary_files:
+        slug_map[path.name.replace("_summary.json", "")] = path
+    for path in full_files:
+        slug_map[path.stem] = path
 
-    return list(slug_map.values())
+    if not full_files and summary_files:
+        logger.warning(
+            "No full documents found in '%s'. Falling back to summaries only.",
+            docs_dir,
+        )
+    elif full_files:
+        logger.info("Found %d full documents for ingestion in '%s'.", len(full_files), docs_dir)
+
+    return [slug_map[slug] for slug in sorted(slug_map)]
 
 
 def _run_command(session, command: str) -> None:
@@ -153,10 +138,7 @@ def _extract_unknown_column(msg: str) -> str | None:
 def _build_vertex_insert(tag: str, vid: str, fields: list[tuple[str, str]]) -> str:
     props = ", ".join(name for name, _ in fields)
     values = ", ".join(f'"{_escape(value)}"' for _, value in fields)
-    return (
-        f"INSERT VERTEX IF NOT EXISTS {tag}({props}) "
-        f'VALUES "{_escape(vid)}":({values});'
-    )
+    return f'INSERT VERTEX IF NOT EXISTS {tag}({props}) VALUES "{_escape(vid)}":({values});'
 
 
 def _insert_vertex_dynamic(session, tag: str, vid: str, field_values: list[tuple[str, str]]) -> None:
@@ -182,8 +164,8 @@ def _insert_vertex_dynamic(session, tag: str, vid: str, field_values: list[tuple
 
 
 def _build_vertex_update(tag: str, vid: str, fields: list[tuple[str, str]]) -> str:
-    assignments = ", ".join(f"{name}=\"{_escape(value)}\"" for name, value in fields)
-    return f"UPDATE VERTEX ON {tag} \"{_escape(vid)}\" SET {assignments};"
+    assignments = ", ".join(f'{name}="{_escape(value)}"' for name, value in fields)
+    return f'UPDATE VERTEX ON {tag} "{_escape(vid)}" SET {assignments};'
 
 
 def _update_vertex_dynamic(session, tag: str, vid: str, field_values: list[tuple[str, str]]) -> None:
@@ -235,80 +217,84 @@ def _insert_edge_dynamic(session, edge_type: str, start_vid: str, end_vid: str, 
     raise RuntimeError(f"Nebula command failed: {msg} | command={command_with_prop}")
 
 
-class StructuredGraphIngestor:
-    def __init__(
-        self,
-        embedding_batch_size: int | None = None,
-        embedding_min_interval_seconds: float | None = None,
-    ) -> None:
-        self._embeddings_enabled = bool(settings.google_api_key.strip()) and not settings.disable_embeddings
+def _section_fields(section: dict[str, Any]) -> list[tuple[str, str]]:
+    return [
+        ("section_id", _str(section.get("section_id"))),
+        ("doc_slug", _str(section.get("doc_slug"))),
+        ("section_label", _str(section.get("section_label"))),
+        ("normalized_text", _str(section.get("normalized_text"))),
+        ("raw_text", _str(section.get("raw_text") or section.get("original_text"))),
+        ("version_id", _str(section.get("version_id"))),
+        ("section_type", _str(section.get("section_type"))),
+        ("section_number", _str(section.get("section_number"))),
+        ("parent_section_id", _str(section.get("parent_section_id"))),
+        ("display_order", _str(section.get("display_order"))),
+        ("embedding", "[]"),
+    ]
 
-        self._embedding_models = [
-            "models/gemini-embedding-001",
-            "gemini-embedding-001",
-            "models/text-embedding-004",
-            "text-embedding-004",
-        ]
-        resolved_batch_size = (
-            embedding_batch_size if embedding_batch_size is not None else settings.ingestion_embedding_batch_size
-        )
-        resolved_min_interval = (
-            embedding_min_interval_seconds
-            if embedding_min_interval_seconds is not None
-            else settings.ingestion_embedding_min_interval_seconds
-        )
-        self._embedding_batch_size = max(1, resolved_batch_size)
-        self._embedding_min_interval_seconds = max(0.0, resolved_min_interval)
-        self._last_embedding_call_at = 0.0
 
-    def _wait_for_embedding_rate_limit(self) -> None:
-        if self._embedding_min_interval_seconds <= 0:
-            return
-        now = time.monotonic()
-        elapsed = now - self._last_embedding_call_at
-        remaining = self._embedding_min_interval_seconds - elapsed
-        if remaining > 0:
-            time.sleep(remaining)
+def _passage_fields(
+    passage: dict[str, Any],
+    *,
+    embedding_text: str = "[]",
+    embedding_model: str = "",
+    embedding_status: str | None = None,
+) -> list[tuple[str, str]]:
+    status = embedding_status or _str(passage.get("embedding_status") or "pending")
+    return [
+        ("passage_id", _str(passage.get("passage_id"))),
+        ("section_id", _str(passage.get("section_id"))),
+        ("doc_slug", _str(passage.get("doc_slug"))),
+        ("version_id", _str(passage.get("version_id"))),
+        ("passage_index", _str(passage.get("passage_index"))),
+        ("section_label", _str(passage.get("section_label"))),
+        ("section_type", _str(passage.get("section_type"))),
+        ("section_number", _str(passage.get("section_number"))),
+        ("parent_section_id", _str(passage.get("parent_section_id"))),
+        ("raw_text", _str(passage.get("raw_text"))),
+        ("normalized_text", _str(passage.get("normalized_text"))),
+        ("content_hash", _str(passage.get("content_hash"))),
+        ("embedding_model", embedding_model),
+        ("embedding_status", status),
+        ("embedding", embedding_text),
+    ]
 
-    def _embed_documents(self, texts: list[str]) -> list[list[float]]:
-        if not texts:
-            return []
-        if not self._embeddings_enabled:
-            return [[] for _ in texts]
 
-        last_error: Exception | None = None
-        for model_name in self._embedding_models:
-            try:
-                client = GoogleGenerativeAIEmbeddings(
-                    model=model_name,
-                    google_api_key=SecretStr(settings.google_api_key),
-                    output_dimensionality=768,
-                )
+def update_passage_embeddings(updates: list[dict[str, Any]]) -> None:
+    if not updates:
+        return
 
-                vectors: list[list[float]] = []
-                for i in range(0, len(texts), self._embedding_batch_size):
-                    chunk = texts[i : i + self._embedding_batch_size]
-                    self._wait_for_embedding_rate_limit()
-                    chunk_vectors = client.embed_documents(chunk)
-                    self._last_embedding_call_at = time.monotonic()
-                    vectors.extend(chunk_vectors)
-
-                if len(vectors) == len(texts):
-                    return vectors
-
-                logger.warning(
-                    "Embedding response size mismatch for model %s; expected=%d got=%d",
-                    model_name,
-                    len(texts),
-                    len(vectors),
-                )
-            except Exception as exc:
-                last_error = exc
+    pool = _connect_pool()
+    session = _open_session(pool)
+    try:
+        _run_command(session, f"USE {settings.nebula_space};")
+        for item in updates:
+            passage_id = _str(item.get("passage_id"))
+            vector = item.get("embedding")
+            if not passage_id or not isinstance(vector, list) or not vector:
                 continue
+            _update_vertex_dynamic(
+                session,
+                "Passage",
+                passage_id,
+                [
+                    ("embedding", _embedding_text([float(value) for value in vector])),
+                    ("embedding_model", _str(item.get("embedding_model"))),
+                    ("embedding_status", "ready"),
+                ],
+            )
+    finally:
+        try:
+            session.release()
+        except Exception:
+            pass
+        try:
+            pool.close()
+        except Exception:
+            pass
 
-        logger.warning("Embedding generation unavailable; sections will be ingested without vectors. Last error: %s", last_error)
-        return [[] for _ in texts]
 
+class StructuredGraphIngestor:
     def ingest_directory(self, structured_dir: str, max_documents: int | None = None) -> dict[str, Any]:
         base_path = Path(structured_dir).resolve()
         if not base_path.exists():
@@ -317,20 +303,29 @@ class StructuredGraphIngestor:
         files = _collect_structured_files(base_path)
         if not files:
             logger.info("No JSON files found for ingestion in %s", base_path)
-            return {"files": 0, "documents": 0, "sections": 0, "relationships": 0, "status": "no_files"}
+            return {"files": 0, "documents": 0, "sections": 0, "passages": 0, "relationships": 0, "status": "no_files"}
+
+        run_id = start_ingestion_run_sync(
+            dataset=str(base_path),
+            notes={"max_documents": max_documents or 0, "mode": "progressive_full_law_ingest"},
+        )
 
         pool = _connect_pool()
         session = _open_session(pool)
-
         counters = {
             "files": 0,
             "documents": 0,
             "sections": 0,
+            "passages": 0,
             "relationships": 0,
             "full_docs": 0,
             "summaries": 0,
+            "embedding_jobs_enqueued": 0,
+            "errors": 0,
+            "run_id": run_id,
         }
         processed_documents = 0
+        status = "completed"
 
         try:
             _run_command(session, f"USE {settings.nebula_space};")
@@ -339,32 +334,55 @@ class StructuredGraphIngestor:
                 if max_documents is not None and processed_documents >= max_documents:
                     break
 
+                counters["files"] += 1
                 try:
                     payload = json.loads(file_path.read_text(encoding="utf-8"))
                 except Exception as exc:
+                    counters["errors"] += 1
+                    status = "partial"
                     logger.error("Failed to parse JSON file %s: %s", file_path, exc)
                     continue
 
-                ingested = False
-                is_full = isinstance(payload.get("document"), dict)
-                
-                if is_full:
-                    ingested = self._ingest_document_payload(session, payload, counters)
-                    if ingested:
-                        counters["full_docs"] += 1
-                else:
-                    ingested = self._ingest_summary_payload(session, payload, counters)
-                    if ingested:
-                        counters["summaries"] += 1
+                try:
+                    is_full = isinstance(payload.get("document"), dict)
+                    if is_full:
+                        ingested = self._ingest_document_payload(session, payload, counters)
+                        if ingested:
+                            counters["full_docs"] += 1
+                    else:
+                        ingested = self._ingest_summary_payload(session, payload, counters)
+                        if ingested:
+                            counters["summaries"] += 1
 
-                if ingested:
-                    processed_documents += 1
-                counters["files"] += 1
-                
+                    if ingested:
+                        processed_documents += 1
+                except Exception as exc:
+                    counters["errors"] += 1
+                    status = "partial"
+                    logger.exception("Failed to ingest file %s: %s", file_path, exc)
+
                 if counters["files"] % 10 == 0:
-                    logger.info("Ingestion progress: %d files processed...", counters["files"])
-
+                    logger.info(
+                        "Ingestion progress: files=%d documents=%d sections=%d passages=%d jobs=%d",
+                        counters["files"],
+                        counters["documents"],
+                        counters["sections"],
+                        counters["passages"],
+                        counters["embedding_jobs_enqueued"],
+                    )
+        except Exception:
+            status = "failed"
+            raise
         finally:
+            try:
+                finish_ingestion_run_sync(
+                    run_id,
+                    counters=counters,
+                    status=status,
+                    notes={"errors": counters["errors"]},
+                )
+            except Exception as exc:
+                logger.warning("Failed to finalize ingestion run %s: %s", run_id, exc)
             try:
                 session.release()
             except Exception:
@@ -381,15 +399,12 @@ class StructuredGraphIngestor:
         self,
         session,
         summary: dict[str, Any],
-        counters: dict[str, int],
+        counters: dict[str, int | str],
     ) -> bool:
         doc_slug = _str(summary.get("doc_slug"))
         doc_id = _str(summary.get("doc_id"))
         if not doc_slug or not doc_id:
             return False
-
-        title_ar = _str(summary.get("title_ar"))
-        title_en = _str(summary.get("title_en"))
 
         _insert_vertex_dynamic(
             session,
@@ -398,8 +413,8 @@ class StructuredGraphIngestor:
             [
                 ("doc_id", doc_id),
                 ("doc_slug", doc_slug),
-                ("title_ar", title_ar),
-                ("title_en", title_en),
+                ("title_ar", _str(summary.get("title_ar"))),
+                ("title_en", _str(summary.get("title_en"))),
                 ("doc_type", _str(summary.get("doc_type"))),
                 ("doc_number", _str(summary.get("doc_number"))),
                 ("issue_year", _str(summary.get("issue_year"))),
@@ -412,6 +427,7 @@ class StructuredGraphIngestor:
                 ("primary_topic_ar", _str(summary.get("primary_topic_ar"))),
             ],
         )
+        counters["documents"] = int(counters["documents"]) + 1
 
         version_vid = f"{doc_slug}-v1"
         _insert_vertex_dynamic(
@@ -424,7 +440,7 @@ class StructuredGraphIngestor:
                 ("issue_date", _str(summary.get("effective_date") or summary.get("publication_date"))),
                 ("doc_slug", doc_slug),
                 ("version_number", "1"),
-                ("version_type", "initial"),
+                ("version_type", "summary"),
                 ("effective_from", _str(summary.get("effective_date") or summary.get("publication_date"))),
                 ("effective_to", ""),
                 ("is_current", "true"),
@@ -433,7 +449,6 @@ class StructuredGraphIngestor:
         )
         _insert_edge_dynamic(session, "HAS_VERSION", doc_id, version_vid, _timestamp())
 
-        summary_section_vid = f"{version_vid}-sum-0001"
         summary_text = "\n".join(
             [
                 f"العنوان: {_str(summary.get('title_ar'))}",
@@ -442,46 +457,26 @@ class StructuredGraphIngestor:
                 f"الأساس القانوني: {_str(summary.get('legal_basis_text'))}",
                 f"الموضوع الرئيسي: {_str(summary.get('primary_topic_ar') or summary.get('primary_topic'))}",
             ]
-        )
-        
-        # Generate embedding for the summary text
-        vectors = self._embed_documents([summary_text])
-        embedding_str = _embedding_text(vectors[0]) if vectors else "[]"
+        ).strip()
 
-        _insert_vertex_dynamic(
-            session,
-            "Section",
-            summary_section_vid,
-            [
-                ("section_id", summary_section_vid),
-                ("doc_slug", doc_slug),
-                ("section_label", "summary"),
-                ("normalized_text", summary_text),
-                ("raw_text", summary_text),
-                ("version_id", version_vid),
-                ("section_type", "summary"),
-                ("section_number", "1"),
-                ("parent_section_id", ""),
-                ("embedding", embedding_str),
-            ],
-        )
-        _update_vertex_dynamic(
-            session,
-            "Section",
-            summary_section_vid,
-            [
-                ("doc_slug", doc_slug),
-                ("section_label", "summary"),
-                ("normalized_text", summary_text),
-                ("raw_text", summary_text),
-                ("version_id", version_vid),
-                ("section_type", "summary"),
-                ("section_number", "1"),
-                ("parent_section_id", ""),
-                ("embedding", embedding_str),
-            ],
-        )
-        _insert_edge_dynamic(session, "HAS_SECTION", version_vid, summary_section_vid, _timestamp())
+        section = {
+            "section_id": f"{version_vid}-sum-0001",
+            "doc_slug": doc_slug,
+            "section_label": "summary",
+            "normalized_text": summary_text,
+            "raw_text": summary_text,
+            "original_text": summary_text,
+            "version_id": version_vid,
+            "section_type": "summary",
+            "section_number": "1",
+            "parent_section_id": "",
+            "display_order": "0",
+        }
+
+        jobs = self._ingest_section(session, section)
+        counters["sections"] = int(counters["sections"]) + 1
+        counters["passages"] = int(counters["passages"]) + len(jobs)
+        counters["embedding_jobs_enqueued"] = int(counters["embedding_jobs_enqueued"]) + enqueue_embedding_jobs_sync(jobs)
 
         topic_id = _str(summary.get("primary_topic"))
         if topic_id:
@@ -510,20 +505,28 @@ class StructuredGraphIngestor:
                     ("doc_slug", target_slug),
                     ("title_ar", "الدستور"),
                     ("title_en", "Constitution"),
+                    ("doc_type", "constitution"),
+                    ("doc_number", ""),
+                    ("issue_year", "1952"),
+                    ("publication_date", ""),
+                    ("effective_date", ""),
+                    ("status", ""),
+                    ("status_normalized", "active"),
+                    ("legal_basis_text", ""),
+                    ("primary_topic", ""),
+                    ("primary_topic_ar", ""),
                 ],
             )
             _insert_edge_dynamic(session, "BASED_ON", doc_id, target_doc_id, _timestamp())
-            counters["relationships"] += 1
+            counters["relationships"] = int(counters["relationships"]) + 1
 
-        counters["documents"] += 1
-        counters["sections"] += 1
         return True
 
     def _ingest_document_payload(
         self,
         session,
         payload: dict[str, Any],
-        counters: dict[str, int],
+        counters: dict[str, int | str],
     ) -> bool:
         doc = payload.get("document", {})
         if not isinstance(doc, dict):
@@ -534,13 +537,6 @@ class StructuredGraphIngestor:
         if not doc_id or not doc_slug:
             return False
 
-        title_ar = _str(doc.get("title_ar"))
-        title_en = _str(doc.get("title_en"))
-
-        _run_command(
-            session,
-            f"USE {settings.nebula_space};",
-        )
         _insert_vertex_dynamic(
             session,
             "Document",
@@ -548,8 +544,8 @@ class StructuredGraphIngestor:
             [
                 ("doc_id", doc_id),
                 ("doc_slug", doc_slug),
-                ("title_ar", title_ar),
-                ("title_en", title_en),
+                ("title_ar", _str(doc.get("title_ar"))),
+                ("title_en", _str(doc.get("title_en"))),
                 ("doc_type", _str(doc.get("doc_type"))),
                 ("doc_number", _str(doc.get("doc_number"))),
                 ("issue_year", _str(doc.get("issue_year"))),
@@ -562,37 +558,30 @@ class StructuredGraphIngestor:
                 ("primary_topic_ar", _str(doc.get("primary_topic_ar"))),
             ],
         )
-        counters["documents"] += 1
+        counters["documents"] = int(counters["documents"]) + 1
 
         versions = payload.get("versions", [])
         if isinstance(versions, list):
             for version in versions:
-                if not isinstance(version, dict):
-                    continue
-                self._ingest_version(session, doc_id, version)
+                if isinstance(version, dict):
+                    self._ingest_version(session, doc_id, version)
 
+        embedding_jobs: list[dict[str, Any]] = []
         sections = payload.get("sections", [])
         if isinstance(sections, list):
-            section_texts: list[str] = []
-            section_rows: list[dict[str, Any]] = []
-
-            for section in sections:
+            for index, section in enumerate(sections):
                 if not isinstance(section, dict):
                     continue
-                normalized_text = _str(section.get("normalized_text"))
-                if not normalized_text.strip():
-                    normalized_text = _str(section.get("original_text"))
-                section_texts.append(normalized_text)
-                section_rows.append(section)
+                prepared_section = dict(section)
+                if prepared_section.get("display_order") in (None, ""):
+                    prepared_section["display_order"] = index
+                jobs = self._ingest_section(session, prepared_section)
+                counters["sections"] = int(counters["sections"]) + 1
+                counters["passages"] = int(counters["passages"]) + len(jobs)
+                embedding_jobs.extend(jobs)
 
-            vectors: list[list[float]] = []
-            if section_texts:
-                vectors = self._embed_documents(section_texts)
-
-            for idx, section in enumerate(section_rows):
-                vector = vectors[idx] if idx < len(vectors) else []
-                self._ingest_section(session, section, vector)
-                counters["sections"] += 1
+        if embedding_jobs:
+            counters["embedding_jobs_enqueued"] = int(counters["embedding_jobs_enqueued"]) + enqueue_embedding_jobs_sync(embedding_jobs)
 
         entities = payload.get("entities", [])
         if isinstance(entities, list):
@@ -618,7 +607,7 @@ class StructuredGraphIngestor:
                 if not isinstance(relation, dict):
                     continue
                 if self._ingest_relationship(session, relation):
-                    counters["relationships"] += 1
+                    counters["relationships"] = int(counters["relationships"]) + 1
 
         return True
 
@@ -647,64 +636,55 @@ class StructuredGraphIngestor:
                 ("amendment_doc_id", _str(version.get("amendment_doc_id"))),
             ],
         )
-
         _insert_edge_dynamic(session, "HAS_VERSION", doc_id, version_id, _timestamp())
 
-    def _ingest_section(self, session, section: dict[str, Any], embedding: list[float]) -> None:
+    def _ingest_section(self, session, section: dict[str, Any]) -> list[dict[str, Any]]:
         section_id = _str(section.get("section_id"))
         version_id = _str(section.get("version_id"))
         if not section_id or not version_id:
-            return
+            return []
 
-        doc_slug = _str(section.get("doc_slug"))
-        section_label = _str(section.get("section_label"))
-        normalized_text = _str(section.get("normalized_text"))
-        raw_text = _str(section.get("original_text"))
-        embedding_str = _embedding_text(embedding) if embedding else "[]"
+        normalized_text = _str(section.get("normalized_text")) or _str(section.get("original_text"))
+        raw_text = _str(section.get("original_text") or section.get("raw_text")) or normalized_text
+        prepared_section = {
+            **section,
+            "normalized_text": normalized_text,
+            "raw_text": raw_text,
+            "display_order": _str(section.get("display_order")),
+        }
 
-        _insert_vertex_dynamic(
-            session,
-            "Section",
-            section_id,
-            [
-                ("section_id", section_id),
-                ("doc_slug", doc_slug),
-                ("section_label", section_label),
-                ("normalized_text", normalized_text),
-                ("raw_text", raw_text),
-                ("version_id", version_id),
-                ("section_type", _str(section.get("section_type"))),
-                ("section_number", _str(section.get("section_number"))),
-                ("parent_section_id", _str(section.get("parent_section_id"))),
-                ("embedding", embedding_str),
-            ],
-        )
-        _update_vertex_dynamic(
-            session,
-            "Section",
-            section_id,
-            [
-                ("doc_slug", doc_slug),
-                ("section_label", section_label),
-                ("normalized_text", normalized_text),
-                ("raw_text", raw_text),
-                ("version_id", version_id),
-                ("section_type", _str(section.get("section_type"))),
-                ("section_number", _str(section.get("section_number"))),
-                ("parent_section_id", _str(section.get("parent_section_id"))),
-                ("embedding", embedding_str),
-            ],
-        )
-
+        _insert_vertex_dynamic(session, "Section", section_id, _section_fields(prepared_section))
+        _update_vertex_dynamic(session, "Section", section_id, _section_fields(prepared_section))
         _insert_edge_dynamic(session, "HAS_SECTION", version_id, section_id, _timestamp())
+
+        passages = build_passages_for_section(
+            {
+                **prepared_section,
+                "original_text": raw_text,
+            },
+            max_words=settings.passage_max_words,
+            overlap_words=settings.passage_word_overlap,
+        )
+        for passage in passages:
+            passage_id = _str(passage.get("passage_id"))
+            _insert_vertex_dynamic(session, "Passage", passage_id, _passage_fields(passage))
+            _update_vertex_dynamic(session, "Passage", passage_id, _passage_fields(passage))
+            _insert_edge_dynamic(session, "HAS_PASSAGE", section_id, passage_id, _timestamp())
+        return [
+            {
+                "passage_id": _str(passage.get("passage_id")),
+                "doc_slug": _str(passage.get("doc_slug")),
+                "content_hash": _str(passage.get("content_hash")),
+                "normalized_text": _str(passage.get("normalized_text")),
+            }
+            for passage in passages
+            if passage.get("passage_id") and passage.get("content_hash")
+        ]
 
     def _ingest_entity(self, session, entity: dict[str, Any]) -> None:
         entity_id = _str(entity.get("entity_id"))
         if not entity_id:
             return
-
-        name_ar = _str(entity.get("entity_name_ar"))
-        entity_type = _str(entity.get("entity_type"))
 
         _insert_vertex_dynamic(
             session,
@@ -712,8 +692,8 @@ class StructuredGraphIngestor:
             entity_id,
             [
                 ("entity_id", entity_id),
-                ("name_ar", name_ar),
-                ("entity_type", entity_type),
+                ("name_ar", _str(entity.get("entity_name_ar"))),
+                ("entity_type", _str(entity.get("entity_type"))),
             ],
         )
 
@@ -722,20 +702,16 @@ class StructuredGraphIngestor:
         if not topic_id:
             return
 
-        name_ar = _str(topic.get("topic_name_ar"))
-        name_en = _str(topic.get("topic_name_en"))
-
         _insert_vertex_dynamic(
             session,
             "Topic",
             topic_id,
             [
                 ("topic_id", topic_id),
-                ("name_ar", name_ar),
-                ("name_en", name_en),
+                ("name_ar", _str(topic.get("topic_name_ar"))),
+                ("name_en", _str(topic.get("topic_name_en"))),
             ],
         )
-
         _insert_edge_dynamic(session, "HAS_TOPIC", doc_id, topic_id, _timestamp())
 
     def _ingest_entity_role(self, session, doc_id: str, role: dict[str, Any]) -> None:
@@ -751,10 +727,7 @@ class StructuredGraphIngestor:
         edge_type = _str(relation.get("rel_type")).upper()
         source_doc_id = _str(relation.get("source_doc_id"))
         target_doc_id = _str(relation.get("target_doc_id"))
-        target_doc_slug = _str(relation.get("target_doc_slug"))
-
-        if not edge_type or not source_doc_id or not target_doc_id:
-            return False
+        target_doc_slug = _str(relation.get("target_doc_slug")) or target_doc_id
 
         supported = {
             "AMENDS",
@@ -765,7 +738,7 @@ class StructuredGraphIngestor:
             "SUPERSEDES",
             "REFERS_TO",
         }
-        if edge_type not in supported:
+        if edge_type not in supported or not source_doc_id or not target_doc_id:
             return False
 
         _insert_vertex_dynamic(
@@ -789,6 +762,5 @@ class StructuredGraphIngestor:
                 ("primary_topic_ar", ""),
             ],
         )
-
         _insert_edge_dynamic(session, edge_type, source_doc_id, target_doc_id, _timestamp())
         return True

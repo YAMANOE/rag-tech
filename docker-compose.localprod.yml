@@ -7,6 +7,12 @@ services:
     ports:
       - "${BACKEND_PORT:-8001}:8001"
 
+  embedding_worker:
+    build:
+      context: .
+      dockerfile: ./nGQL/Dockerfile
+      target: runtime
+
   front_end:
     build:
       context: .

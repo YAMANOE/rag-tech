@@ -24,3 +24,14 @@ def test_invalid_token_is_rejected(web_client: httpx.Client) -> None:
         headers={"Authorization": "Bearer invalid-token"},
     )
     assert response.status_code == 401
+
+
+def test_admin_dashboard_stats_are_available(superadmin_session: tuple[httpx.Client, str]) -> None:
+    client, _ = superadmin_session
+    response = client.get("/api/v1/dashboard/stats")
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["overview"]["totalUsers"] >= 1
+    assert "topConflictDocuments" in payload
+    assert "indexing" in payload
+    assert payload["indexing"]["totalPassages"] >= payload["indexing"]["embeddedPassages"]

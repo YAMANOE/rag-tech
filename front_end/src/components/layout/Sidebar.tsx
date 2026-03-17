@@ -72,8 +72,8 @@ const NAV_ITEMS: {
   },
   {
     href:        "/admin",
-    labelAr:     "لوحة إدارة المستخدمين",
-    labelEn:     "Admin Panel",
+    labelAr:     "لوحة التحليل",
+    labelEn:     "Analytics",
     icon:        Users,
     permissions: ["user.read"],
   },

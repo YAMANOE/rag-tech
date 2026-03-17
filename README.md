@@ -19,7 +19,24 @@ This repo now runs with:
 - frontend API routes reduced to thin proxy handlers
 - automatic PostgreSQL monthly chat partition creation
 - a graph-native conflict engine backed by NebulaGraph and persisted in PostgreSQL
+- passage-layer retrieval over full laws from `extracting_data/data/structured/docs`
+- background embedding jobs processed by `embedding_worker`
 - bootstrap and smoke scripts for reproducible local setup
+
+## Wave 2 Highlights
+
+Wave 2 adds the main assistant and UX upgrades:
+
+- a modular self-RAG assistant pipeline with fast input/output guardrails
+- greeting handling and polite off-topic rejection before retrieval
+- medium-length grounded answers instead of overly short or long replies
+- streaming assistant responses through `POST /api/v1/assistant/chat/stream`
+- per-session memory persisted in PostgreSQL and reused inside each chat
+- follow-up suggestion chips, summary prompts, and full-text suggestion actions
+- real admin analytics and improved audit/chat experience
+- regulation conflict counts clamped to the `0..10` UI range while raw counts remain available in analytics
+
+Implementation details are documented in [`docs/WAVE_2_UPDATES.md`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/docs/WAVE_2_UPDATES.md).
 
 ## Repository Layout
 
@@ -101,9 +118,18 @@ What bootstrap does:
 - initializes NebulaGraph schema
 - ensures current and next month chat partitions
 - ingests the chosen dataset into NebulaGraph
+- treats `structured/docs` as canonical and `structured/summaries` as fallback only
+- creates `Passage` vertices and enqueues background embedding jobs
 - rebuilds and persists graph-native conflicts
 
 The `sample` dataset lives in [`tests/fixtures/structured_seed`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/tests/fixtures/structured_seed) and is suitable for fast onboarding and smoke tests.
+
+The full dataset now uses a progressive ingest model:
+
+- structure and metadata are available immediately after ingest
+- the assistant can retrieve metadata, sections, and passage text right away
+- embedding backfill continues asynchronously through `embedding_worker`
+- if Gemini embedding quota is unavailable, jobs stay pending or blocked without slowing down the app
 
 ## Main URLs
 
@@ -159,11 +185,14 @@ FastAPI owns the application APIs:
 - `GET /api/v1/assistant/sessions/{sessionId}/messages`
 - `DELETE /api/v1/assistant/sessions/{sessionId}`
 - `POST /api/v1/assistant/chat`
+- `POST /api/v1/assistant/chat/stream`
 - `GET /api/v1/admin/users`
 - `POST /api/v1/admin/users`
 - `PATCH /api/v1/admin/users/{userId}`
 - `DELETE /api/v1/admin/users/{userId}`
 - `GET /api/v1/audit-logs`
+- `GET /api/v1/dashboard/stats`
+- `GET /api/v1/dashboard/recent-audits`
 - `GET /api/v1/legislation`
 - `GET /api/v1/legislation/{doc_slug}`
 - `GET /api/v1/regulations`
@@ -190,6 +219,29 @@ Implemented conflict families:
 - `structural_orphan_version`
 - `duplicate_identity`
 
+Frontend regulation cards and analytics pages expose conflict intensity differently:
+
+- regulation list `conflictCount` is clamped to `0..10`
+- analytics keeps both `conflictCount` and `rawConflictCount`
+
+## Assistant Runtime
+
+The assistant now follows a fast self-RAG flow:
+
+1. input guardrails classify the request as greeting, legal query, follow-up, or off-topic
+2. greetings and off-topic questions are answered immediately without retrieval
+3. in-domain questions run parallel vector and graph retrieval
+4. the backend synthesizes a medium-length grounded answer
+5. output guardrails apply insufficient-context fallback and grounding footer behavior
+6. the backend persists session memory, suggestions, retrieval context, and latency
+
+Streaming behavior:
+
+- the stream emits early status events before heavy work starts
+- when model chunk streaming is available, the UI receives incremental deltas
+- when token streaming is unavailable or fails, the backend falls back to fast block streaming
+- the first visible stream event should appear well before the full answer is finished
+
 ## Smoke Tests
 
 Run smoke tests against a running stack:
@@ -205,9 +257,33 @@ Covered flows:
 - permission rejection
 - legislation listing
 - chat session creation and message persistence
+- streaming chat persistence
 - audit logging
+- dashboard analytics
 - bootstrap and conflict rebuild
 - conflict list and graph endpoints
+
+## Full Test Suite
+
+Run the full backend-driven suite against the running stack:
+
+```bash
+./scripts/test-local.sh
+```
+
+Current Wave 2 verification result on March 16, 2026:
+
+- `135` tests passed
+
+The suite includes smoke coverage plus unit coverage for:
+
+- guardrails
+- session memory
+- suggestion generation
+- token handling
+- auth service logic
+- self-RAG pipeline behavior
+- graph-native conflict detection
 
 ## Common Operations
 
@@ -275,4 +351,7 @@ Check:
 
 ## More Detail
 
-See [`docs/PROJECT_DOCUMENTATION.md`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/docs/PROJECT_DOCUMENTATION.md).
+See:
+
+- [`docs/PROJECT_DOCUMENTATION.md`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/docs/PROJECT_DOCUMENTATION.md)
+- [`docs/WAVE_2_UPDATES.md`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/docs/WAVE_2_UPDATES.md)

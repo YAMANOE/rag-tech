@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
+from typing import Any
 from uuid import UUID, uuid4
 
 from sqlalchemy import and_, select, text
@@ -62,11 +63,11 @@ async def get_session_messages(session: AsyncSession, session_id: str, user_id: 
     return history
 
 
-async def get_session_messages_for_ui(session: AsyncSession, session_id: str, user_id: str) -> list[dict[str, str]]:
+async def get_session_messages_for_ui(session: AsyncSession, session_id: str, user_id: str) -> list[dict[str, Any]]:
     result = await session.execute(
         text(
             """
-            SELECT message_id::text, message_role, message_text, created_at
+            SELECT message_id::text, message_role, message_text, created_at, retrieval_context, response_metadata
             FROM authz.chat_messages
             WHERE chat_session_id = :session_id
               AND user_id = :user_id
@@ -76,15 +77,21 @@ async def get_session_messages_for_ui(session: AsyncSession, session_id: str, us
         {"session_id": session_id, "user_id": user_id},
     )
     rows = result.mappings().all()
-    return [
-        {
-            "id": str(row["message_id"]),
-            "role": str(row["message_role"]),
-            "content": str(row["message_text"]),
-            "timestamp": row["created_at"].isoformat(),
-        }
-        for row in rows
-    ]
+    payload: list[dict[str, Any]] = []
+    for row in rows:
+        response_metadata = dict(row["response_metadata"] or {})
+        retrieval_context = dict(row["retrieval_context"] or {})
+        payload.append(
+            {
+                "id": str(row["message_id"]),
+                "role": str(row["message_role"]),
+                "content": str(row["message_text"]),
+                "timestamp": row["created_at"].isoformat(),
+                "suggestions": list(response_metadata.get("suggestions", [])),
+                "references": list(retrieval_context.get("references", [])),
+            }
+        )
+    return payload
 
 
 async def list_user_sessions(session: AsyncSession, user_id: str) -> list[dict[str, str | int | None]]:
@@ -156,6 +163,42 @@ async def ensure_chat_session(session: AsyncSession, session_id: str, user_id: s
     await session.flush()
 
 
+async def get_session_memory(session: AsyncSession, session_id: str, user_id: str) -> dict[str, Any]:
+    result = await session.execute(
+        select(ChatSession.session_metadata).where(
+            and_(
+                ChatSession.chat_session_id == session_id,
+                ChatSession.user_id == user_id,
+            )
+        )
+    )
+    memory = result.scalar_one_or_none()
+    if isinstance(memory, dict):
+        return memory
+    return {}
+
+
+async def update_session_memory(
+    session: AsyncSession,
+    session_id: str,
+    user_id: str,
+    memory: dict[str, Any],
+) -> None:
+    existing = await session.execute(
+        select(ChatSession).where(
+            and_(
+                ChatSession.chat_session_id == session_id,
+                ChatSession.user_id == user_id,
+            )
+        )
+    )
+    row = existing.scalar_one_or_none()
+    if row is None:
+        return
+    row.session_metadata = memory
+    await session.flush()
+
+
 async def assert_session_owner(session: AsyncSession, session_id: str, user_id: str) -> bool:
     result = await session.execute(
         select(ChatSession.chat_session_id).where(
@@ -220,6 +263,8 @@ async def append_chat_exchange(
     user_message: str,
     ai_reply: str,
     sources: list[str] | None = None,
+    retrieval_context: list[dict[str, Any]] | None = None,
+    response_metadata: dict[str, Any] | None = None,
 ) -> tuple[dict[str, str], dict[str, str]]:
     await ensure_chat_partition(session)
     await ensure_chat_session(session, session_id, user_id)
@@ -242,8 +287,15 @@ async def append_chat_exchange(
         user_id=user_id,
         message_role="assistant",
         message_text=ai_reply,
-        retrieval_context={"sources": sources or []},
-        response_metadata={"agent": "langgraph-gemini-flash", "sources": sources or []},
+        retrieval_context={
+            "sources": sources or [],
+            "references": retrieval_context or [],
+        },
+        response_metadata={
+            "agent": "self-rag-v2",
+            "sources": sources or [],
+            **(response_metadata or {}),
+        },
         created_at=assistant_created_at,
     )
     session.add(user_row)
@@ -262,6 +314,8 @@ async def append_chat_exchange(
             "role": "assistant",
             "content": ai_reply,
             "timestamp": assistant_created_at.isoformat(),
+            "suggestions": list((response_metadata or {}).get("suggestions", [])),
+            "references": list(retrieval_context or []),
         },
     )
 

@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.agent.guardrails import clamp_conflict_count
 from app.db.postgres import get_db_session
 from app.nebula.retrieval import get_document_sections, list_all_documents
 
@@ -16,7 +17,13 @@ router = APIRouter(prefix="/api/v1", tags=["legislation"])
 class SectionOut(BaseModel):
     section_id: str
     section_label: str
+    raw_text: str
     normalized_text: str
+    section_type: str
+    section_number: str
+    parent_section_id: str
+    display_order: str
+    version_id: str
 
 
 class DocumentDetailOut(BaseModel):
@@ -24,6 +31,13 @@ class DocumentDetailOut(BaseModel):
     doc_id: str
     title_ar: str
     title_en: str
+    doc_type: str = ""
+    doc_number: str = ""
+    issue_year: str = ""
+    publication_date: str = ""
+    effective_date: str = ""
+    status_normalized: str = ""
+    primary_topic_ar: str = ""
     sections: list[SectionOut]
 
 
@@ -112,7 +126,9 @@ async def list_regulations(
                     "status": ui_status,
                     "category": str(doc.get("primary_topic_ar", "") or doc.get("doc_type", "") or "General"),
                     "publishedAt": str(doc.get("publication_date", "") or ""),
-                    "conflictCount": int(conflict_counts.get(str(doc.get("doc_slug", "")), 0)),
+                    "conflictCount": clamp_conflict_count(
+                        int(conflict_counts.get(str(doc.get("doc_slug", "")), 0))
+                    ),
                 }
             )
         items.sort(key=lambda item: str(item["publishedAt"]), reverse=True)
@@ -139,11 +155,24 @@ async def get_legislation_detail(doc_slug: str) -> dict[str, Any]:
             "doc_id": str(doc.get("doc_id", "")),
             "title_ar": str(doc.get("title_ar", "")),
             "title_en": str(doc.get("title_en", "")),
+            "doc_type": str(doc.get("doc_type", "")),
+            "doc_number": str(doc.get("doc_number", "")),
+            "issue_year": str(doc.get("issue_year", "")),
+            "publication_date": str(doc.get("publication_date", "")),
+            "effective_date": str(doc.get("effective_date", "")),
+            "status_normalized": str(doc.get("status_normalized", "")),
+            "primary_topic_ar": str(doc.get("primary_topic_ar", "")),
             "sections": [
                 {
                     "section_id": str(s.get("section_id", "")),
                     "section_label": str(s.get("section_label", "")),
+                    "raw_text": str(s.get("raw_text", "")),
                     "normalized_text": str(s.get("normalized_text", "")),
+                    "section_type": str(s.get("section_type", "")),
+                    "section_number": str(s.get("section_number", "")),
+                    "parent_section_id": str(s.get("parent_section_id", "")),
+                    "display_order": str(s.get("display_order", "")),
+                    "version_id": str(s.get("version_id", "")),
                 }
                 for s in doc.get("sections", [])
             ],

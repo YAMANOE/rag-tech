@@ -63,6 +63,33 @@ services:
       retries: 12
       start_period: 30s
 
+  embedding_worker:
+    image: regtech/backend:${IMAGE_TAG:-local}
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      NEBULA_HOST: nebula-graphd
+      NEBULA_PORT: 9669
+      NEBULA_STORAGED_HOST: nebula-storaged
+      NEBULA_STORAGED_PORT: 9779
+    command:
+      - python
+      - scripts/run_embedding_worker.py
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nebula-metad:
+        condition: service_started
+      nebula-storaged:
+        condition: service_started
+      nebula-graphd:
+        condition: service_started
+    networks:
+      - nebula-net
+
   bootstrap:
     image: regtech/backend:${IMAGE_TAG:-local}
     profiles: ["bootstrap"]

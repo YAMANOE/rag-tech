@@ -22,20 +22,6 @@ if __name__ == "__main__":
         default=0,
         help="Maximum number of documents to ingest in this run (default: 0 = all)",
     )
-    parser.add_argument(
-        "--embedding-min-interval-seconds",
-        dest="embedding_min_interval_seconds",
-        type=float,
-        default=4.0,
-        help="Minimum delay between embedding API calls in seconds (default: 4.0)",
-    )
-    parser.add_argument(
-        "--embedding-batch-size",
-        dest="embedding_batch_size",
-        type=int,
-        default=8,
-        help="Number of section texts per embedding request (default: 8)",
-    )
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parents[1]
@@ -44,10 +30,7 @@ if __name__ == "__main__":
 
     init_nebula_schema()
 
-    ingestor = StructuredGraphIngestor(
-        embedding_batch_size=args.embedding_batch_size,
-        embedding_min_interval_seconds=args.embedding_min_interval_seconds,
-    )
+    ingestor = StructuredGraphIngestor()
     max_documents = args.max_documents if args.max_documents and args.max_documents > 0 else None
     result = ingestor.ingest_directory(str(target_path), max_documents=max_documents)
 
@@ -56,8 +39,7 @@ if __name__ == "__main__":
         {
             "structured_dir": str(target_path),
             "max_documents": max_documents,
-            "embedding_min_interval_seconds": args.embedding_min_interval_seconds,
-            "embedding_batch_size": args.embedding_batch_size,
+            "embedding_mode": "background_jobs",
         }
     )
     print(result)

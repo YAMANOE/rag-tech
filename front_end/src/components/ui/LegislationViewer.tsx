@@ -8,6 +8,7 @@
 
 import { useEffect, useState } from "react";
 import { X, ScrollText, Loader2, AlertTriangle } from "lucide-react";
+import type { LegislationDocumentDetail } from "@/types/api";
 import { cn } from "@/lib/utils";
 
 // ─── Public types ─────────────────────────────────────────────────────────────
@@ -23,20 +24,6 @@ export interface LegislationInfo {
   docSlug?: string;
 }
 
-interface Section {
-  section_id: string;
-  section_label: string;
-  normalized_text: string;
-}
-
-interface DocumentDetail {
-  doc_slug: string;
-  doc_id: string;
-  title_ar: string;
-  title_en: string;
-  sections: Section[];
-}
-
 // ─── Component ────────────────────────────────────────────────────────────────
 
 interface Props {
@@ -50,7 +37,7 @@ export default function LegislationViewer({
   onClose,
   isRtl = false,
 }: Props) {
-  const [detail, setDetail] = useState<DocumentDetail | null>(null);
+  const [detail, setDetail] = useState<LegislationDocumentDetail | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -62,7 +49,7 @@ export default function LegislationViewer({
       try {
         const res = await fetch(`/api/v1/legislation/${encodeURIComponent(legislation.docSlug!)}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data: DocumentDetail = await res.json();
+        const data: LegislationDocumentDetail = await res.json();
         setDetail(data);
       } catch {
         setError(isRtl ? "تعذّر تحميل بيانات القانون." : "Failed to load document data.");
@@ -165,7 +152,7 @@ function RealDocumentContent({
   detail,
   isRtl,
 }: {
-  detail: DocumentDetail;
+  detail: LegislationDocumentDetail;
   isRtl: boolean;
 }) {
   return (
@@ -193,6 +180,21 @@ function RealDocumentContent({
         </p>
       </div>
 
+      <div className="grid gap-3 md:grid-cols-3">
+        <MetaChip
+          label={isRtl ? "النوع" : "Type"}
+          value={detail.doc_type || "—"}
+        />
+        <MetaChip
+          label={isRtl ? "الرقم / السنة" : "Number / Year"}
+          value={[detail.doc_number, detail.issue_year].filter(Boolean).join(" / ") || "—"}
+        />
+        <MetaChip
+          label={isRtl ? "الحالة" : "Status"}
+          value={detail.status_normalized || "—"}
+        />
+      </div>
+
       {/* Sections */}
       {detail.sections.map((section) => (
         <div
@@ -205,6 +207,10 @@ function RealDocumentContent({
               {section.section_label}
             </p>
           )}
+          <div className="mb-3 flex flex-wrap gap-2 text-[11px] text-stone-500">
+            {section.section_type ? <span>{section.section_type}</span> : null}
+            {section.section_number ? <span>{section.section_number}</span> : null}
+          </div>
           <p
             className={cn(
               "text-sm leading-relaxed text-slate-700",
@@ -212,10 +218,19 @@ function RealDocumentContent({
             )}
             style={{ whiteSpace: "pre-wrap" }}
           >
-            {section.normalized_text}
+            {section.raw_text || section.normalized_text}
           </p>
         </div>
       ))}
+    </div>
+  );
+}
+
+function MetaChip({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg bg-white px-3 py-2 shadow-sm" style={{ border: "1px solid #E8C99A" }}>
+      <p className="text-[10px] uppercase tracking-widest text-stone-400">{label}</p>
+      <p className="mt-1 text-sm font-semibold text-stone-700">{value}</p>
     </div>
   );
 }

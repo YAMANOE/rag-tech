@@ -1,94 +1,95 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Shield, ArrowUpCircle } from "lucide-react";
+import type { ReactNode } from "react";
+import {
+  Activity,
+  ArrowRight,
+  Clock3,
+  Database,
+  FileWarning,
+  Shield,
+  Users,
+} from "lucide-react";
 
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import { useAuth } from "@/contexts/AuthContext";
 import { usePermission } from "@/hooks/usePermission";
 import { api } from "@/lib/api";
-import type { Role } from "@/types/auth";
+import { cn } from "@/lib/utils";
+import type { DashboardAnalytics } from "@/types/api";
 
-type UserRow = {
-  userId: string;
-  fullName: string;
-  email: string;
-  roles: Role[];
-  isActive: boolean;
+type RecentAuditItem = {
+  id: string;
+  actorEmail: string;
+  actionCode: string;
+  resourceType: string;
+  outcome: string;
   createdAt: string;
-  lastLogin: string | null;
 };
 
-export default function AdminUsersPage() {
+export default function AdminDashboardPage() {
   const { user } = useAuth();
   const isRtl = user?.preferredLang === "ar";
   const canManageUsers = usePermission("user.write");
 
-  const [users, setUsers] = useState<UserRow[]>([]);
+  const [analytics, setAnalytics] = useState<DashboardAnalytics | null>(null);
+  const [recentAudits, setRecentAudits] = useState<RecentAuditItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<"all" | "viewer" | "admin">("all");
-  const [search, setSearch] = useState("");
-
-  const loadUsers = async () => {
-    const { data } = await api.adminUsers.list();
-    const rows = (data.users ?? []) as Array<{
-      userId: string;
-      fullName: string;
-      email: string;
-      roles: string[];
-      isActive: boolean;
-      createdAt: string;
-      lastLogin: string | null;
-    }>;
-
-    setUsers(
-      rows.map((row) => {
-        const mappedRoles: Role[] = [];
-        if (row.roles.includes("super_admin")) mappedRoles.push("super_admin");
-        if (row.roles.includes("admin")) mappedRoles.push("admin");
-        if (row.roles.includes("viewer") || mappedRoles.length === 0) mappedRoles.push("viewer");
-
-        return {
-          userId: row.userId,
-          fullName: row.fullName,
-          email: row.email,
-          roles: mappedRoles,
-          isActive: row.isActive,
-          createdAt: row.createdAt,
-          lastLogin: row.lastLogin,
-        };
-      }),
-    );
-  };
 
   useEffect(() => {
     const run = async () => {
       try {
-        await loadUsers();
+        const [statsResponse, auditsResponse] = await Promise.all([
+          api.dashboard.stats(),
+          api.dashboard.recentAudits(6),
+        ]);
+        setAnalytics(statsResponse.data as DashboardAnalytics);
+        setRecentAudits((auditsResponse.data.items ?? []) as RecentAuditItem[]);
       } finally {
         setLoading(false);
       }
     };
 
-    run();
+    void run();
   }, []);
 
-  const handlePromote = async (targetUserId: string) => {
-    await api.adminUsers.update(targetUserId, { role: "admin" });
-    await loadUsers();
-  };
-
-  const filteredUsers = useMemo(() => {
-    return users.filter((entry) => {
-      const role = entry.roles.includes("admin") ? "admin" : "viewer";
-      const roleOk = filter === "all" || filter === role;
-      const searchOk =
-        !search.trim() ||
-        entry.fullName.toLowerCase().includes(search.toLowerCase()) ||
-        entry.email.toLowerCase().includes(search.toLowerCase());
-      return roleOk && searchOk;
-    });
-  }, [filter, search, users]);
+  const cards = useMemo(() => {
+    if (!analytics) return [];
+    return [
+      {
+        labelAr: "إجمالي التشريعات",
+        labelEn: "Regulations",
+        value: analytics.overview.totalRegulations,
+        icon: Database,
+      },
+      {
+        labelAr: "المستخدمون النشطون",
+        labelEn: "Active Users",
+        value: analytics.overview.activeUsers,
+        icon: Users,
+      },
+      {
+        labelAr: "التعارضات المفتوحة",
+        labelEn: "Open Conflicts",
+        value: analytics.overview.openConflicts,
+        icon: FileWarning,
+      },
+      {
+        labelAr: "متوسط زمن الإجابة",
+        labelEn: "Avg Assistant Latency",
+        value: `${Math.round(analytics.overview.averageAssistantLatencyMs)} ms`,
+        icon: Clock3,
+      },
+      {
+        labelAr: "تغطية الفهرسة",
+        labelEn: "Embedding Coverage",
+        value: `${Math.round(analytics.indexing.coveragePercent)}%`,
+        icon: Activity,
+      },
+    ];
+  }, [analytics]);
 
   return (
     <ProtectedRoute requiredPermissions={["user.read"]}>
@@ -96,118 +97,301 @@ export default function AdminUsersPage() {
         <div className="page-heading">
           <div>
             <h1 className="page-title">
-              {isRtl ? "لوحة المشرف – إدارة المستخدمين" : "Admin Panel – User Management"}
+              {isRtl ? "لوحة التحليل والإدارة" : "Operations & Analytics"}
             </h1>
             <p className="page-subtitle">
               {isRtl
-                ? "عرض المستخدمين وترقية المشاهدين إلى مسؤولين"
-                : "View users and promote viewers to admins"}
+                ? "مؤشرات حقيقية من PostgreSQL وNebulaGraph لحالة المنصة"
+                : "Live operational metrics from PostgreSQL and NebulaGraph"}
             </p>
           </div>
-        </div>
-
-        <div className="flex flex-wrap gap-3">
-          {[
-            { label: isRtl ? "إجمالي المستخدمين" : "Total Users", value: users.length },
-            { label: isRtl ? "نشطون" : "Active", value: users.filter((u) => u.isActive).length },
-            { label: isRtl ? "مسؤولون" : "Admins", value: users.filter((u) => u.roles.includes("admin") || u.roles.includes("super_admin")).length },
-          ].map((chip) => (
-            <div
-              key={chip.label}
-              className="flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 shadow-card"
+          <div className="flex gap-2">
+            <Link
+              href="/admin/audit-logs"
+              className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-brand-300 hover:text-brand-700"
             >
-              <Shield className="h-4 w-4 text-brand-600" />
-              <span className="text-xs text-slate-500">{chip.label}:</span>
-              <span className="text-sm font-bold text-slate-800">{chip.value}</span>
-            </div>
-          ))}
-        </div>
-
-        <section className="rounded-xl border border-border bg-surface shadow-sm overflow-hidden">
-          <div className="grid grid-cols-1 gap-3 border-b border-border bg-surface-muted px-6 py-4 md:grid-cols-2">
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={isRtl ? "بحث بالاسم أو البريد" : "Search by name or email"}
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
-            />
-
-            <select
-              value={filter}
-              onChange={(e) => setFilter(e.target.value as "all" | "viewer" | "admin")}
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
-            >
-              <option value="all">{isRtl ? "كل المستخدمين" : "All users"}</option>
-              <option value="viewer">{isRtl ? "مشاهدون" : "Viewers"}</option>
-              <option value="admin">{isRtl ? "مسؤولون" : "Admins"}</option>
-            </select>
+              {isRtl ? "سجلات التدقيق" : "Audit Logs"}
+            </Link>
+            {canManageUsers ? (
+              <Link
+                href="/admin/manage-users"
+                className="rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-800"
+              >
+                {isRtl ? "إدارة المستخدمين" : "Manage Users"}
+              </Link>
+            ) : null}
           </div>
+        </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border bg-surface-muted text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  <th className="px-6 py-3 text-start">{isRtl ? "الاسم" : "Name"}</th>
-                  <th className="px-6 py-3 text-start">{isRtl ? "البريد" : "Email"}</th>
-                  <th className="px-6 py-3 text-start">{isRtl ? "الدور" : "Role"}</th>
-                  <th className="px-6 py-3 text-start">{isRtl ? "آخر تسجيل" : "Last Login"}</th>
-                  <th className="px-6 py-3 text-start">{isRtl ? "إجراء" : "Action"}</th>
-                </tr>
-              </thead>
+        {loading || !analytics ? (
+          <div className="rounded-xl border border-border bg-surface p-10 text-center text-slate-500">
+            {isRtl ? "جارٍ تحميل التحليلات..." : "Loading analytics..."}
+          </div>
+        ) : (
+          <>
+            <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+              {cards.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <div
+                    key={card.labelEn}
+                    className="rounded-2xl border border-border bg-surface px-5 py-4 shadow-card"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-xs uppercase tracking-widest text-slate-400">
+                          {isRtl ? card.labelAr : card.labelEn}
+                        </p>
+                        <p className="mt-2 text-3xl font-bold text-slate-900">{card.value}</p>
+                      </div>
+                      <div className="rounded-full bg-brand-50 p-3 text-brand-700">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </section>
 
-              <tbody className="divide-y divide-border">
-                {loading && (
-                  <tr>
-                    <td className="px-6 py-6 text-center text-slate-500" colSpan={5}>
-                      {isRtl ? "جارٍ التحميل..." : "Loading..."}
-                    </td>
-                  </tr>
-                )}
+            <section className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+              <Panel titleAr="توزيع الأدوار" titleEn="Role Breakdown">
+                <MetricBars
+                  rows={analytics.roleBreakdown.map((row) => ({
+                    label: row.role,
+                    value: row.total,
+                    tone: "brand",
+                  }))}
+                />
+              </Panel>
 
-                {!loading && filteredUsers.map((entry) => {
-                  const isViewerOnly = entry.roles.length === 1 && entry.roles[0] === "viewer";
-                  return (
-                    <tr key={entry.userId} className="hover:bg-surface-subtle">
-                      <td className="px-6 py-3 font-medium text-slate-800">{entry.fullName}</td>
-                      <td className="px-6 py-3 text-slate-500" dir="ltr">{entry.email}</td>
-                      <td className="px-6 py-3">
-                        <span className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">
-                          {entry.roles.join(", ")}
+              <Panel titleAr="حدة التعارضات" titleEn="Conflict Severity">
+                <MetricBars
+                  rows={analytics.conflictsBySeverity.map((row) => ({
+                    label: row.severity,
+                    value: row.total,
+                    tone:
+                      row.severity === "critical"
+                        ? "danger"
+                        : row.severity === "major"
+                          ? "warning"
+                          : "brand",
+                  }))}
+                />
+              </Panel>
+
+              <Panel titleAr="نشاط الاستعلامات" titleEn="Assistant Query Volume">
+                <MetricBars
+                  rows={analytics.assistantQueriesByDay.map((row) => ({
+                    label: row.day.slice(5),
+                    value: row.total,
+                    tone: "brand",
+                  }))}
+                />
+              </Panel>
+            </section>
+
+            <section className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+              <Panel titleAr="حالة الفهرسة والاسترجاع" titleEn="Indexing Coverage">
+                <div className="space-y-3">
+                  <div className="rounded-xl border border-border bg-surface-subtle px-4 py-3">
+                    <div className="flex items-center justify-between">
+                      <p className="text-sm font-semibold text-slate-800">
+                        {isRtl ? "التغطية الحالية" : "Current Coverage"}
+                      </p>
+                      <p className="text-lg font-bold text-slate-900">
+                        {analytics.indexing.coveragePercent.toFixed(1)}%
+                      </p>
+                    </div>
+                    <p className="mt-2 text-xs text-slate-500">
+                      {isRtl
+                        ? `${analytics.indexing.embeddedPassages} من أصل ${analytics.indexing.totalPassages} مقطع مفهرس`
+                        : `${analytics.indexing.embeddedPassages} of ${analytics.indexing.totalPassages} passages embedded`}
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <MiniStat
+                      label={isRtl ? "قيد الانتظار" : "Pending"}
+                      value={analytics.indexing.pendingJobs}
+                    />
+                    <MiniStat
+                      label={isRtl ? "فاشلة" : "Failed"}
+                      value={analytics.indexing.failedJobs}
+                    />
+                  </div>
+                  {analytics.indexing.latestIngestionRun ? (
+                    <div className="rounded-xl border border-border bg-surface-subtle px-4 py-3">
+                      <p className="text-sm font-semibold text-slate-800">
+                        {isRtl ? "آخر تشغيل ingest" : "Latest Ingestion Run"}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {analytics.indexing.latestIngestionRun.dataset}
+                      </p>
+                      <p className="mt-2 text-xs text-slate-500">
+                        {isRtl
+                          ? `الملفات ${analytics.indexing.latestIngestionRun.filesProcessed} | المقاطع ${analytics.indexing.latestIngestionRun.passagesCreated}`
+                          : `Files ${analytics.indexing.latestIngestionRun.filesProcessed} | Passages ${analytics.indexing.latestIngestionRun.passagesCreated}`}
+                      </p>
+                    </div>
+                  ) : null}
+                </div>
+              </Panel>
+
+              <Panel titleAr="أكثر التشريعات تعرضاً للتعارض" titleEn="Top Conflict Documents">
+                <div className="space-y-3">
+                  {analytics.topConflictDocuments.map((item) => (
+                    <div
+                      key={item.docSlug}
+                      className="flex items-center justify-between rounded-xl border border-border bg-surface-subtle px-4 py-3"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-slate-800">{item.titleAr}</p>
+                        <p className="truncate text-xs text-slate-500">{item.docSlug}</p>
+                      </div>
+                      <div className="text-end">
+                        <p className="text-lg font-bold text-slate-900">{item.conflictCount}/10</p>
+                        <p className="text-[11px] text-slate-400">
+                          {isRtl ? `العدد الفعلي ${item.rawConflictCount}` : `Raw ${item.rawConflictCount}`}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Panel>
+
+              <Panel titleAr="أحدث العمليات" titleEn="Recent Audit Activity">
+                <div className="space-y-3">
+                  {recentAudits.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-xl border border-border bg-surface-subtle px-4 py-3"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold text-slate-800">{item.actionCode}</p>
+                          <p className="truncate text-xs text-slate-500">{item.actorEmail}</p>
+                        </div>
+                        <span
+                          className={cn(
+                            "rounded-full px-2.5 py-1 text-[11px] font-semibold",
+                            item.outcome === "success"
+                              ? "bg-emerald-50 text-emerald-700"
+                              : "bg-red-50 text-red-700",
+                          )}
+                        >
+                          {item.outcome}
                         </span>
-                      </td>
-                      <td className="px-6 py-3 text-slate-500" dir="ltr">
-                        {entry.lastLogin ? new Date(entry.lastLogin).toLocaleString() : (isRtl ? "لا يوجد" : "Never")}
-                      </td>
-                      <td className="px-6 py-3">
-                        {canManageUsers ? (
-                          <button
-                            onClick={() => handlePromote(entry.userId)}
-                            disabled={!isViewerOnly}
-                            className="inline-flex items-center gap-1 rounded-md border border-brand-200 px-2 py-1 text-xs text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40"
-                          >
-                            <ArrowUpCircle className="h-3.5 w-3.5" />
-                            {isRtl ? "ترقية إلى مسؤول" : "Promote to Admin"}
-                          </button>
-                        ) : (
-                          <span className="text-xs text-slate-400">
-                            {isRtl ? "قراءة فقط" : "Read only"}
-                          </span>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                      </div>
+                      <p className="mt-2 text-[11px] text-slate-400">
+                        {new Date(item.createdAt).toLocaleString()}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </Panel>
+            </section>
 
-          <p className="border-t border-border px-6 py-3 text-xs text-slate-500">
-            {isRtl
-              ? "بعد الترقية، سيظهر قسم رفع الملفات للمستخدم عند تسجيل الدخول مرة أخرى."
-              : "After promotion, the upload section appears for that user after re-login."}
-          </p>
-        </section>
+            <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+              <InsightCard
+                icon={<Shield className="h-4 w-4" />}
+                title={isRtl ? "جلسات المساعد النشطة" : "Active Assistant Sessions"}
+                value={analytics.overview.activeSessions}
+                hint={isRtl ? "يعكس الطلبات المتفاعلة المحفوظة" : "Persisted conversation sessions"}
+              />
+              <InsightCard
+                icon={<Activity className="h-4 w-4" />}
+                title={isRtl ? "حجم التدقيق خلال 7 أيام" : "7-Day Audit Volume"}
+                value={analytics.overview.recentAuditCount}
+                hint={isRtl ? "آخر سبعة أيام" : "Last seven days"}
+              />
+              <InsightCard
+                icon={<ArrowRight className="h-4 w-4" />}
+                title={isRtl ? "آخر تاريخ مزامنة منشور" : "Latest Published Sync"}
+                value={analytics.overview.lastSyncedAt || "—"}
+                hint={isRtl ? "من بيانات التشريعات الحالية" : "Derived from current legislation metadata"}
+              />
+            </section>
+          </>
+        )}
       </div>
     </ProtectedRoute>
+  );
+}
+
+function Panel({
+  titleAr,
+  titleEn,
+  children,
+}: {
+  titleAr: string;
+  titleEn: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="rounded-2xl border border-border bg-surface p-5 shadow-card">
+      <h2 className="mb-4 text-base font-semibold text-slate-800">{titleAr} / {titleEn}</h2>
+      {children}
+    </section>
+  );
+}
+
+function MetricBars({
+  rows,
+}: {
+  rows: Array<{ label: string; value: number; tone: "brand" | "warning" | "danger" }>;
+}) {
+  const maxValue = Math.max(...rows.map((row) => row.value), 1);
+  const tones = {
+    brand: "bg-brand-700",
+    warning: "bg-orange-500",
+    danger: "bg-red-500",
+  };
+
+  return (
+    <div className="space-y-3">
+      {rows.map((row) => (
+        <div key={`${row.label}-${row.value}`}>
+          <div className="mb-1 flex items-center justify-between text-xs text-slate-500">
+            <span>{row.label}</span>
+            <span>{row.value}</span>
+          </div>
+          <div className="h-2 rounded-full bg-slate-100">
+            <div
+              className={cn("h-2 rounded-full", tones[row.tone])}
+              style={{ width: `${Math.max(8, (row.value / maxValue) * 100)}%` }}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function InsightCard({
+  icon,
+  title,
+  value,
+  hint,
+}: {
+  icon: ReactNode;
+  title: string;
+  value: string | number;
+  hint: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-border bg-surface px-5 py-4 shadow-card">
+      <div className="mb-3 inline-flex rounded-full bg-surface-subtle p-2 text-brand-700">{icon}</div>
+      <p className="text-sm font-semibold text-slate-800">{title}</p>
+      <p className="mt-2 text-2xl font-bold text-slate-900">{value}</p>
+      <p className="mt-1 text-xs text-slate-500">{hint}</p>
+    </div>
+  );
+}
+
+function MiniStat({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="rounded-xl border border-border bg-surface-subtle px-4 py-3">
+      <p className="text-[11px] uppercase tracking-widest text-slate-400">{label}</p>
+      <p className="mt-2 text-xl font-bold text-slate-900">{value}</p>
+    </div>
   );
 }

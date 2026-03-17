@@ -17,6 +17,7 @@ import axios, {
   type AxiosRequestConfig,
   type InternalAxiosRequestConfig,
 } from "axios";
+import type { ChatStreamEvent } from "@/types/api";
 
 // ─── Base URL ─────────────────────────────────────────────────────────────────
 
@@ -195,6 +196,27 @@ export const api = {
   assistant: {
     chat: (body: { sessionId: string; message: string }) =>
       apiClient.post("/assistant/chat", body),
+    stream: async (body: { sessionId: string; message: string }) => {
+      const token =
+        typeof window !== "undefined"
+          ? (window as Window & { __jpip_token?: string | null }).__jpip_token
+          : null;
+
+      const response = await fetch(`${API_BASE_URL}/assistant/chat/stream`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        credentials: "include",
+        body: JSON.stringify(body),
+      });
+
+      if (!response.ok || !response.body) {
+        throw new Error(`Stream request failed with status ${response.status}`);
+      }
+      return response;
+    },
     sessions: () =>
       apiClient.get("/assistant/sessions"),
     createSession: (body?: { title?: string }) =>
@@ -235,3 +257,31 @@ export const api = {
       apiClient.get("/audit-logs", { params }),
   },
 };
+
+
+export async function* readNdjsonStream(response: Response): AsyncGenerator<ChatStreamEvent, void, void> {
+  const reader = response.body?.getReader();
+  if (!reader) return;
+
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split("\n");
+    buffer = lines.pop() ?? "";
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      yield JSON.parse(trimmed) as ChatStreamEvent;
+    }
+  }
+
+  if (buffer.trim()) {
+    yield JSON.parse(buffer.trim()) as ChatStreamEvent;
+  }
+}

@@ -1,15 +1,9 @@
 "use client";
 
 /**
- * Legal Project Upload page — one-box experience.
- * ─────────────────────────────────────────────────────────────────────────────
- * Permission-gated (regulation.upload). Renders a 403 card for viewers.
- *
- * On successful submit:
- *  1. Appends a PROJECT_UPLOAD entry to in-memory mockAuditLogs.
- *  2. Increments the shared mock total (reflected on the Legislation page).
- *  3. Shows a success toast, then navigates back to /legislation.
- * ─────────────────────────────────────────────────────────────────────────────
+ * Legal Project Upload page.
+ * Permission-gated (regulation.upload). Uses the real backend pipeline and
+ * shows honest processing status instead of placeholder conflict simulation.
  */
 
 import { useState, useRef, useCallback } from "react";
@@ -30,21 +24,7 @@ import { useAuth }    from "@/contexts/AuthContext";
 import { notificationStore } from "@/lib/notificationStore";
 import { api } from "@/lib/api";
 
-// ─── Conflict Analysis types & mock data ─────────────────────────────────────
-type AnalysisState = "idle" | "analyzing" | "conflicts_found" | "no_conflicts";
-
-const MOCK_CONFLICT_ITEMS = [
-  {
-    law:     "قانون العمل الأردني رقم 8 لسنة 1996",
-    article: "المادة 14 فقرة (3)",
-    summary: "تعارض في أحكام الاحتجاز الضريبي الإلزامي للمنشآت الجديدة",
-  },
-  {
-    law:     "قانون ضريبة المبيعات رقم 29 لسنة 2009",
-    article: "المادة 8 فقرة (2)",
-    summary: "إعفاءات متضاربة مع الأحكام الانتقالية للمشروع المقترح",
-  },
-];
+type UploadState = "idle" | "processing" | "uploaded" | "error";
 
 // ─── Toast ────────────────────────────────────────────────────────────────────
 
@@ -125,8 +105,13 @@ function UploadForm() {
   const [dragging,      setDragging]      = useState(false);
   const [loading,       setLoading]       = useState(false);
   const [toast,         setToast]         = useState<string | null>(null);
-  const [analysisState, setAnalysisState] = useState<AnalysisState>("idle");
-  const analysisCountRef                  = useRef(0);
+  const [uploadState, setUploadState]     = useState<UploadState>("idle");
+  const [uploadSummary, setUploadSummary] = useState<{
+    docSlug: string;
+    sectionCount: number;
+    entityCount: number;
+    relationshipCount: number;
+  } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // ── File validation ───────────────────────────────────────────────────────
@@ -147,36 +132,9 @@ function UploadForm() {
       }
       setFileError(null);
       setFile(f);
-      // Automatically trigger conflict analysis
-      setAnalysisState("analyzing");
-      setTimeout(() => {
-        analysisCountRef.current += 1;
-        const hasConflict = analysisCountRef.current % 2 === 1;
-        const newState: AnalysisState = hasConflict ? "conflicts_found" : "no_conflicts";
-        setAnalysisState(newState);
-
-        // Push real-time notification to the Navbar
-        const projectName = f.name.replace(/\.[^/.]+$/, ""); // strip extension
-        if (hasConflict) {
-          notificationStore.push({
-            titleAr:   "تو اكتشاف تعارض قانوني",
-            titleEn:   "Legal Conflict Detected",
-            bodyAr:    `تعارض قانوني: ${projectName} يتعارض مع قانون العمل المادة 14`,
-            bodyEn:    `Conflict: "${projectName}" conflicts with Labour Law Art. 14`,
-            severity:  "conflict_alert",
-            timestamp: new Date().toISOString(),
-          });
-        } else {
-          notificationStore.push({
-            titleAr:   "تمت المعالجة بنجاح",
-            titleEn:   "Processing Successful",
-            bodyAr:    `لا يوجد تعارضات لمشروع ${projectName}`,
-            bodyEn:    `No conflicts found for project "${projectName}"`,
-            severity:  "success",
-            timestamp: new Date().toISOString(),
-          });
-        }
-      }, 2000);    },
+      setUploadState("idle");
+      setUploadSummary(null);
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [isRtl],
   );
@@ -201,6 +159,8 @@ function UploadForm() {
     }
     setFileError(null);
     setLoading(true);
+    setUploadState("processing");
+    setUploadSummary(null);
 
     try {
       // Upload file to the real backend pipeline
@@ -208,6 +168,13 @@ function UploadForm() {
       formData.append("file", file);
 
       const { data } = await api.regulations.upload(formData);
+      setUploadState("uploaded");
+      setUploadSummary({
+        docSlug: String(data.doc_slug ?? ""),
+        sectionCount: Number(data.section_count ?? 0),
+        entityCount: Number(data.entity_count ?? 0),
+        relationshipCount: Number(data.relationship_count ?? 0),
+      });
 
       // Push success notification
       const projectName = file.name.replace(/\.[^/.]+$/, "");
@@ -225,8 +192,9 @@ function UploadForm() {
           ? `تم رفع المشروع "${file.name}" بنجاح ✓`
           : `Project "${file.name}" uploaded successfully ✓`,
       );
-      setTimeout(() => router.push("/legislation"), 1800);
+      setTimeout(() => router.push("/legislation"), 2200);
     } catch {
+      setUploadState("error");
       setFileError(
         isRtl ? "فشل الرفع. يرجى المحاولة مرة أخرى." : "Upload failed. Please try again.",
       );
@@ -298,7 +266,13 @@ function UploadForm() {
                   </div>
                   <button
                     type="button"
-                    onClick={(e) => { e.stopPropagation(); setFile(null); setFileError(null); setAnalysisState("idle"); }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setFile(null);
+                      setFileError(null);
+                      setUploadState("idle");
+                      setUploadSummary(null);
+                    }}
                     aria-label={isRtl ? "إزالة الملف" : "Remove file"}
                     className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm text-red-500 hover:bg-red-50 hover:text-red-700 transition-colors"
                   >
@@ -375,9 +349,9 @@ function UploadForm() {
 
           </form>
 
-          {/* ── Conflict Analysis Result Box ──────────────────────────────── */}
-          {analysisState !== "idle" && (
-            <ConflictResultBox state={analysisState} isRtl={isRtl} />
+          {/* ── Processing Result Box ───────────────────────────────────── */}
+          {uploadState !== "idle" && (
+            <UploadResultBox state={uploadState} summary={uploadSummary} isRtl={isRtl} />
           )}
         </div>
       </div>
@@ -387,108 +361,81 @@ function UploadForm() {
   );
 }
 
-// ─── Conflict Result Box ─────────────────────────────────────────────────────────────────────
-function ConflictResultBox({
+function UploadResultBox({
   state,
+  summary,
   isRtl,
 }: {
-  state: AnalysisState;
+  state: UploadState;
+  summary: {
+    docSlug: string;
+    sectionCount: number;
+    entityCount: number;
+    relationshipCount: number;
+  } | null;
   isRtl: boolean;
 }) {
   if (state === "idle") return null;
 
-  /* ─── State: Analyzing ───────────────────────────────────────────────────────── */
-  if (state === "analyzing") {
+  if (state === "processing") {
     return (
       <div className="flex animate-pulse items-center gap-3 rounded-xl border border-border bg-surface-subtle px-5 py-4 text-sm text-slate-500">
         <Loader2 className="h-5 w-5 shrink-0 animate-spin text-brand-600" aria-hidden="true" />
         <span>
           {isRtl
-            ? "جارٍ تحليل التشريع للتعارضات القانونية…"
-            : "Analysing for legal conflicts with existing legislation…"}
+            ? "جارٍ تشغيل خط المعالجة والرفع إلى قاعدة المعرفة…"
+            : "Running the processing pipeline and graph ingestion handoff…"}
         </span>
       </div>
     );
   }
 
-  /* ─── State A: Conflicts Found — Red Warning ─────────────────────────────── */
-  if (state === "conflicts_found") {
+  if (state === "error") {
     return (
       <div className="overflow-hidden rounded-xl border border-red-200 bg-red-50">
-        {/* Header */}
         <div className="flex items-center gap-3 border-b border-red-200 bg-red-100/60 px-5 py-3">
           <AlertTriangle className="h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
           <div className="min-w-0">
             <p className="text-sm font-bold text-red-800">
               {isRtl
-                ? "نتيجة تحليل التعارض القانوني"
-                : "Legal Conflict Analysis Result"}
+                ? "فشل في معالجة الملف"
+                : "Upload processing failed"}
             </p>
             <p className="text-xs text-red-600/80">
-              {isRtl ? "تم اكتشاف تعارضات قانونية محتملة" : "Potential legal conflicts detected"}
+              {isRtl ? "راجع الملف ثم حاول مرة أخرى." : "Please review the file and try again."}
             </p>
           </div>
-          <span className="ms-auto shrink-0 rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
-            {MOCK_CONFLICT_ITEMS.length} {isRtl ? "تعارض" : "conflicts"}
-          </span>
         </div>
-
-        {/* Body */}
         <div className="space-y-3 px-5 py-4">
-          <p className="text-sm font-semibold text-red-800">
+          <p className="text-sm text-red-700">
             {isRtl
-              ? "تم اكتشاف تعارضات قانونية محتملة مع التشريعات التالية:"
-              : "Potential conflicts detected with the following legislation:"}
-          </p>
-          <ul className="space-y-2">
-            {MOCK_CONFLICT_ITEMS.map((item, i) => (
-              <li
-                key={i}
-                className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-white/70 p-3"
-              >
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white">
-                  {i + 1}
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-bold text-red-800">{item.law}</p>
-                  <p className="text-[11px] font-semibold text-red-700">{item.article}</p>
-                  <p className="mt-0.5 text-[11px] text-red-600/80">{item.summary}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="border-t border-red-200 pt-3 text-xs text-red-500/80">
-            {isRtl
-              ? "⚠ يُنصح بمراجعة هذه التعارضات مع لجنة انسجام السياسات قبل المتابعة."
-              : "⚠ Recommended to review with the Policy Harmonization Committee before proceeding."}
+              ? "لم نتمكن من إكمال المعالجة أو بدء المزامنة الخلفية لهذا الملف."
+              : "The file could not be processed or handed off to background ingestion."}
           </p>
         </div>
       </div>
     );
   }
 
-  /* ─── State B: No Conflicts — Green Success ───────────────────────────────── */
   return (
     <div className="overflow-hidden rounded-xl border border-emerald-200 bg-emerald-50">
-      {/* Header */}
       <div className="flex items-center gap-3 border-b border-emerald-200 bg-emerald-100/60 px-5 py-3">
         <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
         <div className="min-w-0">
           <p className="text-sm font-bold text-emerald-800">
             {isRtl
-              ? "نتيجة تحليل التعارض القانوني"
-              : "Legal Conflict Analysis Result"}
+              ? "تمت معالجة الملف بنجاح"
+              : "File processed successfully"}
           </p>
           <p className="text-xs text-emerald-600/80">
-            {isRtl ? "اكتمل التحليل بنجاح" : "Analysis completed successfully"}
+            {isRtl ? "تم بدء الرفع الخلفي إلى الرسم البياني وتحليل التعارضات." : "Background graph ingestion and conflict refresh have been started."}
           </p>
         </div>
         <span className="ms-auto shrink-0 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
-          {isRtl ? "مطابق" : "Clear"}
+          {isRtl ? "مقبول" : "Accepted"}
         </span>
       </div>
 
-      {/* Body */}
       <div className="flex items-start gap-4 px-5 py-4">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-100 ring-4 ring-emerald-200/60">
           <CheckCircle2 className="h-6 w-6 text-emerald-600" aria-hidden="true" />
@@ -496,17 +443,30 @@ function ConflictResultBox({
         <div>
           <p className="text-sm font-semibold text-emerald-800">
             {isRtl
-              ? "لا توجد تعارضات قانونية مكتشفة لهذا المشروع مع التشريعات الحالية."
-              : "No legal conflicts detected for this project with existing legislation."}
+              ? "تم قبول الملف وإرساله إلى مسار المعالجة الحقيقي في الخلفية."
+              : "The file was accepted and handed off to the real background processing pipeline."}
           </p>
-          <p className="mt-1 text-xs text-emerald-600/80">
-            {isRtl
-              ? "المشروع جاهز للمراجعة والرفع النهائي."
-              : "The project is ready for review and final submission."}
-          </p>
+          {summary && (
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+              {[
+                { label: isRtl ? "الأقسام" : "Sections", value: summary.sectionCount },
+                { label: isRtl ? "الجهات" : "Entities", value: summary.entityCount },
+                { label: isRtl ? "العلاقات" : "Relations", value: summary.relationshipCount },
+              ].map((item) => (
+                <div key={item.label} className="rounded-lg border border-emerald-200 bg-white/70 px-3 py-2">
+                  <p className="text-[11px] text-emerald-600/80">{item.label}</p>
+                  <p className="text-lg font-bold text-emerald-800">{item.value}</p>
+                </div>
+              ))}
+            </div>
+          )}
+          {summary?.docSlug && (
+            <p className="mt-3 text-xs text-emerald-700/80">
+              {isRtl ? "المعرف:" : "Document slug:"} <code>{summary.docSlug}</code>
+            </p>
+          )}
         </div>
       </div>
     </div>
   );
 }
-

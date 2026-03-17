@@ -20,7 +20,7 @@ import DataTable      from "@/components/ui/DataTable";
 import type { Column }  from "@/components/ui/DataTable";
 import { useAuth }    from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
-import type { AuditLog } from "@/types/api";
+import type { AuditLog, DashboardAnalytics } from "@/types/api";
 import { cn } from "@/lib/utils";
 
 const COLUMNS: Column<AuditLog>[] = [
@@ -65,6 +65,7 @@ export default function AuditLogsPage() {
   const isRtl    = user?.preferredLang === "ar";
   
   const [logs, setLogs] = useState<AuditLog[]>([]);
+  const [analytics, setAnalytics] = useState<DashboardAnalytics | null>(null);
   const [loading, setLoading] = useState(true);
   const [query,  setQuery]  = useState("");
   const [filter, setFilter] = useState<"all" | "success" | "failure">("all");
@@ -85,9 +86,13 @@ export default function AuditLogsPage() {
     // 1. Initial load of historical logs
     void (async () => {
       try {
-        const response = await api.auditLogs.list();
+        const [response, statsResponse] = await Promise.all([
+          api.auditLogs.list(),
+          api.dashboard.stats(),
+        ]);
         const payload = response.data as { logs?: AuditLog[] };
         setLogs(Array.isArray(payload.logs) ? payload.logs : []);
+        setAnalytics(statsResponse.data as DashboardAnalytics);
       } finally {
         setLoading(false);
       }
@@ -198,6 +203,33 @@ export default function AuditLogsPage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Main Table Container */}
           <div className="lg:col-span-2 space-y-6">
+            {analytics && (
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                {[
+                  {
+                    label: isRtl ? "عمليات التدقيق 7 أيام" : "7-Day Audits",
+                    value: analytics.overview.recentAuditCount,
+                  },
+                  {
+                    label: isRtl ? "متوسط زمن المساعد" : "Avg Assistant Latency",
+                    value: `${Math.round(analytics.overview.averageAssistantLatencyMs)} ms`,
+                  },
+                  {
+                    label: isRtl ? "التعارضات المفتوحة" : "Open Conflicts",
+                    value: analytics.overview.openConflicts,
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-xl border border-border bg-surface px-4 py-3 shadow-sm"
+                  >
+                    <p className="text-[11px] uppercase tracking-widest text-slate-400">{item.label}</p>
+                    <p className="mt-2 text-2xl font-bold text-slate-900">{item.value}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
             <div className="flex flex-wrap items-center gap-4 bg-surface p-4 rounded-xl border border-border shadow-sm">
               <div className="relative flex-1 min-w-[200px]">
                 <Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />

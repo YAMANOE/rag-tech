@@ -70,6 +70,53 @@ SCHEMA_SQL = [
     );
     """,
     """
+    CREATE TABLE IF NOT EXISTS analysis.embedding_jobs (
+        job_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        passage_id TEXT NOT NULL UNIQUE,
+        doc_slug TEXT NOT NULL,
+        content_hash TEXT NOT NULL,
+        normalized_text TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'pending'
+            CHECK (status IN ('pending', 'retryable', 'processing', 'completed', 'failed', 'blocked')),
+        attempt_count INTEGER NOT NULL DEFAULT 0,
+        next_retry_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        last_error TEXT,
+        embedding_model TEXT,
+        started_at TIMESTAMPTZ,
+        completed_at TIMESTAMPTZ,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_embedding_jobs_status_retry
+        ON analysis.embedding_jobs (status, next_retry_at, updated_at);
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_embedding_jobs_doc_slug
+        ON analysis.embedding_jobs (doc_slug, updated_at DESC);
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.ingestion_runs (
+        run_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        dataset TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'running'
+            CHECK (status IN ('running', 'completed', 'partial', 'failed')),
+        files_processed INTEGER NOT NULL DEFAULT 0,
+        documents_processed INTEGER NOT NULL DEFAULT 0,
+        sections_processed INTEGER NOT NULL DEFAULT 0,
+        passages_created INTEGER NOT NULL DEFAULT 0,
+        jobs_enqueued INTEGER NOT NULL DEFAULT 0,
+        started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        finished_at TIMESTAMPTZ,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        notes JSONB NOT NULL DEFAULT '{}'::jsonb
+    );
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_ingestion_runs_started_at
+        ON analysis.ingestion_runs (started_at DESC);
+    """,
+    """
     CREATE TABLE IF NOT EXISTS analysis.conflicts (
         conflict_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         conflict_key TEXT NOT NULL UNIQUE,

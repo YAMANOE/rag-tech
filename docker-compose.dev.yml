@@ -12,6 +12,17 @@ services:
       - ./extracting_data:/app/extracting_data
       - ./tests:/app/tests
 
+  embedding_worker:
+    build:
+      context: .
+      dockerfile: ./nGQL/Dockerfile
+      target: dev
+    command: ["python", "scripts/run_embedding_worker.py"]
+    volumes:
+      - ./nGQL:/app/nGQL
+      - ./extracting_data:/app/extracting_data
+      - ./tests:/app/tests
+
   front_end:
     build:
       context: .

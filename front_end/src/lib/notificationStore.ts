@@ -23,46 +23,13 @@ export interface AppNotification {
   timestamp: string; // ISO string
 }
 
-// ─── Seed data (the existing mock items, now typed properly) ──────────────────
-
-const SEED: AppNotification[] = [
-  {
-    id:        "n3",
-    titleAr:   "تم حل التعارض رقم 003",
-    titleEn:   "Conflict #003 resolved",
-    bodyAr:    "بواسطة: layla.reviewer@mot.gov.jo",
-    bodyEn:    "By: layla.reviewer@mot.gov.jo",
-    severity:  "info",
-    read:      true,
-    timestamp: new Date(Date.now() - 86_400_000).toISOString(), // yesterday
-  },
-  {
-    id:        "n2",
-    titleAr:   "اكتملت عملية رفع اللائحة",
-    titleEn:   "Regulation upload complete",
-    bodyAr:    "تمت معالجة ملف data-protection-draft.pdf",
-    bodyEn:    "data-protection-draft.pdf processed",
-    severity:  "info",
-    read:      false,
-    timestamp: new Date(Date.now() - 3_600_000).toISOString(), // 1 hr ago
-  },
-  {
-    id:        "n1",
-    titleAr:   "تم اكتشاف تعارض جديد",
-    titleEn:   "New conflict detected",
-    bodyAr:    "قانون العمل ↔ قانون ضريبة الدخل",
-    bodyEn:    "Labour Law ↔ Income Tax Law",
-    severity:  "conflict_alert",
-    read:      false,
-    timestamp: new Date(Date.now() - 120_000).toISOString(),   // 2 min ago
-  },
-];
+const INITIAL_NOTIFICATIONS: AppNotification[] = [];
 
 // ─── Internal state ───────────────────────────────────────────────────────────
 
 // We store a reference-stable snapshot so useSyncExternalStore can detect
 // changes by reference equality.
-let _snapshot: AppNotification[] = [...SEED];
+let _snapshot: AppNotification[] = [...INITIAL_NOTIFICATIONS];
 const _subscribers = new Set<() => void>();
 
 function _notify() {
@@ -86,7 +53,7 @@ export const notificationStore = {
 
   /** Server snapshot for SSR (empty — notifications are client-only). */
   getServerSnapshot(): AppNotification[] {
-    return SEED;
+    return INITIAL_NOTIFICATIONS;
   },
 
   /** Push a new notification to the top of the list. */

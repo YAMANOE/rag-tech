@@ -1,15 +1,25 @@
 "use client";
 
-import { useState, useRef, useEffect, useId, useCallback, useMemo } from "react";
-import { Send, Bot, User, Loader2, Plus, MessageSquare, Trash2 } from "lucide-react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  Bot,
+  Loader2,
+  MessageSquare,
+  Plus,
+  ScrollText,
+  Send,
+  Trash2,
+  User,
+  WandSparkles,
+} from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
-import { useAuth } from "@/contexts/AuthContext";
-import { cn } from "@/lib/utils";
-import { api } from "@/lib/api";
 import LegislationViewer, { type LegislationInfo } from "@/components/ui/LegislationViewer";
-import type { ChatMessage } from "@/types/api";
+import { useAuth } from "@/contexts/AuthContext";
+import { api, readNdjsonStream } from "@/lib/api";
+import { cn } from "@/lib/utils";
+import type { ChatMessage, SuggestionItem } from "@/types/api";
 
 type SessionRow = {
   id: string;
@@ -18,9 +28,27 @@ type SessionRow = {
   lastActivityAt: string;
 };
 
+type StreamBadge = {
+  stage: string;
+  label: string;
+};
+
 const NEW_CHAT_WELCOME: Record<"ar" | "en", string> = {
-  ar: "محادثة جديدة: كيف يمكنني مساعدتك في تحليل التشريعات الأردنية اليوم؟",
-  en: "New conversation: How can I assist you with Jordanian legislation today?",
+  ar: "مرحباً. يمكنني مساعدتك في شرح التشريعات الأردنية، تلخيصها، تتبع العلاقات بينها، وفحص التعارضات بطريقة سريعة ومباشرة.",
+  en: "Welcome. I can help explain Jordanian legislation, summarize it, trace links across regulations, and check legal conflicts quickly.",
+};
+
+const QUICK_PROMPTS: Record<"ar" | "en", string[]> = {
+  ar: [
+    "ما موضوع هذا القانون؟",
+    "لخّص أبرز النقاط القانونية.",
+    "هل يوجد تعارض مع تشريعات أخرى؟",
+  ],
+  en: [
+    "What is this law about?",
+    "Summarize the key legal points.",
+    "Are there conflicts with related laws?",
+  ],
 };
 
 function preprocessCitations(content: string): string {
@@ -29,6 +57,17 @@ function preprocessCitations(content: string): string {
     (match, num: string, fullLawName: string) =>
       `[📄 ${match}](citation://${encodeURIComponent(num)}/${encodeURIComponent(fullLawName.trim())})`,
   );
+}
+
+function buildStageLabel(stage: string, isRtl: boolean): string {
+  const labels: Record<string, [string, string]> = {
+    started: ["Initializing", "بدء المعالجة"],
+    guardrails: ["Checking scope", "فحص النطاق"],
+    retrieving: ["Retrieving evidence", "استرجاع الأدلة"],
+    generating: ["Generating answer", "توليد الإجابة"],
+  };
+  const pair = labels[stage] ?? ["Working", "جاري العمل"];
+  return isRtl ? pair[1] : pair[0];
 }
 
 export default function AssistantPage() {
@@ -40,6 +79,17 @@ export default function AssistantPage() {
   const [selectedLegislation, setSelectedLegislation] = useState<LegislationInfo | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const [sessions, setSessions] = useState<SessionRow[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [bootLoading, setBootLoading] = useState(true);
+  const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
+  const [streamBadge, setStreamBadge] = useState<StreamBadge | null>(null);
+
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const openViewer = useCallback((info: LegislationInfo) => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
@@ -57,15 +107,6 @@ export default function AssistantPage() {
       if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     };
   }, []);
-
-  const [sessions, setSessions] = useState<SessionRow[]>([]);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [bootLoading, setBootLoading] = useState(true);
-  const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const loadSessions = useCallback(async () => {
     const { data } = await api.assistant.sessions();
@@ -87,8 +128,7 @@ export default function AssistantPage() {
 
   const loadMessages = useCallback(async (sessionId: string) => {
     const { data } = await api.assistant.history(sessionId);
-    const loadedMessages = (data.messages ?? []) as ChatMessage[];
-    setMessages(loadedMessages);
+    setMessages((data.messages ?? []) as ChatMessage[]);
   }, []);
 
   const createSession = useCallback(async () => {
@@ -106,7 +146,6 @@ export default function AssistantPage() {
         timestamp: new Date().toISOString(),
       },
     ]);
-
     await loadSessions();
     return sessionId;
   }, [isRtl, lang, loadSessions]);
@@ -135,37 +174,125 @@ export default function AssistantPage() {
       }
     };
 
-    bootstrap();
+    void bootstrap();
   }, [lang, loadMessages, loadSessions]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, streamBadge]);
 
-  const handleSend = async () => {
-    const text = input.trim();
-    if (!text || loading) return;
+  const patchAssistantDraft = useCallback((assistantId: string, updater: (draft: ChatMessage) => ChatMessage) => {
+    setMessages((prev) =>
+      prev.map((message) => (message.id === assistantId ? updater(message) : message)),
+    );
+  }, []);
 
-    setInput("");
-    setLoading(true);
+  const handleSend = useCallback(
+    async (overrideText?: string) => {
+      const text = (overrideText ?? input).trim();
+      if (!text || loading) return;
 
-    try {
-      let sessionId = activeSessionId;
-      if (!sessionId) {
-        sessionId = await createSession();
+      setInput("");
+      setLoading(true);
+      setStreamBadge({ stage: "started", label: buildStageLabel("started", isRtl) });
+
+      const optimisticUserId = `user-${Date.now()}`;
+      const optimisticAssistantId = `assistant-${Date.now()}`;
+
+      try {
+        let sessionId = activeSessionId;
+        if (!sessionId) {
+          sessionId = await createSession();
+        }
+
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: optimisticUserId,
+            role: "user",
+            content: text,
+            timestamp: new Date().toISOString(),
+          },
+          {
+            id: optimisticAssistantId,
+            role: "assistant",
+            content: "",
+            timestamp: new Date().toISOString(),
+            suggestions: [],
+          },
+        ]);
+
+        const response = await api.assistant.stream({ sessionId, message: text });
+        let finalReply = "";
+        let finalSuggestions: SuggestionItem[] = [];
+
+        for await (const event of readNdjsonStream(response)) {
+          if (event.type === "status") {
+            setStreamBadge({
+              stage: event.stage,
+              label: buildStageLabel(event.stage, isRtl),
+            });
+            continue;
+          }
+
+          if (event.type === "delta") {
+            finalReply += event.delta;
+            patchAssistantDraft(optimisticAssistantId, (draft) => ({
+              ...draft,
+              content: `${draft.content}${event.delta}`,
+            }));
+            continue;
+          }
+
+          if (event.type === "done") {
+            finalReply = event.reply;
+            finalSuggestions = event.suggestions ?? [];
+            patchAssistantDraft(optimisticAssistantId, (draft) => ({
+              ...draft,
+              content: event.reply,
+              suggestions: event.suggestions ?? [],
+            }));
+            continue;
+          }
+
+          if (event.type === "persisted") {
+            setMessages((prev) => {
+              const withoutDrafts = prev.filter(
+                (message) => message.id !== optimisticUserId && message.id !== optimisticAssistantId,
+              );
+              return [...withoutDrafts, event.userMessage, event.assistantMessage];
+            });
+            finalSuggestions = event.suggestions ?? finalSuggestions;
+            continue;
+          }
+
+          if (event.type === "error") {
+            throw new Error(event.message);
+          }
+        }
+
+        if (finalReply && finalSuggestions.length) {
+          patchAssistantDraft(optimisticAssistantId, (draft) => ({
+            ...draft,
+            suggestions: finalSuggestions,
+          }));
+        }
+
+        await loadSessions();
+      } catch (error) {
+        const fallback = error instanceof Error ? error.message : isRtl ? "فشل تدفق الإجابة." : "Streaming failed.";
+        patchAssistantDraft(optimisticAssistantId, (draft) => ({
+          ...draft,
+          content: fallback,
+        }));
+      } finally {
+        setLoading(false);
+        setStreamBadge(null);
+        inputRef.current?.focus();
       }
-
-      const { data } = await api.assistant.chat({ sessionId, message: text });
-      const userMessage = data.userMessage as ChatMessage;
-      const assistantMessage = data.assistantMessage as ChatMessage;
-
-      setMessages((prev) => [...prev, userMessage, assistantMessage]);
-      await loadSessions();
-    } finally {
-      setLoading(false);
-      inputRef.current?.focus();
-    }
-  };
+    },
+    [activeSessionId, createSession, input, isRtl, loading, loadSessions, patchAssistantDraft],
+  );
 
   const handleSelectSession = async (sessionId: string) => {
     setActiveSessionId(sessionId);
@@ -200,7 +327,6 @@ export default function AssistantPage() {
     }
 
     const updatedSessions = await loadSessions();
-
     if (activeSessionId === sessionId && updatedSessions.length > 0) {
       const nextSession = updatedSessions[0];
       setActiveSessionId(nextSession.id);
@@ -208,10 +334,32 @@ export default function AssistantPage() {
     }
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSend();
+  const handleSuggestion = useCallback(
+    async (suggestion: SuggestionItem) => {
+      if (suggestion.kind === "full_text" && suggestion.doc_slug) {
+        openViewer({
+          articleNumber: "",
+          lawName: suggestion.title_ar || suggestion.doc_slug,
+          docSlug: suggestion.doc_slug,
+        });
+        return;
+      }
+
+      setInput(suggestion.prompt);
+      await handleSend(suggestion.prompt);
+    },
+    [handleSend, openViewer],
+  );
+
+  const handleQuickPrompt = async (prompt: string) => {
+    setInput(prompt);
+    await handleSend(prompt);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      void handleSend();
     }
   };
 
@@ -270,30 +418,54 @@ export default function AssistantPage() {
                 {isRtl ? "المساعد القانوني الذكي" : "AI Legal Assistant"}
               </p>
               <p className="text-xs text-slate-500">
-                {isRtl ? "سجل المحادثة محفوظ تلقائيًا" : "Chat history is persisted automatically"}
+                {isRtl
+                  ? "حفظ السياق والاقتراحات يتم تلقائياً لكل محادثة"
+                  : "Context, suggestions, and history are persisted per conversation"}
               </p>
             </div>
-            <span className="ms-auto flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Online
-            </span>
+            <div className="ms-auto flex items-center gap-2">
+              {streamBadge ? (
+                <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700">
+                  {streamBadge.label}
+                </span>
+              ) : null}
+              <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                Online
+              </span>
+            </div>
+          </div>
+
+          <div className="border-b border-border bg-surface-muted px-5 py-3">
+            <div className="flex flex-wrap gap-2">
+              {QUICK_PROMPTS[lang].map((prompt) => (
+                <button
+                  key={prompt}
+                  onClick={() => void handleQuickPrompt(prompt)}
+                  className="rounded-full border border-border bg-white px-3 py-1 text-xs text-slate-600 transition hover:border-brand-300 hover:text-brand-700"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="flex-1 overflow-y-auto space-y-4 px-5 py-4">
-            {messages.map((msg) => (
+            {messages.map((message) => (
               <MessageBubble
-                key={msg.id}
-                msg={msg}
+                key={message.id}
+                msg={message}
                 isRtl={isRtl}
                 onCitationClick={openViewer}
+                onSuggestionClick={handleSuggestion}
               />
             ))}
-            {loading && <TypingIndicator />}
+            {loading && <TypingIndicator label={streamBadge?.label} />}
             <div ref={bottomRef} />
           </div>
 
           <div className="border-t border-border px-4 py-3">
-            <div className="flex items-end gap-2 rounded-xl border border-border bg-surface-muted p-2 focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-100 transition">
+            <div className="flex items-end gap-2 rounded-xl border border-border bg-surface-muted p-2 transition focus-within:border-brand-400 focus-within:ring-2 focus-within:ring-brand-100">
               <label htmlFor={inputId} className="sr-only">
                 {isRtl ? "اكتب سؤالك" : "Type your question"}
               </label>
@@ -302,28 +474,34 @@ export default function AssistantPage() {
                 ref={inputRef}
                 rows={1}
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder={isRtl ? "اسأل عن أي تشريع أو تعارض قانوني…" : "Ask about any law, conflict, or legal interpretation…"}
+                placeholder={
+                  isRtl
+                    ? "اسأل عن قانون، مادة، تعارض، أو اطلب تلخيصاً..."
+                    : "Ask about a law, article, conflict, or request a summary..."
+                }
                 className="flex-1 resize-none bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
                 style={{ maxHeight: "8rem", overflowY: "auto" }}
               />
               <button
-                onClick={handleSend}
+                onClick={() => void handleSend()}
                 disabled={!input.trim() || loading}
                 aria-label={isRtl ? "إرسال" : "Send"}
                 className={cn(
-                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors",
+                  "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors",
                   input.trim() && !loading
                     ? "bg-brand-700 text-white hover:bg-brand-800"
-                    : "bg-slate-200 text-slate-400 cursor-not-allowed",
+                    : "cursor-not-allowed bg-slate-200 text-slate-400",
                 )}
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               </button>
             </div>
             <p className="mt-1.5 px-1 text-[10px] text-slate-400">
-              {isRtl ? "اضغط Enter للإرسال • Shift+Enter لسطر جديد" : "Press Enter to send · Shift+Enter for new line"}
+              {isRtl
+                ? "يبدأ البث فوراً مع فحص النطاق والاسترجاع ثم تتدفق الإجابة تدريجياً"
+                : "Streaming starts immediately with scope checks and retrieval before the answer flows in"}
             </p>
           </div>
         </div>
@@ -358,10 +536,12 @@ function MessageBubble({
   msg,
   isRtl,
   onCitationClick,
+  onSuggestionClick,
 }: {
   msg: ChatMessage;
   isRtl: boolean;
   onCitationClick: (info: LegislationInfo) => void;
+  onSuggestionClick: (suggestion: SuggestionItem) => void;
 }) {
   const isUser = msg.role === "user";
   const contentToRender = !isUser ? preprocessCitations(msg.content) : msg.content;
@@ -380,8 +560,7 @@ function MessageBubble({
           type="button"
           onClick={() => onCitationClick({ articleNumber, lawName })}
           title={isRtl ? "انقر لعرض المادة" : "Click to preview article"}
-          className="inline-flex items-center gap-0.5 rounded bg-amber-50 px-1.5 py-0.5 text-xs font-semibold text-amber-800 underline underline-offset-2 decoration-dashed hover:bg-amber-100 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-300"
-          style={{ borderBottom: "1px solid #D2B48C" }}
+          className="inline-flex items-center gap-0.5 rounded bg-amber-50 px-1.5 py-0.5 text-xs font-semibold text-amber-800 underline decoration-dashed underline-offset-2 transition-colors hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-300"
         >
           {children}
         </button>
@@ -413,7 +592,7 @@ function MessageBubble({
 
       <div
         className={cn(
-          "max-w-[75%] rounded-2xl px-4 py-2.5 text-sm",
+          "max-w-[78%] rounded-2xl px-4 py-2.5 text-sm",
           isUser
             ? "rounded-br-sm bg-brand-700 text-white"
             : "rounded-bl-sm border border-border bg-surface text-slate-800",
@@ -422,13 +601,28 @@ function MessageBubble({
         <div className="prose prose-sm max-w-none prose-p:text-inherit prose-headings:text-inherit prose-strong:text-inherit prose-code:text-inherit prose-blockquote:text-slate-500">
           <ReactMarkdown
             components={{
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              a: citationLinkRenderer as any,
+              a: citationLinkRenderer,
             }}
           >
-            {contentToRender}
+            {contentToRender || (isUser ? "" : "…")}
           </ReactMarkdown>
         </div>
+
+        {!isUser && msg.suggestions && msg.suggestions.length > 0 ? (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {msg.suggestions.map((suggestion) => (
+              <button
+                key={suggestion.id}
+                onClick={() => onSuggestionClick(suggestion)}
+                className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-subtle px-3 py-1 text-[11px] text-slate-600 transition hover:border-brand-300 hover:text-brand-700"
+              >
+                <WandSparkles className="h-3 w-3" />
+                {suggestion.label}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
         <p className={cn("mt-1 text-[10px] opacity-60", isUser ? "text-end text-blue-100" : "text-slate-400")}>
           {new Date(msg.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
         </p>
@@ -437,20 +631,23 @@ function MessageBubble({
   );
 }
 
-function TypingIndicator() {
+function TypingIndicator({ label }: { label?: string }) {
   return (
     <div className="flex items-end gap-2">
       <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-200">
         <Bot className="h-4 w-4 text-slate-600" />
       </div>
-      <div className="flex items-center gap-1 rounded-2xl rounded-bl-sm border border-border bg-surface px-4 py-3">
-        {[0, 150, 300].map((delay) => (
-          <span
-            key={delay}
-            className="h-1.5 w-1.5 rounded-full bg-slate-400 animate-bounce"
-            style={{ animationDelay: `${delay}ms` }}
-          />
-        ))}
+      <div className="flex flex-col gap-2 rounded-2xl rounded-bl-sm border border-border bg-surface px-4 py-3">
+        <div className="flex items-center gap-1">
+          {[0, 150, 300].map((delay) => (
+            <span
+              key={delay}
+              className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400"
+              style={{ animationDelay: `${delay}ms` }}
+            />
+          ))}
+        </div>
+        {label ? <p className="text-[10px] text-slate-400">{label}</p> : null}
       </div>
     </div>
   );
@@ -472,19 +669,19 @@ function ChatHistorySidebar({
   isRtl: boolean;
 }) {
   return (
-    <aside className="hidden xl:flex w-64 shrink-0 flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-card">
+    <aside className="hidden w-64 shrink-0 flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-card xl:flex">
       <div className="border-b border-border px-3 py-3">
         <button
           onClick={onNew}
           className="flex w-full items-center gap-2 rounded-lg bg-brand-700 px-3 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-800 active:bg-brand-900"
         >
-          <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <Plus className="h-4 w-4 shrink-0" />
           {isRtl ? "استفسار جديد" : "New Inquiry"}
         </button>
       </div>
 
       <p className="select-none px-4 pb-1 pt-4 text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-        {isRtl ? "عمليات بحث سابقة" : "Recent Inquiries"}
+        {isRtl ? "سياق المحادثات" : "Conversation Context"}
       </p>
 
       <div className="flex-1 overflow-y-auto px-2 pb-4">
@@ -513,7 +710,6 @@ function ChatHistorySidebar({
                           "h-3.5 w-3.5 shrink-0",
                           session.id === activeId ? "text-brand-600" : "text-slate-400",
                         )}
-                        aria-hidden="true"
                       />
                       <span className="line-clamp-2 leading-snug">{session.title}</span>
                     </button>
@@ -534,11 +730,18 @@ function ChatHistorySidebar({
           </div>
         ))}
 
-        {groups.length === 0 && (
+        {groups.length === 0 ? (
           <p className="px-3 py-4 text-xs text-slate-400">
             {isRtl ? "لا توجد محادثات بعد." : "No conversations yet."}
           </p>
-        )}
+        ) : null}
+      </div>
+
+      <div className="border-t border-border px-4 py-3 text-[11px] text-slate-400">
+        <div className="flex items-center gap-2">
+          <ScrollText className="h-3.5 w-3.5" />
+          {isRtl ? "يتم حفظ السياق والاقتراحات لكل جلسة." : "Context and suggestions are stored for each session."}
+        </div>
       </div>
     </aside>
   );

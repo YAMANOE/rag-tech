@@ -58,16 +58,32 @@ class Settings(BaseSettings):
     nebula_section_scan_limit: Annotated[int, Field(ge=100)] = Field(
         default=20000, alias="NEBULA_SECTION_SCAN_LIMIT"
     )
+    nebula_passage_scan_limit: Annotated[int, Field(ge=100)] = Field(
+        default=40000, alias="NEBULA_PASSAGE_SCAN_LIMIT"
+    )
 
     # ── Google / Gemini ──────────────────────────────────────────────────
     google_api_key: str = Field(default="", alias="GOOGLE_API_KEY")
     gemini_model: str = Field(default="gemini-2.5-flash", alias="GEMINI_MODEL")
+    gemini_embedding_model_candidates: str = Field(
+        default="models/gemini-embedding-001,gemini-embedding-001,models/text-embedding-004,text-embedding-004",
+        alias="GEMINI_EMBEDDING_MODEL_CANDIDATES",
+    )
     gemini_quota_safe_mode: bool = Field(default=True, alias="GEMINI_QUOTA_SAFE_MODE")
     gemini_force_tools_first: bool = Field(default=True, alias="GEMINI_FORCE_TOOLS_FIRST")
     gemini_enable_fallback_models: bool = Field(default=False, alias="GEMINI_ENABLE_FALLBACK_MODELS")
     gemini_max_retries: Annotated[int, Field(ge=0)] = Field(default=0, alias="GEMINI_MAX_RETRIES")
     api_min_interval_seconds: Annotated[float, Field(ge=0.0)] = Field(
         default=4.0, alias="API_MIN_INTERVAL_SECONDS"
+    )
+    llm_request_timeout_seconds: Annotated[float, Field(gt=0.0)] = Field(
+        default=6.0, alias="LLM_REQUEST_TIMEOUT_SECONDS"
+    )
+    llm_stream_first_chunk_timeout_seconds: Annotated[float, Field(gt=0.0)] = Field(
+        default=4.5, alias="LLM_STREAM_FIRST_CHUNK_TIMEOUT_SECONDS"
+    )
+    query_embedding_timeout_seconds: Annotated[float, Field(gt=0.0)] = Field(
+        default=1.5, alias="QUERY_EMBEDDING_TIMEOUT_SECONDS"
     )
     disable_embeddings: bool = Field(default=False, alias="DISABLE_EMBEDDINGS")
     embedding_failure_backoff_seconds: Annotated[int, Field(ge=0)] = Field(
@@ -79,6 +95,23 @@ class Settings(BaseSettings):
     ingestion_embedding_min_interval_seconds: Annotated[float, Field(ge=0.0)] = Field(
         default=5.0, alias="INGESTION_EMBEDDING_MIN_INTERVAL_SECONDS"
     )
+    background_embed_batch_size: Annotated[int, Field(ge=1)] = Field(
+        default=8, alias="BACKGROUND_EMBED_BATCH_SIZE"
+    )
+    background_embed_min_interval_seconds: Annotated[float, Field(ge=0.0)] = Field(
+        default=2.0, alias="BACKGROUND_EMBED_MIN_INTERVAL_SECONDS"
+    )
+    embedding_job_poll_seconds: Annotated[float, Field(ge=0.1)] = Field(
+        default=3.0, alias="EMBEDDING_JOB_POLL_SECONDS"
+    )
+    embedding_job_batch_timeout_seconds: Annotated[float, Field(gt=0.0)] = Field(
+        default=10.0, alias="EMBEDDING_JOB_BATCH_TIMEOUT_SECONDS"
+    )
+    embedding_job_max_retries: Annotated[int, Field(ge=1)] = Field(
+        default=5, alias="EMBEDDING_JOB_MAX_RETRIES"
+    )
+    passage_max_words: Annotated[int, Field(ge=50)] = Field(default=220, alias="PASSAGE_MAX_WORDS")
+    passage_word_overlap: Annotated[int, Field(ge=0)] = Field(default=40, alias="PASSAGE_WORD_OVERLAP")
 
     # ── Auth ─────────────────────────────────────────────────────────────
     jwt_secret: str = Field(default="change-me-local-only", alias="JWT_SECRET")
@@ -113,11 +146,26 @@ class Settings(BaseSettings):
         )
 
     @property
+    def postgres_sync_dsn(self) -> str:
+        return (
+            f"postgresql://{self.db_user}:{self.db_password}"
+            f"@{self.db_host}:{self.db_port}/{self.db_name}"
+        )
+
+    @property
     def allowed_cors_origins(self) -> list[str]:
         return [
             origin.strip()
             for origin in self.cors_allowed_origins.split(",")
             if origin.strip()
+        ]
+
+    @property
+    def embedding_model_candidates(self) -> list[str]:
+        return [
+            item.strip()
+            for item in self.gemini_embedding_model_candidates.split(",")
+            if item.strip()
         ]
 
 
