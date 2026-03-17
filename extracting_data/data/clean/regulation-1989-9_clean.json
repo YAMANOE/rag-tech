@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1989-9",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1989-9_20260316_102003.txt",
+  "cleaned_at": "2026-03-16T10:20:10.436086+00:00",
+  "original_text": "نظام\n\nرقم 9 \n\nلسنة 1989\n\nنظام معدل للانظمة المعمول بها في القوات المسلحة الاردنية/صادر بمقتضى القانون المعدل للقوانين المعمول في القوات المسلحة الاردنية رقم 5 لسنة1989\n\n9\n\nنظام معدل للانظمة المعمول بها في القوات المسلحة الاردنية/صادر بمقتضى القانون المعدل للقوانين المعمول في القوات المسلحة الاردنية رقم 5 لسنة1989\n\n1989\n\nالمنشور على الصفحة442\n\nمن عدد الجريدة الرسمية رقم 3612\n\n بتاريخ 03/01/1989\n\nالمادة 1\n\nيسمى هذا النظام (نظام معدل للانظمة المعمول بها في القوات المسلحة الاردنية لسنة 1989 ) ويعمل به من تاريخ نشره \n\nفي الجريدة الرسمية.\n\nالمادة 2\n\nأ- تلغى عبارة ( القائد العام ) حيثما وردت في جميع الانظمة المعمول بها في القوات المسلحة الاردنية ويستعاض عنها\n\nبعبارة ( رئيس هيئة الاركان العامة ).\n\nب- يمارس ( رئيس هيئة الاركان العامة او من ينيبه عنه خطيا ) جميع المهام والصلاحيات التي كان يمارسها ( القائد العام\n\nفي اي من الانظمة المعمول بها في القوات المسلحة الاردنية.",
+  "normalized_text": "نظام\n\nرقم 9 \n\nلسنه 1989\n\nنظام معدل للانظمه المعمول بها في القوات المسلحه الاردنيه/صادر بمقتضي القانون المعدل للقوانين المعمول في القوات المسلحه الاردنيه رقم 5 لسنة1989\n\n9\n\nنظام معدل للانظمه المعمول بها في القوات المسلحه الاردنيه/صادر بمقتضي القانون المعدل للقوانين المعمول في القوات المسلحه الاردنيه رقم 5 لسنة1989\n\n1989\n\nالمنشور علي الصفحة442\n\nمن عدد الجريده الرسميه رقم 3612\n\n بتاريخ 03/01/1989\n\nالماده 1\n\nيسمي هذا النظام (نظام معدل للانظمه المعمول بها في القوات المسلحه الاردنيه لسنه 1989 ) ويعمل به من تاريخ نشره \n\nفي الجريده الرسميه.\n\nالماده 2\n\nا- تلغي عباره ( القائد العام ) حيثما وردت في جميع الانظمه المعمول بها في القوات المسلحه الاردنيه ويستعاض عنها\n\nبعباره ( رئيس هيئه الاركان العامه ).\n\nب- يمارس ( رئيس هيئه الاركان العامه او من ينيبه عنه خطيا ) جميع المهام والصلاحيات التي كان يمارسها ( القائد العام\n\nفي اي من الانظمه المعمول بها في القوات المسلحه الاردنيه.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 876,
+      "chars_after": 876,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 876,
+      "chars_after": 876,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 876,
+      "chars_after": 876,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 876,
+      "chars_after": 876,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 876,
+      "chars_after": 876,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 876,
+      "chars_after": 870,
+      "changes": 6
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 870,
+      "chars_after": 870,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 870,
+      "chars_after": 870,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 870,
+      "chars_after": 870,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 870,
+      "chars_after": 870,
+      "changes": 0
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1929-811",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1929-811_20260316_104631.txt",
+  "cleaned_at": "2026-03-16T10:46:41.602569+00:00",
+  "original_text": "نظام\n\nرقم 811 \n\nلسنة 1929\n\nنظام صادر بموجبه قانون مكافحة الجراد لسنة 1928 في مادبا/المادة (3) من قانون مكافحة الجراد لسنة 1928\n\n811\n\nنظام صادر بموجبه قانون مكافحة الجراد لسنة 1928 في مادبا/المادة (3) من قانون مكافحة الجراد لسنة 1928\n\n1929\n\nالمنشور على الصفحة6\n\nالمادة 1\n\nتتألف لجنتان ثالثة ورابعة لمكافحة الجراد في قضاء مأدبا الثالثة مكونة من:\n\n(أ)-نائب مخفر ذبيان\n\n(ب)- عضو مجلس الادارة\n\n(ج)- احد رؤساء العشائر\n\nوالرابعة مكونة من\n\n(أ)- نائب الدرك في مأدبا\n\n(ب)- احد رؤساء العشائر\n\n(ج)- = = =\n\nيعمل بهذا النظام من تاريخ نشره بالجريدة الرسمية",
+  "normalized_text": "نظام\n\nرقم 811 \n\nلسنه 1929\n\nنظام صادر بموجبه قانون مكافحه الجراد لسنه 1928 في مادبا/الماده (3) من قانون مكافحه الجراد لسنه 1928\n\n811\n\nنظام صادر بموجبه قانون مكافحه الجراد لسنه 1928 في مادبا/الماده (3) من قانون مكافحه الجراد لسنه 1928\n\n1929\n\nالمنشور علي الصفحة6\n\nالماده 1\n\nتتالف لجنتان ثالثه ورابعه لمكافحه الجراد في قضاء مادبا الثالثه مكونه من:\n\n(ا)-نائب مخفر ذبيان\n\n(ب)- عضو مجلس الاداره\n\n(ج)- احد رؤساء العشائر\n\nوالرابعه مكونه من\n\n(ا)- نائب الدرك في مادبا\n\n(ب)- احد رؤساء العشائر\n\n(ج)- = = =\n\nيعمل بهذا النظام من تاريخ نشره بالجريده الرسميه",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 561,
+      "chars_after": 561,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 561,
+      "chars_after": 561,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 561,
+      "chars_after": 561,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 561,
+      "chars_after": 561,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 561,
+      "chars_after": 561,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 561,
+      "chars_after": 541,
+      "changes": 20
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 541,
+      "chars_after": 541,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 541,
+      "chars_after": 541,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 541,
+      "chars_after": 541,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 541,
+      "chars_after": 541,
+      "changes": 0
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1940-807",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1940-807_20260316_104412.txt",
+  "cleaned_at": "2026-03-16T10:44:24.196566+00:00",
+  "original_text": "نظام\n\nرقم 807 \n\nلسنة 1940\n\nنظام الاشراف على الحراج الخصوصية رقم (807) لسنة 1940\n\n807\n\nنظام الاشراف على الحراج الخصوصية رقم (807) لسنة 1940\n\n1940\n\nالمنشور على الصفحة38\n\nمن عدد الجريدة الرسمية رقم 165\n\n بتاريخ 09/01/1927\n\nالمادة 1\n\nالمادة 1- تستثنى الحراج الخصوصية والمملوكة من قبل الافراد والواقعة ضمن اراضي قرية المزار وحدود هذه الحراج ومواقعها\n\nظاهرة في خرائط دائرة الاراضي من اشراف دائرة الحراج.\n\nالمادة 2\n\nالمادة 2- تحذف قرية المزار من قائمة القرى المذكورة في المادة الاولى من نظام الاشراف على الحراج والغابات الخصوصية\n\nالمنشور في العدد (382) من الجريدة الرسمية.\n\nالمادة 3\n\nالمادة 3- يعمل بهذاالنظام من تاريخ نشره في الجريدة الرسمية.\n\n1940/1/7",
+  "normalized_text": "نظام\n\nرقم 807 \n\nلسنه 1940\n\nنظام الاشراف علي الحراج الخصوصيه رقم (807) لسنه 1940\n\n807\n\nنظام الاشراف علي الحراج الخصوصيه رقم (807) لسنه 1940\n\n1940\n\nالمنشور علي الصفحة38\n\nمن عدد الجريده الرسميه رقم 165\n\n بتاريخ 09/01/1927\n\nالماده 1\n\nالماده 1- تستثني الحراج الخصوصيه والمملوكه من قبل الافراد والواقعه ضمن اراضي قريه المزار وحدود هذه الحراج ومواقعها\n\nظاهره في خرائط دائره الاراضي من اشراف دائره الحراج.\n\nالماده 2\n\nالماده 2- تحذف قريه المزار من قائمه القري المذكوره في الماده الاولي من نظام الاشراف علي الحراج والغابات الخصوصيه\n\nالمنشور في العدد (382) من الجريده الرسميه.\n\nالماده 3\n\nالماده 3- يعمل بهذاالنظام من تاريخ نشره في الجريده الرسميه.\n\n1940/1/7",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 653,
+      "chars_after": 653,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 653,
+      "chars_after": 653,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 653,
+      "chars_after": 653,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 653,
+      "chars_after": 653,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 653,
+      "chars_after": 653,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 653,
+      "chars_after": 646,
+      "changes": 7
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 646,
+      "chars_after": 646,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 646,
+      "chars_after": 646,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 646,
+      "chars_after": 646,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 646,
+      "chars_after": 646,
+      "changes": 0
+    }
+  ]
+}

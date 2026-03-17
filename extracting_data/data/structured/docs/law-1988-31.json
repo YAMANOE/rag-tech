@@ -1,6 +1,10 @@
 {
   "doc_slug": "law-1988-31",
+<<<<<<< HEAD
   "structured_at": "2026-03-15T07:16:37.450166+00:00",
+=======
+  "structured_at": "2026-03-16T09:45:11.927766+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "a69db290-35a2-5184-9192-69fb7c922e57",
     "doc_slug": "law-1988-31",
@@ -23,6 +27,7 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=633&LegislationType=2&isMod=false",
+<<<<<<< HEAD
     "fetch_date": "2026-03-14T18:11:15.588383+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-1988-31_20260314_181102.txt",
@@ -33,6 +38,15 @@
     "primary_topic": "topic-international-agreements-law",
     "primary_topic_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
     "primary_topic_confidence": 1.0
+=======
+    "fetch_date": "2026-03-16T09:45:11.915069+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-1988-31_20260316_094503.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/law-1988-31_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+>>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -63,9 +77,15 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
+<<<<<<< HEAD
       "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق السعودي للتنمية للمساهمة في تمويل مشروع طريق وادي اليتم / ساحل العقبة الجنوبي رقم 31 لسنة 1988\n31\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق السعودي للتنمية للمساهمة في تمويل مشروع طريق وادي اليتم / ساحل العقبة الجنوبي\n1988\nالمنشور على الصفحة2051 من عدد الجريدة الرسمية رقم 3580 بتاريخ 11/01/1988",
       "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق السعودي للتنميه للمساهمه في تمويل مشروع طريق وادي اليتم / ساحل العقبه الجنوبي رقم 31 لسنه 1988\n31\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق السعودي للتنميه للمساهمه في تمويل مشروع طريق وادي اليتم / ساحل العقبه الجنوبي\n1988\nالمنشور علي الصفحة2051 من عدد الجريده الرسميه رقم 3580 بتاريخ 11/01/1988",
       "word_count": 68,
+=======
+      "original_text": "قانون\nرقم 31 \nلسنة 1988\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق السعودي للتنمية للمساهمة في تمويل مشروع طريق وادي اليتم / ساحل العقبة الجنوبي\n31\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق السعودي للتنمية للمساهمة في تمويل مشروع طريق وادي اليتم / ساحل العقبة الجنوبي\n1988\nالمنشور على الصفحة2051\nمن عدد الجريدة الرسمية رقم 3580\n بتاريخ 11/01/1988",
+      "normalized_text": "قانون\nرقم 31 \nلسنه 1988\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق السعودي للتنميه للمساهمه في تمويل مشروع طريق وادي اليتم / ساحل العقبه الجنوبي\n31\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق السعودي للتنميه للمساهمه في تمويل مشروع طريق وادي اليتم / ساحل العقبه الجنوبي\n1988\nالمنشور علي الصفحة2051\nمن عدد الجريده الرسميه رقم 3580\n بتاريخ 11/01/1988",
+      "word_count": 62,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -111,8 +131,13 @@
       "section_label": "المادة 2-",
       "parent_section_id": null,
       "display_order": 3,
+<<<<<<< HEAD
       "original_text": "المادة 2-\nيسمى هذا القانون ( قانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق السعودي للتنمية\nللمساهمة في تمويل مشروع طريق وادي اليتم / ساحل الجنوبي لسنة 1988 ) ويعمل به من تاريخ نشره في\nالجريدة الرسمية .",
       "normalized_text": "الماده 2-\nيسمي هذا القانون ( قانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق السعودي للتنميه\nللمساهمه في تمويل مشروع طريق وادي اليتم / ساحل الجنوبي لسنه 1988 ) ويعمل به من تاريخ نشره في\nالجريده الرسميه .",
+=======
+      "original_text": "المادة 2-\nيسمى هذا القانون ( قانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق السعودي للتنمية \n\nللمساهمة في تمويل مشروع طريق وادي اليتم / ساحل الجنوبي لسنة 1988 ) ويعمل به من تاريخ نشره في \n\nالجريدة الرسمية .",
+      "normalized_text": "الماده 2-\nيسمي هذا القانون ( قانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق السعودي للتنميه \n\nللمساهمه في تمويل مشروع طريق وادي اليتم / ساحل الجنوبي لسنه 1988 ) ويعمل به من تاريخ نشره في \n\nالجريده الرسميه .",
+>>>>>>> origin/khaled
       "word_count": 39,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -228,9 +253,13 @@
       "assignment_id": "7be837a7-3ddb-52f8-815e-63af2ea61a7e",
       "doc_id": "a69db290-35a2-5184-9192-69fb7c922e57",
       "topic_id": "topic-international-agreements-law",
+<<<<<<< HEAD
       "topic_slug": "international-agreements-law",
       "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
       "topic_name_en": "International Agreements & Loan Ratification Law",
+=======
+      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
+>>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -244,9 +273,13 @@
       "assignment_id": "4ba72fa5-0497-5fac-b156-3120a99f73b0",
       "doc_id": "a69db290-35a2-5184-9192-69fb7c922e57",
       "topic_id": "topic-agricultural-insurance-law",
+<<<<<<< HEAD
       "topic_slug": "agricultural-insurance-law",
       "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
       "topic_name_en": "Agricultural & Rural Law (incl. Agricultural Mutual Funds)",
+=======
+      "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -255,6 +288,7 @@
       ]
     }
   ],
+<<<<<<< HEAD
   "relationships": [],
   "entity_roles": [],
   "topics": [
@@ -275,4 +309,7 @@
       "topic_level": 1
     }
   ]
+=======
+  "relationships": []
+>>>>>>> origin/khaled
 }

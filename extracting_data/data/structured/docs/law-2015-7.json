@@ -1,6 +1,10 @@
 {
   "doc_slug": "law-2015-7",
+<<<<<<< HEAD
   "structured_at": "2026-03-15T07:16:37.656064+00:00",
+=======
+  "structured_at": "2026-03-16T09:36:01.680113+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "fad1be98-150a-5739-8563-a53da7d11a1c",
     "doc_slug": "law-2015-7",
@@ -23,6 +27,7 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3147&LegislationType=2&isMod=false",
+<<<<<<< HEAD
     "fetch_date": "2026-03-14T18:00:33.027039+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-2015-7_20260314_180022.txt",
@@ -33,6 +38,15 @@
     "primary_topic": "topic-criminal-law",
     "primary_topic_ar": "القانون الجنائي والعقوبات",
     "primary_topic_confidence": 0.8
+=======
+    "fetch_date": "2026-03-16T09:36:01.671978+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-2015-7_20260316_093550.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/law-2015-7_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+>>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -63,9 +77,15 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
+<<<<<<< HEAD
       "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون التصديق على الاتفاقية الدولية لقمع أعمال الإرهاب النووي رقم 7 لسنة 2015\n7\nقانون التصديق على الاتفاقية الدولية لقمع أعمال الإرهاب النووي\n2015\nالمنشور على الصفحة878 من عدد الجريدة الرسمية رقم 5329 بتاريخ 03/01/2015",
       "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون التصديق علي الاتفاقيه الدوليه لقمع اعمال الارهاب النووي رقم 7 لسنه 2015\n7\nقانون التصديق علي الاتفاقيه الدوليه لقمع اعمال الارهاب النووي\n2015\nالمنشور علي الصفحة878 من عدد الجريده الرسميه رقم 5329 بتاريخ 03/01/2015",
       "word_count": 42,
+=======
+      "original_text": "قانون\nرقم 7 \nلسنة 2015\nقانون التصديق على الاتفاقية الدولية لقمع أعمال الإرهاب النووي\n7\nقانون التصديق على الاتفاقية الدولية لقمع أعمال الإرهاب النووي\n2015\nالمنشور على الصفحة878\nمن عدد الجريدة الرسمية رقم 5329\n بتاريخ 03/01/2015",
+      "normalized_text": "قانون\nرقم 7 \nلسنه 2015\nقانون التصديق علي الاتفاقيه الدوليه لقمع اعمال الارهاب النووي\n7\nقانون التصديق علي الاتفاقيه الدوليه لقمع اعمال الارهاب النووي\n2015\nالمنشور علي الصفحة878\nمن عدد الجريده الرسميه رقم 5329\n بتاريخ 03/01/2015",
+      "word_count": 36,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -180,9 +200,13 @@
       "assignment_id": "71ab6680-c6fc-5e18-a3b2-2c5055ff7fde",
       "doc_id": "fad1be98-150a-5739-8563-a53da7d11a1c",
       "topic_id": "topic-criminal-law",
+<<<<<<< HEAD
       "topic_slug": "criminal-law",
       "topic_name_ar": "القانون الجنائي والعقوبات",
       "topic_name_en": "Criminal & Penal Law",
+=======
+      "topic_name_ar": "القانون الجنائي والعقوبات",
+>>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 0.8,
       "extraction_method": "keyword",
@@ -195,9 +219,13 @@
       "assignment_id": "dae16f65-3caf-5c55-b3e2-d4a6ab0902bf",
       "doc_id": "fad1be98-150a-5739-8563-a53da7d11a1c",
       "topic_id": "topic-international-agreements-law",
+<<<<<<< HEAD
       "topic_slug": "international-agreements-law",
       "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
       "topic_name_en": "International Agreements & Loan Ratification Law",
+=======
+      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.8,
       "extraction_method": "keyword",
@@ -207,6 +235,7 @@
       ]
     }
   ],
+<<<<<<< HEAD
   "relationships": [],
   "entity_roles": [],
   "topics": [
@@ -227,4 +256,7 @@
       "topic_level": 1
     }
   ]
+=======
+  "relationships": []
+>>>>>>> origin/khaled
 }

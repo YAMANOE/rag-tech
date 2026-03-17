@@ -15,14 +15,14 @@
   "legal_basis_text": "بمقتضى نظام يحدد فيه الاختصاص المكاني لكل منها وتمارس الصلاحية المخولة اليها بمقتضى قانون محاكم الصلح او أي قانون او نظام معمول به .",
   "primary_topic": "topic-judiciary-legal-profession",
   "primary_topic_ar": "القضاء والمهن القانونية",
-  "primary_topic_confidence": 0.7,
-  "entity_count": 60,
-  "section_count": 36,
+  "primary_topic_confidence": 1.0,
+  "entity_count": 21,
+  "section_count": 49,
   "article_count": 23,
   "relationship_count": 0,
   "has_legal_basis": true,
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3235&LegislationType=2&isMod=false",
   "json_path": "docs/law-2001-17.json",
   "summary_path": "summaries/law-2001-17_summary.json",
-  "structured_at": "2026-03-14T18:05:46.917075+00:00"
+  "structured_at": "2026-03-16T09:40:32.253727+00:00"
 }

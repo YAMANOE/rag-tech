@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1936-802",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1936-802_20260316_104453.txt",
+  "cleaned_at": "2026-03-16T10:44:59.707826+00:00",
+  "original_text": "نظام\n\nرقم 802 \n\nلسنة 1936\n\nنظام توزيع رسوم المواد المشتعلة التي تحصلت خلال سنة 1935 بين البلديات\n\n802\n\nنظام توزيع رسوم المواد المشتعلة التي تحصلت خلال سنة 1935 بين البلديات\n\n1936\n\nالمنشور على الصفحة346\n\nالمادة 1\n\nيسمى هذا النظام ( نظام توزيع رسوم المواد المشتعلة التي تحصلت خلال سنة 1935 بين البلديات ).\n\nالمادة 2\n\nتوزع الرسوم التي استوفتها دائرة الجمارك والمكوس والبالغة (7289) جنيها فلسطينيا بالنيابة عن البلديات خلال سنة\n\n1935 كما يلي:\n\nل ف\n\n4749 بلدية عمان \n\n309 = السلط \n\n117 = مادبا \n\n189 = الزرقاء \n\n231 = الكرك\n\n031 = الطفيلة \n\n1121 = اربد \n\n207 = جرش\n\n151 = عجلون \n\n184 = معان \n\n7289\n\nالمادة 3\n\nيلغى النظام الصادر بمقتضى الفقرة (ب) من المادة الثانية من قانون تعديل المادة التاسعة من قانون رسوم البلديات لسنة\n\n1932 والمنشور في الصحيفتين 502 و 503 من العدد (373) من الجريدة الرسمية.",
+  "normalized_text": "نظام\n\nرقم 802 \n\nلسنه 1936\n\nنظام توزيع رسوم المواد المشتعله التي تحصلت خلال سنه 1935 بين البلديات\n\n802\n\nنظام توزيع رسوم المواد المشتعله التي تحصلت خلال سنه 1935 بين البلديات\n\n1936\n\nالمنشور علي الصفحة346\n\nالماده 1\n\nيسمي هذا النظام ( نظام توزيع رسوم المواد المشتعله التي تحصلت خلال سنه 1935 بين البلديات ).\n\nالماده 2\n\nتوزع الرسوم التي استوفتها دائره الجمارك والمكوس والبالغه (7289) جنيها فلسطينيا بالنيابه عن البلديات خلال سنه\n\n1935 كما يلي:\n\nل ف\n\n4749 بلديه عمان \n\n309 = السلط \n\n117 = مادبا \n\n189 = الزرقاء \n\n231 = الكرك\n\n031 = الطفيله \n\n1121 = اربد \n\n207 = جرش\n\n151 = عجلون \n\n184 = معان \n\n7289\n\nالماده 3\n\nيلغي النظام الصادر بمقتضي الفقره (ب) من الماده الثانيه من قانون تعديل الماده التاسعه من قانون رسوم البلديات لسنه\n\n1932 والمنشور في الصحيفتين 502 و 503 من العدد (373) من الجريده الرسميه.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 835,
+      "chars_after": 835,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 835,
+      "chars_after": 835,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 835,
+      "chars_after": 827,
+      "changes": 8
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 827,
+      "chars_after": 825,
+      "changes": 2
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 825,
+      "chars_after": 825,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 825,
+      "chars_after": 789,
+      "changes": 36
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 789,
+      "chars_after": 789,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 789,
+      "chars_after": 789,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 789,
+      "chars_after": 789,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 789,
+      "chars_after": 789,
+      "changes": 0
+    }
+  ]
+}

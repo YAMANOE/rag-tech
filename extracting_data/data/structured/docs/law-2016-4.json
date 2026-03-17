@@ -1,6 +1,10 @@
 {
   "doc_slug": "law-2016-4",
+<<<<<<< HEAD
   "structured_at": "2026-03-15T07:16:37.679489+00:00",
+=======
+  "structured_at": "2026-03-16T09:34:44.119297+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
     "doc_slug": "law-2016-4",
@@ -23,6 +27,7 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3302&LegislationType=2&isMod=false",
+<<<<<<< HEAD
     "fetch_date": "2026-03-14T17:59:01.969630+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-2016-4_20260314_175848.txt",
@@ -33,6 +38,15 @@
     "primary_topic": "topic-tax-financial-law",
     "primary_topic_ar": "القانون الضريبي والمالي",
     "primary_topic_confidence": 0.9
+=======
+    "fetch_date": "2026-03-16T09:34:44.108985+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-2016-4_20260316_093435.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/law-2016-4_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+>>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -63,9 +77,15 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
+<<<<<<< HEAD
       "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون موازنات الوحدات الحكومية للسنة المالية 2016 لسنة 2016 رقم 4 لسنة 2016\n4\nقانون موازنات الوحدات الحكومية للسنة المالية 2016 لسنة 2016\n2016\nالمنشور على الصفحة415 من عدد الجريدة الرسمية رقم 5378 بتاريخ 02/01/2016",
       "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون موازنات الوحدات الحكوميه للسنه الماليه 2016 لسنه 2016 رقم 4 لسنه 2016\n4\nقانون موازنات الوحدات الحكوميه للسنه الماليه 2016 لسنه 2016\n2016\nالمنشور علي الصفحة415 من عدد الجريده الرسميه رقم 5378 بتاريخ 02/01/2016",
       "word_count": 42,
+=======
+      "original_text": "قانون\nرقم 4 \nلسنة 2016\nقانون موازنات الوحدات الحكومية للسنة المالية 2016 لسنة 2016\n4\nقانون موازنات الوحدات الحكومية للسنة المالية 2016 لسنة 2016\n2016\nالمنشور على الصفحة415\nمن عدد الجريدة الرسمية رقم 5378\n بتاريخ 02/01/2016",
+      "normalized_text": "قانون\nرقم 4 \nلسنه 2016\nقانون موازنات الوحدات الحكوميه للسنه الماليه 2016 لسنه 2016\n4\nقانون موازنات الوحدات الحكوميه للسنه الماليه 2016 لسنه 2016\n2016\nالمنشور علي الصفحة415\nمن عدد الجريده الرسميه رقم 5378\n بتاريخ 02/01/2016",
+      "word_count": 36,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -87,8 +107,13 @@
       "section_label": "المادة 1",
       "parent_section_id": null,
       "display_order": 2,
+<<<<<<< HEAD
       "original_text": "المادة 1\nيسمى هذا القانون (قانون موازنات الوحدات الحكومية للسنة المالية 2016) ويعمل به اعتبارا من تاريخ 1/1/2016.",
       "normalized_text": "الماده 1\nيسمي هذا القانون (قانون موازنات الوحدات الحكوميه للسنه الماليه 2016) ويعمل به اعتبارا من تاريخ 1/1/2016.",
+=======
+      "original_text": "المادة 1\nيسمى \nهذا \nالقانون \n(قانون \nموازنات \nالوحدات \nالحكومية \nللسنة \nالمالية \n2016) \nويعمل \nبه \nاعتبارا \nمن \nتاريخ \n1/1/2016.",
+      "normalized_text": "الماده 1\nيسمي \nهذا \nالقانون \n(قانون \nموازنات \nالوحدات \nالحكوميه \nللسنه \nالماليه \n2016) \nويعمل \nبه \nاعتبارا \nمن \nتاريخ \n1/1/2016.",
+>>>>>>> origin/khaled
       "word_count": 18,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -111,9 +136,15 @@
       "section_label": "المادة 2",
       "parent_section_id": null,
       "display_order": 3,
+<<<<<<< HEAD
       "original_text": "المادة 2\nيقدر مجموع إيرادات الوحدات الحكومية للسنة المالية 2016 بمبلغ (1,528,907,000) دينار وذلك على النحو التالي:-",
       "normalized_text": "الماده 2\nيقدر مجموع ايرادات الوحدات الحكوميه للسنه الماليه 2016 بمبلغ (1,528,907,000) دينار وذلك علي النحو التالي:-",
       "word_count": 17,
+=======
+      "original_text": "المادة 2\nيقدر \nمجموع \nإيرادات \nالوحدات \nالحكومية \nللسنة \nالمالية \n2016 \nبمبلغ \n(1,528,907,000) \nدينار \nوذلك \nعلى \nالنحو \nالتالي:- \n\nأ- \nإيرادات \nبيع \nالسلع \nوالخدمات \n\n1,173,575,000 \nدينار. \n\nب- \nإيرادات \nدخل \nالملكية \n\n90,338,000 \nدينار. \n\nج- \nإيرادات \nمختلفة \n\n23,702,000 \nدينار. \n\nد- \nدعم \nحكومي \n\n178,552,000 \nدينار. \n\nه- \nمنح \nخارجية \n\n62,740,000 \nدينار.",
+      "normalized_text": "الماده 2\nيقدر \nمجموع \nايرادات \nالوحدات \nالحكوميه \nللسنه \nالماليه \n2016 \nبمبلغ \n(1,528,907,000) \nدينار \nوذلك \nعلي \nالنحو \nالتالي:- \n\nا- \nايرادات \nبيع \nالسلع \nوالخدمات \n\n1,173,575,000 \nدينار. \n\nب- \nايرادات \nدخل \nالملكيه \n\n90,338,000 \nدينار. \n\nج- \nايرادات \nمختلفه \n\n23,702,000 \nدينار. \n\nد- \nدعم \nحكومي \n\n178,552,000 \nدينار. \n\nه- \nمنح \nخارجيه \n\n62,740,000 \nدينار.",
+      "word_count": 45,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -126,6 +157,7 @@
       "evidence_hints_json": null
     },
     {
+<<<<<<< HEAD
       "section_id": "law-2016-4-v1-par-0004",
       "version_id": "law-2016-4-v1",
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
@@ -138,6 +170,20 @@
       "original_text": "أ- إيرادات بيع السلع والخدمات\n1,173,575,000 دينار.",
       "normalized_text": "ا- ايرادات بيع السلع والخدمات\n1,173,575,000 دينار.",
       "word_count": 7,
+=======
+      "section_id": "law-2016-4-v1-art-0004",
+      "version_id": "law-2016-4-v1",
+      "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
+      "doc_slug": "law-2016-4",
+      "section_type": "article",
+      "section_number": "3",
+      "section_label": "المادة 3",
+      "parent_section_id": null,
+      "display_order": 4,
+      "original_text": "المادة 3\nيقدر \nمجموع \nنفقات \nالوحدات \nالحكومية \nللسنة \nالمالية \n2016 \nبمبلغ \n(1,905,261,000) \nدينار \nوذلك \nعلى \nالنحو \nالتالي:- \n\nأ- \nالنفقات \nالجارية \n\n1,169,376,000 \nدينار. \n\nب- \nالنفقات \nالرأسمالية \n\n735,885,000 \nدينار.",
+      "normalized_text": "الماده 3\nيقدر \nمجموع \nنفقات \nالوحدات \nالحكوميه \nللسنه \nالماليه \n2016 \nبمبلغ \n(1,905,261,000) \nدينار \nوذلك \nعلي \nالنحو \nالتالي:- \n\nا- \nالنفقات \nالجاريه \n\n1,169,376,000 \nدينار. \n\nب- \nالنفقات \nالراسماليه \n\n735,885,000 \nدينار.",
+      "word_count": 27,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -150,6 +196,7 @@
       "evidence_hints_json": null
     },
     {
+<<<<<<< HEAD
       "section_id": "law-2016-4-v1-par-0005",
       "version_id": "law-2016-4-v1",
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
@@ -162,6 +209,20 @@
       "original_text": "ب- إيرادات دخل الملكية\n90,338,000 دينار.",
       "normalized_text": "ب- ايرادات دخل الملكيه\n90,338,000 دينار.",
       "word_count": 6,
+=======
+      "section_id": "law-2016-4-v1-art-0005",
+      "version_id": "law-2016-4-v1",
+      "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
+      "doc_slug": "law-2016-4",
+      "section_type": "article",
+      "section_number": "4",
+      "section_label": "المادة 4",
+      "parent_section_id": null,
+      "display_order": 5,
+      "original_text": "المادة 4\nأ- \nيقدر \nمجموع \nالعجز \nقبل \nالتمويل \nللسنة \nالمالية \n2016 \nللوحدات \nالحكومية \nالتي \nتظهر \nموازناتها \nعجزا \nبمبلغ \n(520,093,000) \nدينار. \n\nب- \nيقدر \nمجموع \nالوفر \nقبل \nالتمويل \nللسنة \nالمالية \n2016 \nللوحدات \nالحكومية \nالتي \nتظهر \nموازناتها \nوفرا \nبمبلغ \n(143,739,000) \nدينار. \n\nج- \nيقدر \nصافي \nالعجر \nقبل \nالتمويل \nللسنة \nالمالية \n2016 \nلجميع \nالوحدات \nالحكومية \nبمبلغ \n(376,354,000) \nدينار.",
+      "normalized_text": "الماده 4\nا- \nيقدر \nمجموع \nالعجز \nقبل \nالتمويل \nللسنه \nالماليه \n2016 \nللوحدات \nالحكوميه \nالتي \nتظهر \nموازناتها \nعجزا \nبمبلغ \n(520,093,000) \nدينار. \n\nب- \nيقدر \nمجموع \nالوفر \nقبل \nالتمويل \nللسنه \nالماليه \n2016 \nللوحدات \nالحكوميه \nالتي \nتظهر \nموازناتها \nوفرا \nبمبلغ \n(143,739,000) \nدينار. \n\nج- \nيقدر \nصافي \nالعجر \nقبل \nالتمويل \nللسنه \nالماليه \n2016 \nلجميع \nالوحدات \nالحكوميه \nبمبلغ \n(376,354,000) \nدينار.",
+      "word_count": 53,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -174,6 +235,7 @@
       "evidence_hints_json": null
     },
     {
+<<<<<<< HEAD
       "section_id": "law-2016-4-v1-par-0006",
       "version_id": "law-2016-4-v1",
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
@@ -186,6 +248,20 @@
       "original_text": "ج- إيرادات مختلفة\n23,702,000 دينار.",
       "normalized_text": "ج- ايرادات مختلفه\n23,702,000 دينار.",
       "word_count": 5,
+=======
+      "section_id": "law-2016-4-v1-art-0006",
+      "version_id": "law-2016-4-v1",
+      "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
+      "doc_slug": "law-2016-4",
+      "section_type": "article",
+      "section_number": "5",
+      "section_label": "المادة 5",
+      "parent_section_id": null,
+      "display_order": 6,
+      "original_text": "المادة 5\nأ- \nيقدر \nمجموع \nمصادر \nالتمويل \nفي \nموازنات \nالوحدات \nالحكومية \nللسنة \nالمالية \n2016 \nبمبلغ \n(1.328.364.000) \nدينار. \n\nب- \nيقدر \nمجموع \nالاستخدامات \nفي \nموازنات \nالوحدات \nالحكومية \nللسنة \nالمالية \n2016 \nبمبلغ \n(1,328,364,000) \nدينار \nمنها \nمبلغ \n(129,395,000) \nدينار \nيمثل \nمجموع \nالفوائض \nالمقدر \nتحويلها \nللخزينة \nالعامة.",
+      "normalized_text": "الماده 5\nا- \nيقدر \nمجموع \nمصادر \nالتمويل \nفي \nموازنات \nالوحدات \nالحكوميه \nللسنه \nالماليه \n2016 \nبمبلغ \n(1.328.364.000) \nدينار. \n\nب- \nيقدر \nمجموع \nالاستخدامات \nفي \nموازنات \nالوحدات \nالحكوميه \nللسنه \nالماليه \n2016 \nبمبلغ \n(1,328,364,000) \nدينار \nمنها \nمبلغ \n(129,395,000) \nدينار \nيمثل \nمجموع \nالفوائض \nالمقدر \nتحويلها \nللخزينه \nالعامه.",
+      "word_count": 42,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -198,6 +274,7 @@
       "evidence_hints_json": null
     },
     {
+<<<<<<< HEAD
       "section_id": "law-2016-4-v1-par-0007",
       "version_id": "law-2016-4-v1",
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
@@ -210,6 +287,20 @@
       "original_text": "د- دعم حكومي\n178,552,000 دينار.\n\nه- منح خارجية\n\n62,740,000 دينار.",
       "normalized_text": "د- دعم حكومي\n178,552,000 دينار.\n\nه- منح خارجيه\n\n62,740,000 دينار.",
       "word_count": 10,
+=======
+      "section_id": "law-2016-4-v1-art-0007",
+      "version_id": "law-2016-4-v1",
+      "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
+      "doc_slug": "law-2016-4",
+      "section_type": "article",
+      "section_number": "6",
+      "section_label": "المادة 6",
+      "parent_section_id": null,
+      "display_order": 7,
+      "original_text": "المادة 6\nتعتبر \nموازنة \nكل \nوحدة \nحكومية \nموازنة \nمستقلة \nبحد \nذاتها.",
+      "normalized_text": "الماده 6\nتعتبر \nموازنه \nكل \nوحده \nحكوميه \nموازنه \nمستقله \nبحد \nذاتها.",
+      "word_count": 11,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -227,12 +318,45 @@
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "3",
       "section_label": "المادة 3",
       "parent_section_id": null,
       "display_order": 8,
       "original_text": "المادة 3\nيقدر مجموع نفقات الوحدات الحكومية للسنة المالية 2016 بمبلغ (1,905,261,000) دينار وذلك على النحو التالي:-",
       "normalized_text": "الماده 3\nيقدر مجموع نفقات الوحدات الحكوميه للسنه الماليه 2016 بمبلغ (1,905,261,000) دينار وذلك علي النحو التالي:-",
+=======
+      "section_number": "7",
+      "section_label": "المادة 7",
+      "parent_section_id": null,
+      "display_order": 8,
+      "original_text": "المادة 7\nتعتبر \nجميع \nالأرقام \nوالبيانات \nالمتعلقة \nبعامي \n2017 \nو2018 \nالواردة \nفي \nهذا \nالقانون \nتأشيرية \nوقابلة \nللتعديل \nوالتحديث \nفي \nضوء \nالمستجدات \nالمستقبلية \nخلال \nالسنة \nالمالية \nالقادمة.",
+      "normalized_text": "الماده 7\nتعتبر \nجميع \nالارقام \nوالبيانات \nالمتعلقه \nبعامي \n2017 \nو2018 \nالوارده \nفي \nهذا \nالقانون \nتاشيريه \nوقابله \nللتعديل \nوالتحديث \nفي \nضوء \nالمستجدات \nالمستقبليه \nخلال \nالسنه \nالماليه \nالقادمه.",
+      "word_count": 26,
+      "compliance_relevant": true,
+      "contains_obligation": false,
+      "contains_prohibition": false,
+      "contains_approval_requirement": false,
+      "contains_deadline": true,
+      "contains_exception": false,
+      "contains_reporting_requirement": false,
+      "applicability_targets": null,
+      "legal_rules_json": null,
+      "evidence_hints_json": null
+    },
+    {
+      "section_id": "law-2016-4-v1-art-0009",
+      "version_id": "law-2016-4-v1",
+      "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
+      "doc_slug": "law-2016-4",
+      "section_type": "article",
+      "section_number": "8",
+      "section_label": "المادة 8",
+      "parent_section_id": null,
+      "display_order": 9,
+      "original_text": "المادة 8\nيتم \nالإنفاق \nمن \nالمخصصات \nالمرصودة \nفي \nهذا \nالقانون \nبناء \nعلى \nأوامر \nمالية \nعامة \nو/أو \nخاصة.",
+      "normalized_text": "الماده 8\nيتم \nالانفاق \nمن \nالمخصصات \nالمرصوده \nفي \nهذا \nالقانون \nبناء \nعلي \nاوامر \nماليه \nعامه \nو/او \nخاصه.",
+>>>>>>> origin/khaled
       "word_count": 17,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -246,6 +370,7 @@
       "evidence_hints_json": null
     },
     {
+<<<<<<< HEAD
       "section_id": "law-2016-4-v1-par-0009",
       "version_id": "law-2016-4-v1",
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
@@ -282,6 +407,20 @@
       "original_text": "ب- النفقات الرأسمالية\n735,885,000 دينار.",
       "normalized_text": "ب- النفقات الراسماليه\n735,885,000 دينار.",
       "word_count": 5,
+=======
+      "section_id": "law-2016-4-v1-art-0010",
+      "version_id": "law-2016-4-v1",
+      "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
+      "doc_slug": "law-2016-4",
+      "section_type": "article",
+      "section_number": "9",
+      "section_label": "المادة 9",
+      "parent_section_id": null,
+      "display_order": 10,
+      "original_text": "المادة 9\nتسري \nأحكام \nقانون \nالموازنة \nالعامة \nفيما \nيتعلق \nبنقل \nالمخصصات \nالمالية \nعلى \nالوحدات \nالحكومية \nالتي \nتطبق \nالنظام \nالمالي \nالحكومي. \nأما \nفيما \nيخص \nالوحدات \nالحكومية \nالتي \nلا \nتطبق \nالنظام \nالمالي \nالحكومي \nفيجوز \nلها \nنقل \nالمخصصات \nوفقا \nلأحكام \nالقوانين \nوالأنظمة \nالخاصة \nبها \nشريطة \nتزويد \nدائرة \nالموازنة \nالعامة \nبهذه \nالمناقلات \nالمالية.",
+      "normalized_text": "الماده 9\nتسري \nاحكام \nقانون \nالموازنه \nالعامه \nفيما \nيتعلق \nبنقل \nالمخصصات \nالماليه \nعلي \nالوحدات \nالحكوميه \nالتي \nتطبق \nالنظام \nالمالي \nالحكومي. \nاما \nفيما \nيخص \nالوحدات \nالحكوميه \nالتي \nلا \nتطبق \nالنظام \nالمالي \nالحكومي \nفيجوز \nلها \nنقل \nالمخصصات \nوفقا \nلاحكام \nالقوانين \nوالانظمه \nالخاصه \nبها \nشريطه \nتزويد \nدائره \nالموازنه \nالعامه \nبهذه \nالمناقلات \nالماليه.",
+      "word_count": 49,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -299,6 +438,7 @@
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "4",
       "section_label": "المادة 4",
       "parent_section_id": null,
@@ -306,6 +446,15 @@
       "original_text": "المادة 4",
       "normalized_text": "الماده 4",
       "word_count": 2,
+=======
+      "section_number": "10",
+      "section_label": "المادة 10",
+      "parent_section_id": null,
+      "display_order": 11,
+      "original_text": "المادة 10\nعلى \nالوحدات \nالحكومية \nتزويد \nمجلس \nالوزراء \nبتقارير \nربع \nسنوية \nعن \nموازناتها \nلغايات \nالإطلاع \nعلى \nأوضاعها \nالمالية \nومتابعة \nسير \nالعمل \nفيها.",
+      "normalized_text": "الماده 10\nعلي \nالوحدات \nالحكوميه \nتزويد \nمجلس \nالوزراء \nبتقارير \nربع \nسنويه \nعن \nموازناتها \nلغايات \nالاطلاع \nعلي \nاوضاعها \nالماليه \nومتابعه \nسير \nالعمل \nفيها.",
+      "word_count": 22,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -318,6 +467,7 @@
       "evidence_hints_json": null
     },
     {
+<<<<<<< HEAD
       "section_id": "law-2016-4-v1-par-0012",
       "version_id": "law-2016-4-v1",
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
@@ -391,10 +541,14 @@
     },
     {
       "section_id": "law-2016-4-v1-art-0015",
+=======
+      "section_id": "law-2016-4-v1-art-0012",
+>>>>>>> origin/khaled
       "version_id": "law-2016-4-v1",
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "5",
       "section_label": "المادة 5",
       "parent_section_id": null,
@@ -402,6 +556,14 @@
       "original_text": "المادة 5",
       "normalized_text": "الماده 5",
       "word_count": 2,
+=======
+      "section_number": "11",
+      "section_label": "المادة 11",
+      "parent_section_id": null,
+      "display_order": 12,
+      "original_text": "المادة 11\nعلى \nالوحدات \nالحكومية \nتزويد \nوزارة \nالمالية \nودائرة \nالموازنة \nالعامة \nبما \nيلي:- \n\nأ- \nمواقف \nمالية \nلإيراداتها \nونفقاتها \nوفقا \nللتصنيف \nالوارد \nفي \nهذا \nالقانون \nوكذلك \nبأرصدة \nحساباتها \nلدى \nالبنوك \nوالصندوق \nشهريا. \n\nب- \nالبيانات \nالمالية \nالختامية \nعن \nالسنة \nالمالية \nالمنتهية \nوذلك \nقبل \nنهاية \nشهر \nنيسان \nمن \nالعام \nاللاحق.",
+      "normalized_text": "الماده 11\nعلي \nالوحدات \nالحكوميه \nتزويد \nوزاره \nالماليه \nودائره \nالموازنه \nالعامه \nبما \nيلي:- \n\nا- \nمواقف \nماليه \nلايراداتها \nونفقاتها \nوفقا \nللتصنيف \nالوارد \nفي \nهذا \nالقانون \nوكذلك \nبارصده \nحساباتها \nلدي \nالبنوك \nوالصندوق \nشهريا. \n\nب- \nالبيانات \nالماليه \nالختاميه \nعن \nالسنه \nالماليه \nالمنتهيه \nوذلك \nقبل \nنهايه \nشهر \nنيسان \nمن \nالعام \nاللاحق.",
+      "word_count": 47,
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -414,6 +576,80 @@
       "evidence_hints_json": null
     },
     {
+      "section_id": "law-2016-4-v1-art-0013",
+      "version_id": "law-2016-4-v1",
+      "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
+      "doc_slug": "law-2016-4",
+      "section_type": "article",
+      "section_number": "12",
+      "section_label": "المادة 12",
+      "parent_section_id": null,
+      "display_order": 13,
+      "original_text": "المادة 12\nفي \nحال \nصدور \nقانون",
+      "normalized_text": "الماده 12\nفي \nحال \nصدور \nقانون",
+      "word_count": 6,
+      "compliance_relevant": false,
+      "contains_obligation": false,
+      "contains_prohibition": false,
+      "contains_approval_requirement": false,
+      "contains_deadline": false,
+      "contains_exception": false,
+      "contains_reporting_requirement": false,
+      "applicability_targets": null,
+      "legal_rules_json": null,
+      "evidence_hints_json": null
+    },
+    {
+      "section_id": "law-2016-4-v1-anx-0014",
+      "version_id": "law-2016-4-v1",
+      "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
+      "doc_slug": "law-2016-4",
+      "section_type": "annex",
+      "section_number": null,
+      "section_label": "ملحق",
+      "parent_section_id": null,
+      "display_order": 14,
+      "original_text": "ملحق\nبقانون \nالموازنة \nالعامة \nالنافذ \nمتضمنا \nمخصصات \nإضافية \nلأي \nوحدة \nحكومية \nمدرجة \nضمن \nهذا \nالقانون، \nيعتبر \nذلك \nبمثابة \nقانون",
+      "normalized_text": "ملحق\nبقانون \nالموازنه \nالعامه \nالنافذ \nمتضمنا \nمخصصات \nاضافيه \nلاي \nوحده \nحكوميه \nمدرجه \nضمن \nهذا \nالقانون، \nيعتبر \nذلك \nبمثابه \nقانون",
+      "word_count": 19,
+      "compliance_relevant": false,
+      "contains_obligation": false,
+      "contains_prohibition": false,
+      "contains_approval_requirement": false,
+      "contains_deadline": false,
+      "contains_exception": false,
+      "contains_reporting_requirement": false,
+      "applicability_targets": null,
+      "legal_rules_json": null,
+      "evidence_hints_json": null
+    },
+    {
+      "section_id": "law-2016-4-v1-anx-0015",
+      "version_id": "law-2016-4-v1",
+      "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
+      "doc_slug": "law-2016-4",
+      "section_type": "annex",
+      "section_number": null,
+      "section_label": "ملحق",
+      "parent_section_id": null,
+      "display_order": 15,
+      "original_text": "ملحق\nبموازنة \nتلك \nالوحدة \nالحكومية.",
+      "normalized_text": "ملحق\nبموازنه \nتلك \nالوحده \nالحكوميه.",
+      "word_count": 5,
+>>>>>>> origin/khaled
+      "compliance_relevant": false,
+      "contains_obligation": false,
+      "contains_prohibition": false,
+      "contains_approval_requirement": false,
+      "contains_deadline": false,
+      "contains_exception": false,
+      "contains_reporting_requirement": false,
+      "applicability_targets": null,
+      "legal_rules_json": null,
+      "evidence_hints_json": null
+    },
+    {
+<<<<<<< HEAD
       "section_id": "law-2016-4-v1-par-0016",
       "version_id": "law-2016-4-v1",
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
@@ -426,6 +662,20 @@
       "original_text": "أ- يقدر مجموع مصادر التمويل في موازنات الوحدات الحكومية للسنة المالية 2016 بمبلغ (1.328.364.000) دينار.",
       "normalized_text": "ا- يقدر مجموع مصادر التمويل في موازنات الوحدات الحكوميه للسنه الماليه 2016 بمبلغ (1.328.364.000) دينار.",
       "word_count": 15,
+=======
+      "section_id": "law-2016-4-v1-art-0016",
+      "version_id": "law-2016-4-v1",
+      "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
+      "doc_slug": "law-2016-4",
+      "section_type": "article",
+      "section_number": "13",
+      "section_label": "المادة 13",
+      "parent_section_id": null,
+      "display_order": 16,
+      "original_text": "المادة 13\nلا \nيجوز \nعقد \nأي \nنفقة \nأو \nصرف \nأي \nسلفة \nليس \nلها \nمخصصات \nفي \nهذا \nالقانون، \nوإذا \nاقتضت \nالمصلحة \nالعامة \nصرف \nنفقات \nإضافية \nفيجب \nإصدار \nقانون",
+      "normalized_text": "الماده 13\nلا \nيجوز \nعقد \nاي \nنفقه \nاو \nصرف \nاي \nسلفه \nليس \nلها \nمخصصات \nفي \nهذا \nالقانون، \nواذا \nاقتضت \nالمصلحه \nالعامه \nصرف \nنفقات \nاضافيه \nفيجب \nاصدار \nقانون",
+      "word_count": 27,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -438,6 +688,7 @@
       "evidence_hints_json": null
     },
     {
+<<<<<<< HEAD
       "section_id": "law-2016-4-v1-par-0017",
       "version_id": "law-2016-4-v1",
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
@@ -450,6 +701,20 @@
       "original_text": "ب- يقدر مجموع الاستخدامات في موازنات الوحدات الحكومية للسنة المالية 2016 بمبلغ (1,328,364,000) دينار منها مبلغ (129,395,000) دينار يمثل مجموع الفوائض المقدر تحويلها للخزينة العامة.",
       "normalized_text": "ب- يقدر مجموع الاستخدامات في موازنات الوحدات الحكوميه للسنه الماليه 2016 بمبلغ (1,328,364,000) دينار منها مبلغ (129,395,000) دينار يمثل مجموع الفوائض المقدر تحويلها للخزينه العامه.",
       "word_count": 25,
+=======
+      "section_id": "law-2016-4-v1-anx-0017",
+      "version_id": "law-2016-4-v1",
+      "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
+      "doc_slug": "law-2016-4",
+      "section_type": "annex",
+      "section_number": null,
+      "section_label": "ملحق",
+      "parent_section_id": null,
+      "display_order": 17,
+      "original_text": "ملحق\nبهذا \nالقانون \nقبل \nالصرف.",
+      "normalized_text": "ملحق\nبهذا \nالقانون \nقبل \nالصرف.",
+      "word_count": 5,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -467,6 +732,7 @@
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "6",
       "section_label": "المادة 6",
       "parent_section_id": null,
@@ -474,6 +740,15 @@
       "original_text": "المادة 6\nتعتبر موازنة كل وحدة حكومية موازنة مستقلة بحد ذاتها.",
       "normalized_text": "الماده 6\nتعتبر موازنه كل وحده حكوميه موازنه مستقله بحد ذاتها.",
       "word_count": 11,
+=======
+      "section_number": "14",
+      "section_label": "المادة 14",
+      "parent_section_id": null,
+      "display_order": 18,
+      "original_text": "المادة 14\nفي \nحال \nحصول \nأي \nوحدة \nحكومية \nمدرجة \nضمن \nهذا \nالقانون \nعلى \nدعم \nحكومي \nإضافي \nأو \nمنح \nخارجية \nإضافية \nلا \nيجوز \nلها \nاستخدام \nالمبالغ \nالإضافية \nلغير \nالأغراض \nالمحددة \nلها \nوبما \nلا \nيتجاوز \nمقدار \nذلك \nالدعم \nأو \nتلك \nالمنحة \nالخارجية.",
+      "normalized_text": "الماده 14\nفي \nحال \nحصول \nاي \nوحده \nحكوميه \nمدرجه \nضمن \nهذا \nالقانون \nعلي \nدعم \nحكومي \nاضافي \nاو \nمنح \nخارجيه \nاضافيه \nلا \nيجوز \nلها \nاستخدام \nالمبالغ \nالاضافيه \nلغير \nالاغراض \nالمحدده \nلها \nوبما \nلا \nيتجاوز \nمقدار \nذلك \nالدعم \nاو \nتلك \nالمنحه \nالخارجيه.",
+      "word_count": 40,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -491,6 +766,7 @@
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "7",
       "section_label": "المادة 7",
       "parent_section_id": null,
@@ -503,6 +779,20 @@
       "contains_prohibition": false,
       "contains_approval_requirement": false,
       "contains_deadline": true,
+=======
+      "section_number": "15",
+      "section_label": "المادة 15",
+      "parent_section_id": null,
+      "display_order": 19,
+      "original_text": "المادة 15\nإذا \nأنيط \nتنفيذ \nأي \nبرنامج \nأو \nمشروع \nوردت \nمخصصاته \nفي \nموازنة \nأي \nوحدة \nحكومية \nبوحدة \nحكومية \nأخرى \nفي \nهذا \nالقانون \nأو \nأي \nجهة \nرسمية \nخارج \nهذا \nالقانون، \nتنقل \nصلاحية \nالإنفاق \nمن \nمخصصات \nموازنة \nالوحدة \nالحكومية \nإلى \nالمسؤول \nعن \nالإنفاق \nفي \nالجهة \nالمنفذة \nبموجب \nحوالة \nنقل \nعهدة \nمصدقة \nمن \nمدير \nعام \nدائرة \nالموازنة \nالعامة.",
+      "normalized_text": "الماده 15\nاذا \nانيط \nتنفيذ \nاي \nبرنامج \nاو \nمشروع \nوردت \nمخصصاته \nفي \nموازنه \nاي \nوحده \nحكوميه \nبوحده \nحكوميه \nاخري \nفي \nهذا \nالقانون \nاو \nاي \nجهه \nرسميه \nخارج \nهذا \nالقانون، \nتنقل \nصلاحيه \nالانفاق \nمن \nمخصصات \nموازنه \nالوحده \nالحكوميه \nالي \nالمسؤول \nعن \nالانفاق \nفي \nالجهه \nالمنفذه \nبموجب \nحواله \nنقل \nعهده \nمصدقه \nمن \nمدير \nعام \nدائره \nالموازنه \nالعامه.",
+      "word_count": 55,
+      "compliance_relevant": false,
+      "contains_obligation": false,
+      "contains_prohibition": false,
+      "contains_approval_requirement": false,
+      "contains_deadline": false,
+>>>>>>> origin/khaled
       "contains_exception": false,
       "contains_reporting_requirement": false,
       "applicability_targets": null,
@@ -515,6 +805,7 @@
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "8",
       "section_label": "المادة 8",
       "parent_section_id": null,
@@ -522,6 +813,15 @@
       "original_text": "المادة 8\nيتم الإنفاق من المخصصات المرصودة في هذا القانون بناء على أوامر مالية عامة و/أو خاصة.",
       "normalized_text": "الماده 8\nيتم الانفاق من المخصصات المرصوده في هذا القانون بناء علي اوامر ماليه عامه و/او خاصه.",
       "word_count": 17,
+=======
+      "section_number": "16",
+      "section_label": "المادة 16",
+      "parent_section_id": null,
+      "display_order": 20,
+      "original_text": "المادة 16\nلا \nيجوز \nللجان \nالعطاءات \nفي \nالوحدات \nالحكومية \nطرح \nو/او \nإحالة \nأي \nعطاء \nإلا \nبعد \nالتأكد \nمن \nتوفر \nالمخصصات \nالمالية \nاللازمة \nوبموجب \nمستند \nالتزام \nمالي \nمصدق \nحسب \nالأصول \nوموافقة \nالجهات \nالممولة \nإذا \nكان \nالمشروع \nممولا \nمن \nالقروض \nو/أو \nالمنح.",
+      "normalized_text": "الماده 16\nلا \nيجوز \nللجان \nالعطاءات \nفي \nالوحدات \nالحكوميه \nطرح \nو/او \nاحاله \nاي \nعطاء \nالا \nبعد \nالتاكد \nمن \nتوفر \nالمخصصات \nالماليه \nاللازمه \nوبموجب \nمستند \nالتزام \nمالي \nمصدق \nحسب \nالاصول \nوموافقه \nالجهات \nالمموله \nاذا \nكان \nالمشروع \nممولا \nمن \nالقروض \nو/او \nالمنح.",
+      "word_count": 40,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -539,6 +839,7 @@
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "9",
       "section_label": "المادة 9",
       "parent_section_id": null,
@@ -546,6 +847,15 @@
       "original_text": "المادة 9\nتسري أحكام قانون الموازنة العامة فيما يتعلق بنقل المخصصات المالية على الوحدات الحكومية التي تطبق النظام المالي الحكومي. أما فيما يخص الوحدات الحكومية التي لا تطبق النظام المالي الحكومي فيجوز لها نقل المخصصات وفقا لأحكام القوانين والأنظمة الخاصة بها شريطة تزويد دائرة الموازنة العامة بهذه المناقلات المالية.",
       "normalized_text": "الماده 9\nتسري احكام قانون الموازنه العامه فيما يتعلق بنقل المخصصات الماليه علي الوحدات الحكوميه التي تطبق النظام المالي الحكومي. اما فيما يخص الوحدات الحكوميه التي لا تطبق النظام المالي الحكومي فيجوز لها نقل المخصصات وفقا لاحكام القوانين والانظمه الخاصه بها شريطه تزويد دائره الموازنه العامه بهذه المناقلات الماليه.",
       "word_count": 49,
+=======
+      "section_number": "17",
+      "section_label": "المادة 17",
+      "parent_section_id": null,
+      "display_order": 21,
+      "original_text": "المادة 17\nلا \nيجوز \nالالتزام \nبأي \nمبلغ \nيزيد \nعلى \nالمخصصات \nالمالية \nالواردة \nفي \nهذا \nالقانون.",
+      "normalized_text": "الماده 17\nلا \nيجوز \nالالتزام \nباي \nمبلغ \nيزيد \nعلي \nالمخصصات \nالماليه \nالوارده \nفي \nهذا \nالقانون.",
+      "word_count": 15,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -563,6 +873,7 @@
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "10",
       "section_label": "المادة 10",
       "parent_section_id": null,
@@ -570,6 +881,15 @@
       "original_text": "المادة 10\nعلى الوحدات الحكومية تزويد مجلس الوزراء بتقارير ربع سنوية عن موازناتها لغايات الإطلاع على أوضاعها المالية ومتابعة سير العمل فيها.",
       "normalized_text": "الماده 10\nعلي الوحدات الحكوميه تزويد مجلس الوزراء بتقارير ربع سنويه عن موازناتها لغايات الاطلاع علي اوضاعها الماليه ومتابعه سير العمل فيها.",
       "word_count": 22,
+=======
+      "section_number": "18",
+      "section_label": "المادة 18",
+      "parent_section_id": null,
+      "display_order": 22,
+      "original_text": "المادة 18\nلا \nيجوز \nإحالة \nأي \nعطاء \nتزيد \nكلفته \nعلى \nالمخصصات \nالمالية \nالمرصودة \nله \nفي \nهذا \nالقانون \nإلا \nبموافقة \nوزير \nالمالية \nبناء \nعلى \nتنسيب \nمدير \nعام \nدائرة \nالموازنة \nالعامة.",
+      "normalized_text": "الماده 18\nلا \nيجوز \nاحاله \nاي \nعطاء \nتزيد \nكلفته \nعلي \nالمخصصات \nالماليه \nالمرصوده \nله \nفي \nهذا \nالقانون \nالا \nبموافقه \nوزير \nالماليه \nبناء \nعلي \nتنسيب \nمدير \nعام \nدائره \nالموازنه \nالعامه.",
+      "word_count": 29,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -587,6 +907,7 @@
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "11",
       "section_label": "المادة 11",
       "parent_section_id": null,
@@ -596,6 +917,17 @@
       "word_count": 13,
       "compliance_relevant": false,
       "contains_obligation": false,
+=======
+      "section_number": "19",
+      "section_label": "المادة 19",
+      "parent_section_id": null,
+      "display_order": 23,
+      "original_text": "المادة 19\nفي \nحال \nتطلب \nالأمر \nاصدار \nأوامر \nتغييرية \nللمشاريع \nالرأسمالية \nيجب \nعلى \nالوحدات \nالحكومية \nالحصول \nعلى \nمستند \nالتزام \nمالي \nمصدق \nحسب \nالأصول \nقبل \nالمباشرة \nبتنفيذ \nهذه \nالأوامر.",
+      "normalized_text": "الماده 19\nفي \nحال \nتطلب \nالامر \nاصدار \nاوامر \nتغييريه \nللمشاريع \nالراسماليه \nيجب \nعلي \nالوحدات \nالحكوميه \nالحصول \nعلي \nمستند \nالتزام \nمالي \nمصدق \nحسب \nالاصول \nقبل \nالمباشره \nبتنفيذ \nهذه \nالاوامر.",
+      "word_count": 28,
+      "compliance_relevant": true,
+      "contains_obligation": true,
+>>>>>>> origin/khaled
       "contains_prohibition": false,
       "contains_approval_requirement": false,
       "contains_deadline": false,
@@ -606,6 +938,7 @@
       "evidence_hints_json": null
     },
     {
+<<<<<<< HEAD
       "section_id": "law-2016-4-v1-par-0024",
       "version_id": "law-2016-4-v1",
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
@@ -618,6 +951,20 @@
       "original_text": "أ- مواقف مالية لإيراداتها ونفقاتها وفقا للتصنيف الوارد في هذا القانون وكذلك بأرصدة حساباتها لدى البنوك والصندوق شهريا.",
       "normalized_text": "ا- مواقف ماليه لايراداتها ونفقاتها وفقا للتصنيف الوارد في هذا القانون وكذلك بارصده حساباتها لدي البنوك والصندوق شهريا.",
       "word_count": 18,
+=======
+      "section_id": "law-2016-4-v1-art-0024",
+      "version_id": "law-2016-4-v1",
+      "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
+      "doc_slug": "law-2016-4",
+      "section_type": "article",
+      "section_number": "20",
+      "section_label": "المادة 20",
+      "parent_section_id": null,
+      "display_order": 24,
+      "original_text": "المادة 20\nالتقيد \nبمخصصات \nالمادة \n(104) \nأجور \nالعمال \nفي \nالمجموعة \n(2111- \nالرواتب \nوالأجور \nوالعلاوات) \nفي \nالنفقات \nالجارية \nفي \nهذا \nالقانون \nوعدم \nتعيين \nأي \nعمال \nإضافيين \nعلى \nمخصصات \nهذه \nالمادة.",
+      "normalized_text": "الماده 20\nالتقيد \nبمخصصات \nالماده \n(104) \nاجور \nالعمال \nفي \nالمجموعه \n(2111- \nالرواتب \nوالاجور \nوالعلاوات) \nفي \nالنفقات \nالجاريه \nفي \nهذا \nالقانون \nوعدم \nتعيين \nاي \nعمال \nاضافيين \nعلي \nمخصصات \nهذه \nالماده.",
+      "word_count": 29,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -630,6 +977,7 @@
       "evidence_hints_json": null
     },
     {
+<<<<<<< HEAD
       "section_id": "law-2016-4-v1-par-0025",
       "version_id": "law-2016-4-v1",
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
@@ -647,6 +995,25 @@
       "contains_prohibition": false,
       "contains_approval_requirement": false,
       "contains_deadline": false,
+=======
+      "section_id": "law-2016-4-v1-art-0025",
+      "version_id": "law-2016-4-v1",
+      "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
+      "doc_slug": "law-2016-4",
+      "section_type": "article",
+      "section_number": "21",
+      "section_label": "المادة 21",
+      "parent_section_id": null,
+      "display_order": 25,
+      "original_text": "المادة 21\nأ- \nيجوز \nلرئيس \nالوزراء \nبناء \nعلى \nتنسيب \nوزير \nالمالية/ \nالموازنة \nالعامة \nفي \nحالات \nالضرورة \nإحداث \nبرامج \nو/أو \nمشاريع \nجديدة \nفي \nموازنة \nأي \nوحدة \nحكومية \nوتأمين \nالمخصصات \nاللازمة \nلها \nمن \nخلال \nإجراء \nالمناقلات \nالمالية \nضمن \nالوحدة \nذاتها. \n\nب- \nيجوز \nلوزير \nالمالية \nبناء \nعلى \nتنسيب \nمدير \nعام \nدائرة \nالموازنة \nالعامة \nفي \nحالة \nالضرورة \nإحداث \nمواد \nأو \nبنود \nجديدة \nضمن \nالبرامج \nوالمشاريع \nفي \nموازنة \nأي \nوحدة \nحكومية \nوتأمين \nالمخصصات \nاللازمة \nلها \nمن \nخلال \nإجراء \nالمناقلات \nالمالية \nضمن \nالوحدة \nذاتها.",
+      "normalized_text": "الماده 21\nا- \nيجوز \nلرئيس \nالوزراء \nبناء \nعلي \nتنسيب \nوزير \nالماليه/ \nالموازنه \nالعامه \nفي \nحالات \nالضروره \nاحداث \nبرامج \nو/او \nمشاريع \nجديده \nفي \nموازنه \nاي \nوحده \nحكوميه \nوتامين \nالمخصصات \nاللازمه \nلها \nمن \nخلال \nاجراء \nالمناقلات \nالماليه \nضمن \nالوحده \nذاتها. \n\nب- \nيجوز \nلوزير \nالماليه \nبناء \nعلي \nتنسيب \nمدير \nعام \nدائره \nالموازنه \nالعامه \nفي \nحاله \nالضروره \nاحداث \nمواد \nاو \nبنود \nجديده \nضمن \nالبرامج \nوالمشاريع \nفي \nموازنه \nاي \nوحده \nحكوميه \nوتامين \nالمخصصات \nاللازمه \nلها \nمن \nخلال \nاجراء \nالمناقلات \nالماليه \nضمن \nالوحده \nذاتها.",
+      "word_count": 78,
+      "compliance_relevant": true,
+      "contains_obligation": false,
+      "contains_prohibition": false,
+      "contains_approval_requirement": false,
+      "contains_deadline": true,
+>>>>>>> origin/khaled
       "contains_exception": false,
       "contains_reporting_requirement": false,
       "applicability_targets": null,
@@ -659,6 +1026,7 @@
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "12",
       "section_label": "المادة 12",
       "parent_section_id": null,
@@ -666,6 +1034,15 @@
       "original_text": "المادة 12\nفي حال صدور قانون ملحق بقانون الموازنة العامة النافذ متضمنا مخصصات إضافية لأي وحدة حكومية مدرجة ضمن هذا القانون، يعتبر ذلك بمثابة قانون ملحق بموازنة تلك الوحدة الحكومية.",
       "normalized_text": "الماده 12\nفي حال صدور قانون ملحق بقانون الموازنه العامه النافذ متضمنا مخصصات اضافيه لاي وحده حكوميه مدرجه ضمن هذا القانون، يعتبر ذلك بمثابه قانون ملحق بموازنه تلك الوحده الحكوميه.",
       "word_count": 30,
+=======
+      "section_number": "22",
+      "section_label": "المادة 22",
+      "parent_section_id": null,
+      "display_order": 26,
+      "original_text": "المادة 22\nيجوز \nلوزير \nالمالية \nتفويض \nصلاحياته \nالواردة \nفي \nالمادتين \n(18) \nو(21/ب) \nمن \nهذا \nالقانون \nلمدير \nعام \nدائرة \nالموازنة \nالعامة.",
+      "normalized_text": "الماده 22\nيجوز \nلوزير \nالماليه \nتفويض \nصلاحياته \nالوارده \nفي \nالمادتين \n(18) \nو(21/ب) \nمن \nهذا \nالقانون \nلمدير \nعام \nدائره \nالموازنه \nالعامه.",
+      "word_count": 20,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -683,6 +1060,7 @@
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "13",
       "section_label": "المادة 13",
       "parent_section_id": null,
@@ -693,6 +1071,18 @@
       "compliance_relevant": true,
       "contains_obligation": false,
       "contains_prohibition": true,
+=======
+      "section_number": "23",
+      "section_label": "المادة 23",
+      "parent_section_id": null,
+      "display_order": 27,
+      "original_text": "المادة 23\nيجوز \nلوزير \nالمالية \nاقتطاع \nأية \nمبالغ \nمستحقة \nعلى \nالوحدات \nالحكومية \nلتسديد \nما \nعليها \nمن \nالتزامات \nعلى \nمواد \nالمياه \nوالكهرباء \nوالمحروقات \nمن \nمخصصاتها.",
+      "normalized_text": "الماده 23\nيجوز \nلوزير \nالماليه \nاقتطاع \nايه \nمبالغ \nمستحقه \nعلي \nالوحدات \nالحكوميه \nلتسديد \nما \nعليها \nمن \nالتزامات \nعلي \nمواد \nالمياه \nوالكهرباء \nوالمحروقات \nمن \nمخصصاتها.",
+      "word_count": 24,
+      "compliance_relevant": false,
+      "contains_obligation": false,
+      "contains_prohibition": false,
+>>>>>>> origin/khaled
       "contains_approval_requirement": false,
       "contains_deadline": false,
       "contains_exception": false,
@@ -707,6 +1097,7 @@
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "14",
       "section_label": "المادة 14",
       "parent_section_id": null,
@@ -719,6 +1110,20 @@
       "contains_prohibition": true,
       "contains_approval_requirement": false,
       "contains_deadline": false,
+=======
+      "section_number": "24",
+      "section_label": "المادة 24",
+      "parent_section_id": null,
+      "display_order": 28,
+      "original_text": "المادة 24\nتتولى \nدائرة \nالموازنة \nالعامة \nمراقبة \nومتابعة \nتنفيذ \nالبرامج \nوالمشاريع \nالواردة \nفي \nهذا \nالقانون \nدون \nالإخلال \nبالصلاحيات \nالمنوطة \nبالجهات \nالرسمية \nالأخرى.",
+      "normalized_text": "الماده 24\nتتولي \nدائره \nالموازنه \nالعامه \nمراقبه \nومتابعه \nتنفيذ \nالبرامج \nوالمشاريع \nالوارده \nفي \nهذا \nالقانون \nدون \nالاخلال \nبالصلاحيات \nالمنوطه \nبالجهات \nالرسميه \nالاخري.",
+      "word_count": 22,
+      "compliance_relevant": true,
+      "contains_obligation": false,
+      "contains_prohibition": false,
+      "contains_approval_requirement": false,
+      "contains_deadline": true,
+>>>>>>> origin/khaled
       "contains_exception": false,
       "contains_reporting_requirement": false,
       "applicability_targets": null,
@@ -731,6 +1136,7 @@
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "15",
       "section_label": "المادة 15",
       "parent_section_id": null,
@@ -738,6 +1144,15 @@
       "original_text": "المادة 15\nإذا أنيط تنفيذ أي برنامج أو مشروع وردت مخصصاته في موازنة أي وحدة حكومية بوحدة حكومية أخرى في هذا القانون أو أي جهة رسمية خارج هذا القانون، تنقل صلاحية الإنفاق من مخصصات موازنة الوحدة الحكومية إلى المسؤول عن الإنفاق في الجهة المنفذة بموجب حوالة نقل عهدة مصدقة من مدير عام دائرة الموازنة العامة.",
       "normalized_text": "الماده 15\nاذا انيط تنفيذ اي برنامج او مشروع وردت مخصصاته في موازنه اي وحده حكوميه بوحده حكوميه اخري في هذا القانون او اي جهه رسميه خارج هذا القانون، تنقل صلاحيه الانفاق من مخصصات موازنه الوحده الحكوميه الي المسؤول عن الانفاق في الجهه المنفذه بموجب حواله نقل عهده مصدقه من مدير عام دائره الموازنه العامه.",
       "word_count": 55,
+=======
+      "section_number": "25",
+      "section_label": "المادة 25",
+      "parent_section_id": null,
+      "display_order": 29,
+      "original_text": "المادة 25\nتعتبر \nالجداول \nالواردة \nبهذا \nالقانون \nجزءا \nلا \nيتجزأ \nمنه.",
+      "normalized_text": "الماده 25\nتعتبر \nالجداول \nالوارده \nبهذا \nالقانون \nجزءا \nلا \nيتجزا \nمنه.",
+      "word_count": 11,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -755,6 +1170,7 @@
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "doc_slug": "law-2016-4",
       "section_type": "article",
+<<<<<<< HEAD
       "section_number": "16",
       "section_label": "المادة 16",
       "parent_section_id": null,
@@ -1049,6 +1465,14 @@
       "display_order": 42,
       "original_text": "المادة 26\nرئيس الوزراء والوزراء مكلفون بتنفيذ أحكام هذا القانون.\n\nالملاحق\n\n(بالدينار)\n\nالمبلغ\n\nالبيان\n\nالمبلغ\n\nالبيان\n\nالإيرادات\n\nالنفقات\n\n1,173,575,000\n\nايرادات بيع السلع والخدمات\n\n1,169,376,000\n\nالنفقات الجارية\n\n90,338,000\n\nايرادات دخل الملكية\n\n409,236,000\n\nتعويضات العاملين\n\n23,702,000\n\nالايرادات المختلفة\n\n525,560,000\n\nاستخدام السلع والخدمات\n\n178,552,000\n\nدعم حكومي\n\n206,336,000\n\nفوائد القروض الداخلية والخارجية\n\n62,740,000\n\nالمنح الخارجية\n\n28,244,000\n\nالنفقات الأخرى\n\n735,885,000\n\nالنفقات الرأسمالية\n\n483,932,000\n\nتمويل داخلي*\n\n50,552,000\n\nدعم حكومي\n\n138,661,000\n\nقروض خارجية\n\n62,740,000\n\nمنح خارجية\n\n1,528,907,000\n\nمجموع الايرادات\n\n1,905,261,000\n\nمجموع النفقات\n\n376,354,000\n\nصافي العجز قبل التمويل\n\nموازنة التمويل المجمعة\n\nالمبلغ\n\nالمصادر **\n\nالمبلغ\n\nالاستخدامات\n\n143,739,000\n\nمجموع الوفر قبل التمويل\n\n520,093,000\n\nمجموع العجز قبل التمويل\n\n138,661,000\n\nالقروض الخارجية لتمويل مشاريع رأسمالية\n\n391,515,000\n\nتسديد أقساط القروض الداخلية المستحقة\n\n790,653,000\n\nمسحوبات القروض الداخلية\n\n56,203,000\n\nتسديد أقساط القروض الخارجية المستحقة\n\n255,311,000\n\nاستخدام احتياطيات لتسديد التزامات\n\n129,395,000\n\nتحويل فائض الوحدات الحكومية للخزينة\n\n226,798,00\n\nاحتياطيات لتسديد التزامات\n\n331,000\n\nقروض الاسكان الممنوحة للموظفين\n\n4,029,000\n\nأخرى\n\n1,328,364,000\n\nالمجموع\n\n1,328,364,000\n\nالمجموع\n\n(بالدينار)\n\nرقم التسلسل\n\nرقم الوحدة\n\nالوحدة\n\nالمبلغ\n\n1\n\n8107\n\nشركة المناطق الحرة\n\n10,701,000\n\n2\n\n8109\n\nالمؤسسة الإستهلاكية المدنية\n\n1,000,000\n\n3\n\n8113\n\nصندوق التأمين الصحي المدني\n\n6,000,000\n\n4\n\n8115\n\nصندوق توفير البريد\n\n345,000\n\n5\n\n8124\n\nمؤسسة المواصفات والمقاييس\n\n3,635,000\n\n6\n\n8126\n\nهيئة تنظيم قطاع الاتصالات\n\n50,000,000\n\n7\n\n8136\n\nالهيئة البحرية الاردنية\n\n2,864,000\n\n8\n\n8143\n\nهيئة الاوراق المالية\n\n642,000\n\n9\n\n8144\n\nسلطة منطقة العقبة الاقتصادية الخاصة\n\n10,000,000\n\n10\n\n8156\n\nالشركة العامة الاردنية للصوامع والتموين\n\n4,000,000\n\n11\n\n8158\n\nمركز إيداع الأوراق المالية\n\n1,353,000\n\n12\n\n8160\n\nشركة تطوير العقبة\n\n10,000,000\n\n13\n\n8163\n\nهيئة إعتماد مؤسسات التعليم العالي\n\n3,791,000\n\n14\n\n8166\n\nشركة السمرا لتوليد الكهرباء\n\n2,000,000\n\n15\n\n8170\n\nمستشفى الأمير حمزة\n\n8,840,000\n\n16\n\n8171\n\nشركة تطوير المناطق التنموية الاردنية\n\n1,000,000\n\n17\n\n8177\n\nصندوق التشغيل والتدريب والتعليم المهني والتقني\n\n5,000,000\n\n18\n\n8180\n\nهيئة تنظيم قطاع الطاقة والمعادن\n\n8,224,000\n\nالمجموع\n\n129,395,000",
       "normalized_text": "الماده 26\nرئيس الوزراء والوزراء مكلفون بتنفيذ احكام هذا القانون.\n\nالملاحق\n\n(بالدينار)\n\nالمبلغ\n\nالبيان\n\nالمبلغ\n\nالبيان\n\nالايرادات\n\nالنفقات\n\n1,173,575,000\n\nايرادات بيع السلع والخدمات\n\n1,169,376,000\n\nالنفقات الجاريه\n\n90,338,000\n\nايرادات دخل الملكيه\n\n409,236,000\n\nتعويضات العاملين\n\n23,702,000\n\nالايرادات المختلفه\n\n525,560,000\n\nاستخدام السلع والخدمات\n\n178,552,000\n\nدعم حكومي\n\n206,336,000\n\nفوائد القروض الداخليه والخارجيه\n\n62,740,000\n\nالمنح الخارجيه\n\n28,244,000\n\nالنفقات الاخري\n\n735,885,000\n\nالنفقات الراسماليه\n\n483,932,000\n\nتمويل داخلي*\n\n50,552,000\n\nدعم حكومي\n\n138,661,000\n\nقروض خارجيه\n\n62,740,000\n\nمنح خارجيه\n\n1,528,907,000\n\nمجموع الايرادات\n\n1,905,261,000\n\nمجموع النفقات\n\n376,354,000\n\nصافي العجز قبل التمويل\n\nموازنه التمويل المجمعه\n\nالمبلغ\n\nالمصادر **\n\nالمبلغ\n\nالاستخدامات\n\n143,739,000\n\nمجموع الوفر قبل التمويل\n\n520,093,000\n\nمجموع العجز قبل التمويل\n\n138,661,000\n\nالقروض الخارجيه لتمويل مشاريع راسماليه\n\n391,515,000\n\nتسديد اقساط القروض الداخليه المستحقه\n\n790,653,000\n\nمسحوبات القروض الداخليه\n\n56,203,000\n\nتسديد اقساط القروض الخارجيه المستحقه\n\n255,311,000\n\nاستخدام احتياطيات لتسديد التزامات\n\n129,395,000\n\nتحويل فائض الوحدات الحكوميه للخزينه\n\n226,798,00\n\nاحتياطيات لتسديد التزامات\n\n331,000\n\nقروض الاسكان الممنوحه للموظفين\n\n4,029,000\n\nاخري\n\n1,328,364,000\n\nالمجموع\n\n1,328,364,000\n\nالمجموع\n\n(بالدينار)\n\nرقم التسلسل\n\nرقم الوحده\n\nالوحده\n\nالمبلغ\n\n1\n\n8107\n\nشركه المناطق الحره\n\n10,701,000\n\n2\n\n8109\n\nالمؤسسه الاستهلاكيه المدنيه\n\n1,000,000\n\n3\n\n8113\n\nصندوق التامين الصحي المدني\n\n6,000,000\n\n4\n\n8115\n\nصندوق توفير البريد\n\n345,000\n\n5\n\n8124\n\nمؤسسه المواصفات والمقاييس\n\n3,635,000\n\n6\n\n8126\n\nهيئه تنظيم قطاع الاتصالات\n\n50,000,000\n\n7\n\n8136\n\nالهيئه البحريه الاردنيه\n\n2,864,000\n\n8\n\n8143\n\nهيئه الاوراق الماليه\n\n642,000\n\n9\n\n8144\n\nسلطه منطقه العقبه الاقتصاديه الخاصه\n\n10,000,000\n\n10\n\n8156\n\nالشركه العامه الاردنيه للصوامع والتموين\n\n4,000,000\n\n11\n\n8158\n\nمركز ايداع الاوراق الماليه\n\n1,353,000\n\n12\n\n8160\n\nشركه تطوير العقبه\n\n10,000,000\n\n13\n\n8163\n\nهيئه اعتماد مؤسسات التعليم العالي\n\n3,791,000\n\n14\n\n8166\n\nشركه السمرا لتوليد الكهرباء\n\n2,000,000\n\n15\n\n8170\n\nمستشفي الامير حمزه\n\n8,840,000\n\n16\n\n8171\n\nشركه تطوير المناطق التنمويه الاردنيه\n\n1,000,000\n\n17\n\n8177\n\nصندوق التشغيل والتدريب والتعليم المهني والتقني\n\n5,000,000\n\n18\n\n8180\n\nهيئه تنظيم قطاع الطاقه والمعادن\n\n8,224,000\n\nالمجموع\n\n129,395,000",
+=======
+      "section_number": "26",
+      "section_label": "المادة 26",
+      "parent_section_id": null,
+      "display_order": 30,
+      "original_text": "المادة 26\nرئيس \nالوزراء \nوالوزراء \nمكلفون \nبتنفيذ \nأحكام \nهذا \nالقانون. \n\nالملاحق\n\n(بالدينار)\n\nالمبلغ\n\nالبيان\n\nالمبلغ\n\nالبيان\n\nالإيرادات\n\nالنفقات\n\n1,173,575,000\n\nايرادات بيع السلع والخدمات\n\n1,169,376,000\n\nالنفقات الجارية\n\n90,338,000\n\nايرادات دخل الملكية\n\n409,236,000\n\nتعويضات العاملين\n\n23,702,000\n\nالايرادات المختلفة\n\n525,560,000\n\nاستخدام السلع والخدمات\n\n178,552,000\n\nدعم حكومي\n\n206,336,000\n\nفوائد القروض الداخلية والخارجية\n\n62,740,000\n\nالمنح الخارجية\n\n28,244,000\n\nالنفقات الأخرى\n\n735,885,000\n\nالنفقات الرأسمالية\n\n483,932,000\n\nتمويل داخلي*\n\n50,552,000\n\nدعم حكومي\n\n138,661,000\n\nقروض خارجية\n\n62,740,000\n\nمنح خارجية\n\n1,528,907,000\n\nمجموع الايرادات\n\n1,905,261,000\n\nمجموع النفقات\n\n376,354,000\n\nصافي العجز قبل التمويل\n\nموازنة التمويل المجمعة\n\nالمبلغ\n\nالمصادر **\n\nالمبلغ\n\nالاستخدامات\n\n143,739,000\n\nمجموع الوفر قبل التمويل\n\n520,093,000\n\nمجموع العجز قبل التمويل\n\n138,661,000\n\nالقروض الخارجية لتمويل مشاريع رأسمالية\n\n391,515,000\n\nتسديد أقساط القروض الداخلية المستحقة\n\n790,653,000\n\nمسحوبات القروض الداخلية\n\n56,203,000\n\nتسديد أقساط القروض الخارجية المستحقة\n\n255,311,000\n\nاستخدام احتياطيات لتسديد التزامات\n\n129,395,000\n\nتحويل فائض الوحدات الحكومية للخزينة\n\n226,798,00\n\nاحتياطيات لتسديد التزامات\n\n331,000\n\nقروض الاسكان الممنوحة للموظفين\n\n4,029,000\n\nأخرى\n\n1,328,364,000\n\nالمجموع\n\n1,328,364,000\n\nالمجموع\n\n(بالدينار)\n\nرقم التسلسل\n\nرقم الوحدة\n\nالوحدة\n\nالمبلغ\n\n1\n\n8107\n\nشركة المناطق الحرة\n\n10,701,000\n\n2\n\n8109\n\nالمؤسسة الإستهلاكية المدنية\n\n1,000,000\n\n3\n\n8113\n\nصندوق التأمين الصحي المدني\n\n6,000,000\n\n4\n\n8115\n\nصندوق توفير البريد\n\n345,000\n\n5\n\n8124\n\nمؤسسة المواصفات والمقاييس\n\n3,635,000\n\n6\n\n8126\n\nهيئة تنظيم قطاع الاتصالات\n\n50,000,000\n\n7\n\n8136\n\nالهيئة البحرية الاردنية\n\n2,864,000\n\n8\n\n8143\n\nهيئة الاوراق المالية\n\n642,000\n\n9\n\n8144\n\nسلطة منطقة العقبة الاقتصادية الخاصة\n\n10,000,000\n\n10\n\n8156\n\nالشركة العامة الاردنية للصوامع والتموين\n\n4,000,000\n\n11\n\n8158\n\nمركز إيداع الأوراق المالية\n\n1,353,000\n\n12\n\n8160\n\nشركة تطوير العقبة\n\n10,000,000\n\n13\n\n8163\n\nهيئة إعتماد مؤسسات التعليم العالي\n\n3,791,000\n\n14\n\n8166\n\nشركة السمرا لتوليد الكهرباء\n\n2,000,000\n\n15\n\n8170\n\nمستشفى الأمير حمزة\n\n8,840,000\n\n16\n\n8171\n\nشركة تطوير المناطق التنموية الاردنية\n\n1,000,000\n\n17\n\n8177\n\nصندوق التشغيل والتدريب والتعليم المهني والتقني\n\n5,000,000\n\n18\n\n8180\n\nهيئة تنظيم قطاع الطاقة والمعادن\n\n8,224,000\n\nالمجموع\n\n129,395,000",
+      "normalized_text": "الماده 26\nرئيس \nالوزراء \nوالوزراء \nمكلفون \nبتنفيذ \nاحكام \nهذا \nالقانون. \n\nالملاحق\n\n(بالدينار)\n\nالمبلغ\n\nالبيان\n\nالمبلغ\n\nالبيان\n\nالايرادات\n\nالنفقات\n\n1,173,575,000\n\nايرادات بيع السلع والخدمات\n\n1,169,376,000\n\nالنفقات الجاريه\n\n90,338,000\n\nايرادات دخل الملكيه\n\n409,236,000\n\nتعويضات العاملين\n\n23,702,000\n\nالايرادات المختلفه\n\n525,560,000\n\nاستخدام السلع والخدمات\n\n178,552,000\n\nدعم حكومي\n\n206,336,000\n\nفوائد القروض الداخليه والخارجيه\n\n62,740,000\n\nالمنح الخارجيه\n\n28,244,000\n\nالنفقات الاخري\n\n735,885,000\n\nالنفقات الراسماليه\n\n483,932,000\n\nتمويل داخلي*\n\n50,552,000\n\nدعم حكومي\n\n138,661,000\n\nقروض خارجيه\n\n62,740,000\n\nمنح خارجيه\n\n1,528,907,000\n\nمجموع الايرادات\n\n1,905,261,000\n\nمجموع النفقات\n\n376,354,000\n\nصافي العجز قبل التمويل\n\nموازنه التمويل المجمعه\n\nالمبلغ\n\nالمصادر **\n\nالمبلغ\n\nالاستخدامات\n\n143,739,000\n\nمجموع الوفر قبل التمويل\n\n520,093,000\n\nمجموع العجز قبل التمويل\n\n138,661,000\n\nالقروض الخارجيه لتمويل مشاريع راسماليه\n\n391,515,000\n\nتسديد اقساط القروض الداخليه المستحقه\n\n790,653,000\n\nمسحوبات القروض الداخليه\n\n56,203,000\n\nتسديد اقساط القروض الخارجيه المستحقه\n\n255,311,000\n\nاستخدام احتياطيات لتسديد التزامات\n\n129,395,000\n\nتحويل فائض الوحدات الحكوميه للخزينه\n\n226,798,00\n\nاحتياطيات لتسديد التزامات\n\n331,000\n\nقروض الاسكان الممنوحه للموظفين\n\n4,029,000\n\nاخري\n\n1,328,364,000\n\nالمجموع\n\n1,328,364,000\n\nالمجموع\n\n(بالدينار)\n\nرقم التسلسل\n\nرقم الوحده\n\nالوحده\n\nالمبلغ\n\n1\n\n8107\n\nشركه المناطق الحره\n\n10,701,000\n\n2\n\n8109\n\nالمؤسسه الاستهلاكيه المدنيه\n\n1,000,000\n\n3\n\n8113\n\nصندوق التامين الصحي المدني\n\n6,000,000\n\n4\n\n8115\n\nصندوق توفير البريد\n\n345,000\n\n5\n\n8124\n\nمؤسسه المواصفات والمقاييس\n\n3,635,000\n\n6\n\n8126\n\nهيئه تنظيم قطاع الاتصالات\n\n50,000,000\n\n7\n\n8136\n\nالهيئه البحريه الاردنيه\n\n2,864,000\n\n8\n\n8143\n\nهيئه الاوراق الماليه\n\n642,000\n\n9\n\n8144\n\nسلطه منطقه العقبه الاقتصاديه الخاصه\n\n10,000,000\n\n10\n\n8156\n\nالشركه العامه الاردنيه للصوامع والتموين\n\n4,000,000\n\n11\n\n8158\n\nمركز ايداع الاوراق الماليه\n\n1,353,000\n\n12\n\n8160\n\nشركه تطوير العقبه\n\n10,000,000\n\n13\n\n8163\n\nهيئه اعتماد مؤسسات التعليم العالي\n\n3,791,000\n\n14\n\n8166\n\nشركه السمرا لتوليد الكهرباء\n\n2,000,000\n\n15\n\n8170\n\nمستشفي الامير حمزه\n\n8,840,000\n\n16\n\n8171\n\nشركه تطوير المناطق التنمويه الاردنيه\n\n1,000,000\n\n17\n\n8177\n\nصندوق التشغيل والتدريب والتعليم المهني والتقني\n\n5,000,000\n\n18\n\n8180\n\nهيئه تنظيم قطاع الطاقه والمعادن\n\n8,224,000\n\nالمجموع\n\n129,395,000",
+>>>>>>> origin/khaled
       "word_count": 280,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -1067,43 +1491,93 @@
       "entity_id": "entity-ministry-wzr-lmly",
       "entity_slug": "ministry-wzr-lmly",
       "entity_name_ar": "وزارة المالية",
+<<<<<<< HEAD
       "entity_type": "ministry"
+=======
+      "entity_name_en": null,
+      "entity_type": "ministry",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-authority-hyy-tnzym",
       "entity_slug": "authority-hyy-tnzym",
       "entity_name_ar": "هيئة تنظيم",
+<<<<<<< HEAD
       "entity_type": "authority"
+=======
+      "entity_name_en": null,
+      "entity_type": "authority",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-authority-hyy-lwrq-lmly",
       "entity_slug": "authority-hyy-lwrq-lmly",
+<<<<<<< HEAD
       "entity_name_ar": "هيئة الأوراق المالية",
       "entity_type": "authority"
+=======
+      "entity_name_ar": "هيئة الاوراق المالية",
+      "entity_name_en": null,
+      "entity_type": "authority",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-authority-slt-mntq-l-qb-lqtsdy",
       "entity_slug": "authority-slt-mntq-l-qb-lqtsdy",
       "entity_name_ar": "سلطة منطقة العقبة الاقتصادية",
+<<<<<<< HEAD
       "entity_type": "authority"
+=======
+      "entity_name_en": null,
+      "entity_type": "authority",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-authority-hyy-tmd",
       "entity_slug": "authority-hyy-tmd",
       "entity_name_ar": "هيئة إعتماد",
+<<<<<<< HEAD
       "entity_type": "authority"
+=======
+      "entity_name_en": null,
+      "entity_type": "authority",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-lwzr",
       "entity_slug": "council-mjls-lwzr",
       "entity_name_ar": "مجلس الوزراء",
+<<<<<<< HEAD
       "entity_type": "council"
+=======
+      "entity_name_en": null,
+      "entity_type": "council",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-department-dyr-lmwzn-l-m",
       "entity_slug": "department-dyr-lmwzn-l-m",
       "entity_name_ar": "دائرة الموازنة العامة",
+<<<<<<< HEAD
       "entity_type": "department"
+=======
+      "entity_name_en": null,
+      "entity_type": "department",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     }
   ],
   "topic_assignments": [
@@ -1111,9 +1585,13 @@
       "assignment_id": "570836ba-803e-5afe-866a-5378041eaa99",
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "topic_id": "topic-tax-financial-law",
+<<<<<<< HEAD
       "topic_slug": "tax-financial-law",
       "topic_name_ar": "القانون الضريبي والمالي",
       "topic_name_en": "Tax & Financial Law",
+=======
+      "topic_name_ar": "القانون الضريبي والمالي",
+>>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 0.9,
       "extraction_method": "keyword",
@@ -1128,9 +1606,13 @@
       "assignment_id": "50ec7cd5-e7f2-5cb7-963e-a7458df84f4f",
       "doc_id": "542607c0-a703-567e-a46d-d25e16197862",
       "topic_id": "topic-constitutional-administrative-law",
+<<<<<<< HEAD
       "topic_slug": "constitutional-administrative-law",
       "topic_name_ar": "القانون الدستوري والإداري",
       "topic_name_en": "Constitutional & Administrative Law",
+=======
+      "topic_name_ar": "القانون الدستوري والإداري",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.8,
       "extraction_method": "keyword",
@@ -1140,6 +1622,7 @@
       ]
     }
   ],
+<<<<<<< HEAD
   "relationships": [],
   "entity_roles": [
     {
@@ -1224,4 +1707,7 @@
       "topic_level": 1
     }
   ]
+=======
+  "relationships": []
+>>>>>>> origin/khaled
 }

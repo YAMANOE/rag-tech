@@ -1,0 +1,81 @@
+{
+  "doc_slug": "legislation-100",
+  "source_file": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/legislation-100_20260315_081151.txt",
+  "cleaned_at": "2026-03-15T08:12:00.572779+00:00",
+  "original_text": "رقم لسنة \n \n\nدستور\n\nرقم \n\nلسنة \n\nبطاقة التشريع\n\nعدد المواد\n\n0\n\nحل محل\n\nصادر بموجب\n\nتاريخ الجريدة\n\nتاريخ السريان\n\nالتصنيف\n\nدستور\n\n \n e=\n \n\nرقم \n\nالمعدل\n\nلسنة\n\nقبل التعديل\n\nتعديلات المادة\n\nرقم \n\nالمعدل\n\nلسنة\n\nقبل التعديل\n\n رقم لسنة \n\nرقم التشريع:\n\n رقم لسنة \n\nسنة التشريع:\n\nالتشريع بالصورة النهائية\n\nرقم التشريع:\n\n رقم لسنة \n\nسنة التشريع:\n\nرقم\n\nالاسم\n\nلسنة\n\nالتشريع\n\nالكل\nدستور\nقانون\nنظام\nاتفاقية\nتعليمات\nالاحكام القضائية\nالتفاسير\n\nرقم\n\nالاسم\n\nلسنة\n\nالتشريع\n\n لم يتم العثور على نتائج\n \n\nالاحكام القضائية\n\nالاسم\n\nرقم\n\nلسنة\n\nتفسير\n\nالاسم\n\nرقم\n\nلسنة\n\nالتعليمات\n\nالاسم\n\nرقم\n\nلسنة\n\nرقم\n\nالاسم\n\nلسنة\n\nالتشريع",
+  "normalized_text": "رقم لسنه \n \n\nدستور\n\nرقم \n\nلسنه \n\nبطاقه التشريع\n\nعدد المواد\n\n0\n\nحل محل\n\nصادر بموجب\n\nتاريخ الجريده\n\nتاريخ السريان\n\nالتصنيف\n\nدستور\n\n \n e=\n \n\nرقم \n\nالمعدل\n\nلسنه\n\nقبل التعديل\n\nتعديلات الماده\n\nرقم \n\nالمعدل\n\nلسنه\n\nقبل التعديل\n\n رقم لسنه \n\nرقم التشريع:\n\n رقم لسنه \n\nسنه التشريع:\n\nالتشريع بالصوره النهائيه\n\nرقم التشريع:\n\n رقم لسنه \n\nسنه التشريع:\n\nرقم\n\nالاسم\n\nلسنه\n\nالتشريع\n\nالكل\nدستور\nقانون\nنظام\nاتفاقيه\nتعليمات\nالاحكام القضائيه\nالتفاسير\n\nرقم\n\nالاسم\n\nلسنه\n\nالتشريع\n\n لم يتم العثور علي نتائج\n \n\nالاحكام القضائيه\n\nالاسم\n\nرقم\n\nلسنه\n\nتفسير\n\nالاسم\n\nرقم\n\nلسنه\n\nالتعليمات\n\nالاسم\n\nرقم\n\nلسنه\n\nرقم\n\nالاسم\n\nلسنه\n\nالتشريع",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 805,
+      "chars_after": 805,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 805,
+      "chars_after": 805,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 805,
+      "chars_after": 805,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 805,
+      "chars_after": 805,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 805,
+      "chars_after": 805,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 805,
+      "chars_after": 600,
+      "changes": 205
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 600,
+      "chars_after": 600,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 600,
+      "chars_after": 600,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 600,
+      "chars_after": 600,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 600,
+      "chars_after": 600,
+      "changes": 0
+    }
+  ]
+}

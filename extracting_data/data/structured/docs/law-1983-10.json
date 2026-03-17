@@ -1,6 +1,10 @@
 {
   "doc_slug": "law-1983-10",
+<<<<<<< HEAD
   "structured_at": "2026-03-15T07:16:37.376606+00:00",
+=======
+  "structured_at": "2026-03-16T09:46:20.180731+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "91968419-035a-5bdf-ad23-b1f6d6eefea0",
     "doc_slug": "law-1983-10",
@@ -23,6 +27,7 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=925&LegislationType=2&isMod=false",
+<<<<<<< HEAD
     "fetch_date": "2026-03-14T18:12:50.663845+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-1983-10_20260314_181238.txt",
@@ -33,6 +38,15 @@
     "primary_topic": "topic-environmental-law",
     "primary_topic_ar": "قانون البيئة والموارد الطبيعية",
     "primary_topic_confidence": 1.0
+=======
+    "fetch_date": "2026-03-16T09:46:20.167492+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-1983-10_20260316_094611.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/law-1983-10_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+>>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -63,9 +77,15 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
+<<<<<<< HEAD
       "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقية قرض مشروع مياه الزرقاء / الرصيفه بين المملكة الاردنية الهاشمية و البنك الدولي للانشاء والتعمير- قانون مؤقت- رقم 10 لسنة 1983\n10\nقانون تصديق اتفاقية قرض مشروع مياه الزرقاء / الرصيفه بين المملكة الاردنية الهاشمية و البنك الدولي للانشاء والتعمير- قانون مؤقت-\n1983\nالمنشور على الصفحة853 من عدد الجريدة الرسمية رقم 3152 بتاريخ 05/16/1983",
       "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقيه قرض مشروع مياه الزرقاء / الرصيفه بين المملكه الاردنيه الهاشميه و البنك الدولي للانشاء والتعمير- قانون مؤقت- رقم 10 لسنه 1983\n10\nقانون تصديق اتفاقيه قرض مشروع مياه الزرقاء / الرصيفه بين المملكه الاردنيه الهاشميه و البنك الدولي للانشاء والتعمير- قانون مؤقت-\n1983\nالمنشور علي الصفحة853 من عدد الجريده الرسميه رقم 3152 بتاريخ 05/16/1983",
       "word_count": 64,
+=======
+      "original_text": "قانون\nرقم 10 \nلسنة 1983\nقانون تصديق اتفاقية قرض مشروع مياه الزرقاء / الرصيفه بين المملكة الاردنية الهاشمية و البنك الدولي للانشاء والتعمير- قانون مؤقت-\n10\nقانون تصديق اتفاقية قرض مشروع مياه الزرقاء / الرصيفه بين المملكة الاردنية الهاشمية و البنك الدولي للانشاء والتعمير- قانون مؤقت-\n1983\nالمنشور على الصفحة853\nمن عدد الجريدة الرسمية رقم 3152\n بتاريخ 05/16/1983",
+      "normalized_text": "قانون\nرقم 10 \nلسنه 1983\nقانون تصديق اتفاقيه قرض مشروع مياه الزرقاء / الرصيفه بين المملكه الاردنيه الهاشميه و البنك الدولي للانشاء والتعمير- قانون مؤقت-\n10\nقانون تصديق اتفاقيه قرض مشروع مياه الزرقاء / الرصيفه بين المملكه الاردنيه الهاشميه و البنك الدولي للانشاء والتعمير- قانون مؤقت-\n1983\nالمنشور علي الصفحة853\nمن عدد الجريده الرسميه رقم 3152\n بتاريخ 05/16/1983",
+      "word_count": 58,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -228,9 +248,13 @@
       "assignment_id": "b66189b4-8e81-5038-8181-6ee8ea95903b",
       "doc_id": "91968419-035a-5bdf-ad23-b1f6d6eefea0",
       "topic_id": "topic-environmental-law",
+<<<<<<< HEAD
       "topic_slug": "environmental-law",
       "topic_name_ar": "قانون البيئة والموارد الطبيعية",
       "topic_name_en": "Environmental & Natural Resources Law",
+=======
+      "topic_name_ar": "قانون البيئة والموارد الطبيعية",
+>>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -245,9 +269,13 @@
       "assignment_id": "9992440d-9a48-5721-9298-be3089bd10ad",
       "doc_id": "91968419-035a-5bdf-ad23-b1f6d6eefea0",
       "topic_id": "topic-international-agreements-law",
+<<<<<<< HEAD
       "topic_slug": "international-agreements-law",
       "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
       "topic_name_en": "International Agreements & Loan Ratification Law",
+=======
+      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -262,9 +290,13 @@
       "assignment_id": "492f44ce-3e5f-5db2-9fab-34af8b4c76fd",
       "doc_id": "91968419-035a-5bdf-ad23-b1f6d6eefea0",
       "topic_id": "topic-banking-financial-services",
+<<<<<<< HEAD
       "topic_slug": "banking-financial-services",
       "topic_name_ar": "القانون المصرفي والخدمات المالية",
       "topic_name_en": "Banking & Financial Services Law",
+=======
+      "topic_name_ar": "القانون المصرفي والخدمات المالية",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -273,6 +305,7 @@
       ]
     }
   ],
+<<<<<<< HEAD
   "relationships": [],
   "entity_roles": [],
   "topics": [
@@ -293,4 +326,7 @@
       "topic_level": 1
     }
   ]
+=======
+  "relationships": []
+>>>>>>> origin/khaled
 }

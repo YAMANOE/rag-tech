@@ -1,6 +1,10 @@
 {
   "doc_slug": "law-2001-24",
+<<<<<<< HEAD
   "structured_at": "2026-03-15T07:16:37.573632+00:00",
+=======
+  "structured_at": "2026-03-16T09:41:13.639267+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "48d8170a-6cfb-59c4-b496-f9ae50485a74",
     "doc_slug": "law-2001-24",
@@ -23,6 +27,7 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1482&LegislationType=2&isMod=false",
+<<<<<<< HEAD
     "fetch_date": "2026-03-14T18:06:37.294065+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-2001-24_20260314_180626.txt",
@@ -33,6 +38,15 @@
     "primary_topic": "topic-commercial-law",
     "primary_topic_ar": "القانون التجاري",
     "primary_topic_confidence": 0.8
+=======
+    "fetch_date": "2026-03-16T09:41:13.628620+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-2001-24_20260316_094105.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/law-2001-24_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+>>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -63,9 +77,15 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
+<<<<<<< HEAD
       "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقية إقامة منطقة التجارة الحرة بين المملكة الاردنية الهاشمية والولايات المتحدة الامريكية رقم 24 لسنة 2001\n24\nقانون تصديق اتفاقية إقامة منطقة التجارة الحرة بين المملكة الاردنية الهاشمية والولايات المتحدة الامريكية\n2001\nالمنشور على الصفحة2703 من عدد الجريدة الرسمية رقم 4496 بتاريخ 07/16/2001",
       "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقيه اقامه منطقه التجاره الحره بين المملكه الاردنيه الهاشميه والولايات المتحده الامريكيه رقم 24 لسنه 2001\n24\nقانون تصديق اتفاقيه اقامه منطقه التجاره الحره بين المملكه الاردنيه الهاشميه والولايات المتحده الامريكيه\n2001\nالمنشور علي الصفحة2703 من عدد الجريده الرسميه رقم 4496 بتاريخ 07/16/2001",
       "word_count": 52,
+=======
+      "original_text": "قانون\nرقم 24 \nلسنة 2001\nقانون تصديق اتفاقية إقامة منطقة التجارة الحرة بين المملكة الاردنية الهاشمية والولايات المتحدة الامريكية\n24\nقانون تصديق اتفاقية إقامة منطقة التجارة الحرة بين المملكة الاردنية الهاشمية والولايات المتحدة الامريكية\n2001\nالمنشور على الصفحة2703\nمن عدد الجريدة الرسمية رقم 4496\n بتاريخ 07/16/2001",
+      "normalized_text": "قانون\nرقم 24 \nلسنه 2001\nقانون تصديق اتفاقيه اقامه منطقه التجاره الحره بين المملكه الاردنيه الهاشميه والولايات المتحده الامريكيه\n24\nقانون تصديق اتفاقيه اقامه منطقه التجاره الحره بين المملكه الاردنيه الهاشميه والولايات المتحده الامريكيه\n2001\nالمنشور علي الصفحة2703\nمن عدد الجريده الرسميه رقم 4496\n بتاريخ 07/16/2001",
+      "word_count": 46,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -87,9 +107,15 @@
       "section_label": "المادة 1",
       "parent_section_id": null,
       "display_order": 2,
+<<<<<<< HEAD
       "original_text": "المادة 1\nالتشريعات المرتبطة 1",
       "normalized_text": "الماده 1\nالتشريعات المرتبطه 1",
       "word_count": 5,
+=======
+      "original_text": "المادة 1\n1",
+      "normalized_text": "الماده 1\n1",
+      "word_count": 3,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -111,8 +137,13 @@
       "section_label": "المادة1-",
       "parent_section_id": null,
       "display_order": 3,
+<<<<<<< HEAD
       "original_text": "المادة1-\nيسمى هذا القانون ( قانون تصديق اتفاقية اقامة منطقة التجارة الحرة بين المملكة الاردنية الهاشمية والولايات المتحدة\nالامريكية لسنة 2001 ) ويعمل به اعتبارا من تاريخ نشره في الجريدة الرسمية.",
       "normalized_text": "المادة1-\nيسمي هذا القانون ( قانون تصديق اتفاقيه اقامه منطقه التجاره الحره بين المملكه الاردنيه الهاشميه والولايات المتحده\nالامريكيه لسنه 2001 ) ويعمل به اعتبارا من تاريخ نشره في الجريده الرسميه.",
+=======
+      "original_text": "المادة1-\nيسمى هذا القانون ( قانون تصديق اتفاقية اقامة منطقة التجارة الحرة بين المملكة الاردنية الهاشمية والولايات المتحدة\n\nالامريكية لسنة 2001 ) ويعمل به اعتبارا من تاريخ نشره في الجريدة الرسمية.",
+      "normalized_text": "المادة1-\nيسمي هذا القانون ( قانون تصديق اتفاقيه اقامه منطقه التجاره الحره بين المملكه الاردنيه الهاشميه والولايات المتحده\n\nالامريكيه لسنه 2001 ) ويعمل به اعتبارا من تاريخ نشره في الجريده الرسميه.",
+>>>>>>> origin/khaled
       "word_count": 31,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -135,8 +166,13 @@
       "section_label": "المادة 2",
       "parent_section_id": null,
       "display_order": 4,
+<<<<<<< HEAD
       "original_text": "المادة 2\nتعتبر اتفاقية اقامة منطقة التجارة الحرة بين المملكة الاردنية الهاشمية من جهة والولايات المتحدة الامريكية من جهة\nاخرى الملحقة بهذا القانون ومرفقاتها صحيحة ونافذة بالنسبة لجميع الغايات المتوخاة منها.",
       "normalized_text": "الماده 2\nتعتبر اتفاقيه اقامه منطقه التجاره الحره بين المملكه الاردنيه الهاشميه من جهه والولايات المتحده الامريكيه من جهه\nاخري الملحقه بهذا القانون ومرفقاتها صحيحه ونافذه بالنسبه لجميع الغايات المتوخاه منها.",
+=======
+      "original_text": "المادة 2\nتعتبر اتفاقية اقامة منطقة التجارة الحرة بين المملكة الاردنية الهاشمية من جهة والولايات المتحدة الامريكية من جهة\n\nاخرى الملحقة بهذا القانون ومرفقاتها صحيحة ونافذة بالنسبة لجميع الغايات المتوخاة منها.",
+      "normalized_text": "الماده 2\nتعتبر اتفاقيه اقامه منطقه التجاره الحره بين المملكه الاردنيه الهاشميه من جهه والولايات المتحده الامريكيه من جهه\n\nاخري الملحقه بهذا القانون ومرفقاتها صحيحه ونافذه بالنسبه لجميع الغايات المتوخاه منها.",
+>>>>>>> origin/khaled
       "word_count": 31,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -180,9 +216,13 @@
       "assignment_id": "01179295-ea07-5ffe-8228-5ce4e6caa2a0",
       "doc_id": "48d8170a-6cfb-59c4-b496-f9ae50485a74",
       "topic_id": "topic-commercial-law",
+<<<<<<< HEAD
       "topic_slug": "commercial-law",
       "topic_name_ar": "القانون التجاري",
       "topic_name_en": "Commercial Law",
+=======
+      "topic_name_ar": "القانون التجاري",
+>>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 0.8,
       "extraction_method": "keyword",
@@ -195,9 +235,13 @@
       "assignment_id": "eec3a488-2bef-5bf7-a031-8838c55421cb",
       "doc_id": "48d8170a-6cfb-59c4-b496-f9ae50485a74",
       "topic_id": "topic-international-agreements-law",
+<<<<<<< HEAD
       "topic_slug": "international-agreements-law",
       "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
       "topic_name_en": "International Agreements & Loan Ratification Law",
+=======
+      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.8,
       "extraction_method": "keyword",
@@ -207,6 +251,7 @@
       ]
     }
   ],
+<<<<<<< HEAD
   "relationships": [],
   "entity_roles": [],
   "topics": [
@@ -227,4 +272,7 @@
       "topic_level": 1
     }
   ]
+=======
+  "relationships": []
+>>>>>>> origin/khaled
 }

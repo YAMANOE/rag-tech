@@ -172,7 +172,7 @@ class LOBListingScraper:
     # The #!/SearchLegislation hash-route renders an EMPTY #Sections by default
     # (we confirmed this from saved HTML); #!Jordanian-Legislation shows the
     # search form immediately.
-    _URL = "https://www.lob.gov.jo/?v=0&lang=ar#!Jordanian-Legislation"
+    _URL = "https://www.lob.gov.jo/?v=2&lang=ar#!/Jordanian-Legislation"
 
     def __init__(self, settings: Settings, headless: bool = False):
         self.settings = settings
@@ -964,7 +964,8 @@ def run_batch(
         }
 
     # ── Step 2: Save search index ──────────────────────────────────────────
-    index_path = indexes_dir / "search_results_first_100.json"
+    index_basename = "search_results_all.json" if limit >= 10000 else f"search_results_{limit}.json"
+    index_path = indexes_dir / index_basename
     index_payload = {
         "scraped_at":    started_at,
         "limit":         limit,
@@ -1094,7 +1095,8 @@ def run_batch(
         "results": results,
     }
 
-    report_path = reports_dir / "first_100_batch_report.json"
+    report_basename = "lob_all_batch_report.json" if limit >= 10000 else f"lob_{limit}_batch_report.json"
+    report_path = reports_dir / report_basename
     report_path.write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )

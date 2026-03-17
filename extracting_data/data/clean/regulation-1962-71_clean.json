@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1962-71",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1962-71_20260316_103343.txt",
+  "cleaned_at": "2026-03-16T10:33:50.953868+00:00",
+  "original_text": "نظام\n\nرقم 71 \n\nلسنة 1962\n\nنظام مديرية التوجيه والانباء\n\n71\n\nنظام مديرية التوجيه والانباء\n\n1962\n\nالمنشور على الصفحة1225\n\nمن عدد الجريدة الرسمية رقم 1645\n\n بتاريخ 10/16/1962\n\nالمادة 1\n\nيسمى هذا النظام (نظام مديرية التوجيه والانباء لسنة 1962) ويعمل به من تاريخ نشره في الجريدة الرسمية.\n\nالمادة 2\n\nتؤسس في المملكة دائرة تسمى (مديرية التوجيه والانباء) تكون لها صلاحيات الاشراف على الاذاعة ودائرة المطبوعات.\n\nالمادة 3\n\nتكون شؤون هذه الدائرة تحت اشراف رئيس الوزراء.\n\nالمادة 4\n\nيعين لهذه الدائرة مدير يعينه مجلس الوزراء بموافقة جلالة الملك، ويحدد مجلس الوزراء درجته وراتبه.\n\nالمادة 5\n\nيعين لهذه الدائرة موظفون بالعدد الذي تقتضيه الحاجة ويطبق عليهم - من حيث تعيينهم وترفيعهم وعزله وتأديبهم - نظام\n\nالموظفين المدنيين.",
+  "normalized_text": "نظام\n\nرقم 71 \n\nلسنه 1962\n\nنظام مديريه التوجيه والانباء\n\n71\n\nنظام مديريه التوجيه والانباء\n\n1962\n\nالمنشور علي الصفحة1225\n\nمن عدد الجريده الرسميه رقم 1645\n\n بتاريخ 10/16/1962\n\nالماده 1\n\nيسمي هذا النظام (نظام مديريه التوجيه والانباء لسنه 1962) ويعمل به من تاريخ نشره في الجريده الرسميه.\n\nالماده 2\n\nتؤسس في المملكه دائره تسمي (مديريه التوجيه والانباء) تكون لها صلاحيات الاشراف علي الاذاعه ودائره المطبوعات.\n\nالماده 3\n\nتكون شؤون هذه الدائره تحت اشراف رئيس الوزراء.\n\nالماده 4\n\nيعين لهذه الدائره مدير يعينه مجلس الوزراء بموافقه جلاله الملك، ويحدد مجلس الوزراء درجته وراتبه.\n\nالماده 5\n\nيعين لهذه الدائره موظفون بالعدد الذي تقتضيه الحاجه ويطبق عليهم - من حيث تعيينهم وترفيعهم وعزله وتاديبهم - نظام\n\nالموظفين المدنيين.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 717,
+      "chars_after": 717,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 717,
+      "chars_after": 717,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 717,
+      "chars_after": 717,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 717,
+      "chars_after": 717,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 717,
+      "chars_after": 717,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 717,
+      "chars_after": 707,
+      "changes": 10
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 707,
+      "chars_after": 707,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 707,
+      "chars_after": 707,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 707,
+      "chars_after": 707,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 707,
+      "chars_after": 707,
+      "changes": 0
+    }
+  ]
+}

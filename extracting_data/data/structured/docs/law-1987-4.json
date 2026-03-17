@@ -1,6 +1,10 @@
 {
   "doc_slug": "law-1987-4",
+<<<<<<< HEAD
   "structured_at": "2026-03-15T07:16:37.430871+00:00",
+=======
+  "structured_at": "2026-03-16T09:45:33.333618+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "14345bb3-e790-5a47-9e6d-9bc346518dab",
     "doc_slug": "law-1987-4",
@@ -23,6 +27,7 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=849&LegislationType=2&isMod=false",
+<<<<<<< HEAD
     "fetch_date": "2026-03-14T18:11:47.146693+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-1987-4_20260314_181135.txt",
@@ -33,6 +38,15 @@
     "primary_topic": "topic-international-agreements-law",
     "primary_topic_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
     "primary_topic_confidence": 1.0
+=======
+    "fetch_date": "2026-03-16T09:45:33.324682+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-1987-4_20260316_094524.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/law-1987-4_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+>>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -63,9 +77,15 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
+<<<<<<< HEAD
       "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق الكويتي للتنمية الاقتصادية العربية للمساهمة في تمويل مشروع تطوير الحوض السفلي لنهر الزرقاء رقم 4 لسنة 1987\n4\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق الكويتي للتنمية الاقتصادية العربية للمساهمة في تمويل مشروع تطوير الحوض السفلي لنهر الزرقاء\n1987\nالمنشور على الصفحة11 من عدد الجريدة الرسمية رقم 3445 بتاريخ 01/01/1987",
       "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق الكويتي للتنميه الاقتصاديه العربيه للمساهمه في تمويل مشروع تطوير الحوض السفلي لنهر الزرقاء رقم 4 لسنه 1987\n4\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق الكويتي للتنميه الاقتصاديه العربيه للمساهمه في تمويل مشروع تطوير الحوض السفلي لنهر الزرقاء\n1987\nالمنشور علي الصفحة11 من عدد الجريده الرسميه رقم 3445 بتاريخ 01/01/1987",
       "word_count": 68,
+=======
+      "original_text": "قانون\nرقم 4 \nلسنة 1987\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق الكويتي للتنمية الاقتصادية العربية للمساهمة في تمويل مشروع تطوير الحوض السفلي لنهر الزرقاء\n4\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق الكويتي للتنمية الاقتصادية العربية للمساهمة في تمويل مشروع تطوير الحوض السفلي لنهر الزرقاء\n1987\nالمنشور على الصفحة11\nمن عدد الجريدة الرسمية رقم 3445\n بتاريخ 01/01/1987",
+      "normalized_text": "قانون\nرقم 4 \nلسنه 1987\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق الكويتي للتنميه الاقتصاديه العربيه للمساهمه في تمويل مشروع تطوير الحوض السفلي لنهر الزرقاء\n4\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق الكويتي للتنميه الاقتصاديه العربيه للمساهمه في تمويل مشروع تطوير الحوض السفلي لنهر الزرقاء\n1987\nالمنشور علي الصفحة11\nمن عدد الجريده الرسميه رقم 3445\n بتاريخ 01/01/1987",
+      "word_count": 62,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -87,9 +107,15 @@
       "section_label": "المادة 1",
       "parent_section_id": null,
       "display_order": 2,
+<<<<<<< HEAD
       "original_text": "المادة 1\nالتشريعات المرتبطة 1",
       "normalized_text": "الماده 1\nالتشريعات المرتبطه 1",
       "word_count": 5,
+=======
+      "original_text": "المادة 1\n1",
+      "normalized_text": "الماده 1\n1",
+      "word_count": 3,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -228,9 +254,13 @@
       "assignment_id": "1fafbe05-4fab-5e16-b854-c100476dcb93",
       "doc_id": "14345bb3-e790-5a47-9e6d-9bc346518dab",
       "topic_id": "topic-international-agreements-law",
+<<<<<<< HEAD
       "topic_slug": "international-agreements-law",
       "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
       "topic_name_en": "International Agreements & Loan Ratification Law",
+=======
+      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
+>>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -244,9 +274,13 @@
       "assignment_id": "1da2e4bb-d41e-530d-8d3f-b547190dcef4",
       "doc_id": "14345bb3-e790-5a47-9e6d-9bc346518dab",
       "topic_id": "topic-agricultural-insurance-law",
+<<<<<<< HEAD
       "topic_slug": "agricultural-insurance-law",
       "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
       "topic_name_en": "Agricultural & Rural Law (incl. Agricultural Mutual Funds)",
+=======
+      "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -255,6 +289,7 @@
       ]
     }
   ],
+<<<<<<< HEAD
   "relationships": [],
   "entity_roles": [],
   "topics": [
@@ -275,4 +310,7 @@
       "topic_level": 1
     }
   ]
+=======
+  "relationships": []
+>>>>>>> origin/khaled
 }

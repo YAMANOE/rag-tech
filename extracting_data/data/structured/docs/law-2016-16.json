@@ -1,12 +1,20 @@
 {
   "doc_slug": "law-2016-16",
+<<<<<<< HEAD
   "structured_at": "2026-03-15T07:16:37.666502+00:00",
+=======
+  "structured_at": "2026-03-16T09:35:26.824888+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "30927184-ef18-536d-b232-146d44efca5f",
     "doc_slug": "law-2016-16",
     "title_ar": "قانــون صنـــدوق الاستثمـار الأردنـي رقم 16 لسنة 2016",
     "title_en": null,
+<<<<<<< HEAD
     "doc_type": "regulation",
+=======
+    "doc_type": "law",
+>>>>>>> origin/khaled
     "doc_number": "16",
     "issue_year": 2016,
     "issuing_entity_id": "entity-authority-hyy-lstthmr",
@@ -23,6 +31,7 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3135&LegislationType=2&isMod=false",
+<<<<<<< HEAD
     "fetch_date": "2026-03-14T17:59:48.255873+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-2016-16_20260314_175939.txt",
@@ -33,6 +42,15 @@
     "primary_topic": "topic-investment-law",
     "primary_topic_ar": "قانون الاستثمار",
     "primary_topic_confidence": 0.95
+=======
+    "fetch_date": "2026-03-16T09:35:26.812022+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-2016-16_20260316_093518.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/law-2016-16_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+>>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -63,9 +81,15 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
+<<<<<<< HEAD
       "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون صندوق الاستثمار الأردني رقم 16 لسنة 2016\n16\nقانون صندوق الاستثمار الأردني\n2016\nالمنشور على الصفحة2913 من عدد الجريدة الرسمية رقم 5399 بتاريخ 05/26/2016",
       "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون صندوق الاستثمار الاردني رقم 16 لسنه 2016\n16\nقانون صندوق الاستثمار الاردني\n2016\nالمنشور علي الصفحة2913 من عدد الجريده الرسميه رقم 5399 بتاريخ 05/26/2016",
       "word_count": 32,
+=======
+      "original_text": "قانون\nرقم 16 \nلسنة 2016\nقانون صندوق الاستثمار الأردني\n16\nقانون صندوق الاستثمار الأردني\n2016\nالمنشور على الصفحة2913\nمن عدد الجريدة الرسمية رقم 5399\n بتاريخ 05/26/2016",
+      "normalized_text": "قانون\nرقم 16 \nلسنه 2016\nقانون صندوق الاستثمار الاردني\n16\nقانون صندوق الاستثمار الاردني\n2016\nالمنشور علي الصفحة2913\nمن عدد الجريده الرسميه رقم 5399\n بتاريخ 05/26/2016",
+      "word_count": 26,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -111,9 +135,15 @@
       "section_label": "المادة 2",
       "parent_section_id": null,
       "display_order": 3,
+<<<<<<< HEAD
       "original_text": "المادة 2\nتفسير 1\nالتشريعات المرتبطة 1\n\nيكون للكلمات التالية حيثما وردت في هذا القانون المعاني المخصصة لها أدناه ما لم تدل القرينة على غير ذلك:-\n\nالصندوق\n\n:\n\nصندوق الاستثمار الأردني المنشأ بموجب أحكام هذا القانون.\n\nالمجلس\n\n:\n\nمجلس إدارة الصندوق.\n\nالرئيس\n\n:\n\nرئيس المجلس.\n\nالشركة\n\n:\n\nشركة مساهمة تؤسسها الصناديق السيادية العربية ومؤسسات الاستثمار المحلية والعربية والأجنبية.\n\nالمشاريع\n\n:\n\nالمشاريع التي تنضوي تحت مظلة الصندوق.",
       "normalized_text": "الماده 2\nتفسير 1\nالتشريعات المرتبطه 1\n\nيكون للكلمات التاليه حيثما وردت في هذا القانون المعاني المخصصه لها ادناه ما لم تدل القرينه علي غير ذلك:-\n\nالصندوق\n\n:\n\nصندوق الاستثمار الاردني المنشا بموجب احكام هذا القانون.\n\nالمجلس\n\n:\n\nمجلس اداره الصندوق.\n\nالرئيس\n\n:\n\nرئيس المجلس.\n\nالشركه\n\n:\n\nشركه مساهمه تؤسسها الصناديق السياديه العربيه ومؤسسات الاستثمار المحليه والعربيه والاجنبيه.\n\nالمشاريع\n\n:\n\nالمشاريع التي تنضوي تحت مظله الصندوق.",
       "word_count": 66,
+=======
+      "original_text": "المادة 2\nتفسير\n\n1\n\n1\n\nيكون للكلمات التالية حيثما وردت في هذا القانون المعاني المخصصة لها أدناه ما لم تدل القرينة على غير ذلك:-\n\nالصندوق\n\n:\n\nصندوق الاستثمار الأردني المنشأ بموجب أحكام هذا القانون.\n\nالمجلس\n\n:\n\nمجلس إدارة الصندوق.\n\nالرئيس\n\n:\n\nرئيس المجلس.\n\nالشركة\n\n:\n\nشركة مساهمة تؤسسها الصناديق السيادية العربية ومؤسسات الاستثمار المحلية والعربية والأجنبية.\n\nالمشاريع\n\n:\n\nالمشاريع التي تنضوي تحت مظلة الصندوق.",
+      "normalized_text": "الماده 2\nتفسير\n\n1\n\n1\n\nيكون للكلمات التاليه حيثما وردت في هذا القانون المعاني المخصصه لها ادناه ما لم تدل القرينه علي غير ذلك:-\n\nالصندوق\n\n:\n\nصندوق الاستثمار الاردني المنشا بموجب احكام هذا القانون.\n\nالمجلس\n\n:\n\nمجلس اداره الصندوق.\n\nالرئيس\n\n:\n\nرئيس المجلس.\n\nالشركه\n\n:\n\nشركه مساهمه تؤسسها الصناديق السياديه العربيه ومؤسسات الاستثمار المحليه والعربيه والاجنبيه.\n\nالمشاريع\n\n:\n\nالمشاريع التي تنضوي تحت مظله الصندوق.",
+      "word_count": 64,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -327,8 +357,13 @@
       "section_label": "أ- يتولى إدارة الصندوق مجلس إدارة برئاسة رئيس الوزراء وعضوية كل من :-",
       "parent_section_id": "law-2016-16-v1-art-0011",
       "display_order": 12,
+<<<<<<< HEAD
       "original_text": "أ- يتولى إدارة الصندوق مجلس إدارة برئاسة رئيس الوزراء وعضوية كل من :-\n1- وزير التخطيط والتعاون الدولي نائبا للرئيس.\n\n2- وزير المالية.\n\n3- وزير الطاقة والثروة المعدنية.\n\n4- وزير الصناعة والتجارة والتموين.\n\n5- رئيس هيئة الاستثمار .\n\n6- ثلاثة أعضاء يسميهم مجلس الوزراء.",
       "normalized_text": "ا- يتولي اداره الصندوق مجلس اداره برئاسه رئيس الوزراء وعضويه كل من :-\n1- وزير التخطيط والتعاون الدولي نائبا للرئيس.\n\n2- وزير الماليه.\n\n3- وزير الطاقه والثروه المعدنيه.\n\n4- وزير الصناعه والتجاره والتموين.\n\n5- رئيس هيئه الاستثمار .\n\n6- ثلاثه اعضاء يسميهم مجلس الوزراء.",
+=======
+      "original_text": "أ- يتولى إدارة الصندوق مجلس إدارة برئاسة رئيس الوزراء وعضوية كل من :-\n1- وزير التخطيط والتعاون الدولي نائبا للرئيس.\n\n 2- وزير المالية.\n\n 3- وزير الطاقة والثروة المعدنية.\n\n 4- وزير الصناعة والتجارة والتموين.\n\n 5- رئيس هيئة الاستثمار .\n\n 6- ثلاثة أعضاء يسميهم مجلس الوزراء.",
+      "normalized_text": "ا- يتولي اداره الصندوق مجلس اداره برئاسه رئيس الوزراء وعضويه كل من :-\n1- وزير التخطيط والتعاون الدولي نائبا للرئيس.\n\n 2- وزير الماليه.\n\n 3- وزير الطاقه والثروه المعدنيه.\n\n 4- وزير الصناعه والتجاره والتموين.\n\n 5- رئيس هيئه الاستثمار .\n\n 6- ثلاثه اعضاء يسميهم مجلس الوزراء.",
+>>>>>>> origin/khaled
       "word_count": 44,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -396,7 +431,11 @@
       "doc_slug": "law-2016-16",
       "section_type": "paragraph",
       "section_number": "أ",
+<<<<<<< HEAD
       "section_label": "أ- رسم السياسة العامة للصندوق وإقرار الخطط والبرامج اللازمة لتنفيذها.",
+=======
+      "section_label": "أ-  رسم السياسة العامة للصندوق وإقرار الخطط والبرامج اللازمة لتنفيذها.",
+>>>>>>> origin/khaled
       "parent_section_id": "law-2016-16-v1-art-0014",
       "display_order": 15,
       "original_text": "أ- رسم السياسة العامة للصندوق وإقرار الخطط والبرامج اللازمة لتنفيذها.",
@@ -468,7 +507,11 @@
       "doc_slug": "law-2016-16",
       "section_type": "paragraph",
       "section_number": "د",
+<<<<<<< HEAD
       "section_label": "د- إقرار التعليمات التنظيمية والمالية والإدارية وتعليمات الحاكمية التي تتطلبها أعمال الصندوق.",
+=======
+      "section_label": "د-  إقرار التعليمات التنظيمية والمالية والإدارية وتعليمات الحاكمية التي تتطلبها أعمال الصندوق.",
+>>>>>>> origin/khaled
       "parent_section_id": "law-2016-16-v1-art-0014",
       "display_order": 18,
       "original_text": "د- إقرار التعليمات التنظيمية والمالية والإدارية وتعليمات الحاكمية التي تتطلبها أعمال الصندوق.\nه- إقرار الموازنة والميزانية السنويتين للصندوق.",
@@ -516,7 +559,11 @@
       "doc_slug": "law-2016-16",
       "section_type": "paragraph",
       "section_number": "ز",
+<<<<<<< HEAD
       "section_label": "ز- تعيين محاسب قانوني لتدقيق حسابات الصندوق.",
+=======
+      "section_label": "ز-  تعيين محاسب قانوني لتدقيق حسابات الصندوق.",
+>>>>>>> origin/khaled
       "parent_section_id": "law-2016-16-v1-art-0014",
       "display_order": 20,
       "original_text": "ز- تعيين محاسب قانوني لتدقيق حسابات الصندوق.",
@@ -540,7 +587,11 @@
       "doc_slug": "law-2016-16",
       "section_type": "paragraph",
       "section_number": "ح",
+<<<<<<< HEAD
       "section_label": "ح- أي أمور أخرى يعرضها عليه الرئيس أو مدير الصندوق مما له علاقة بأهداف الصندوق ومهامه.",
+=======
+      "section_label": "ح-  أي أمور أخرى يعرضها عليه الرئيس أو مدير الصندوق مما له علاقة بأهداف الصندوق ومهامه.",
+>>>>>>> origin/khaled
       "parent_section_id": "law-2016-16-v1-art-0014",
       "display_order": 21,
       "original_text": "ح- أي أمور أخرى يعرضها عليه الرئيس أو مدير الصندوق مما له علاقة بأهداف الصندوق ومهامه.",
@@ -687,8 +738,13 @@
       "section_label": "ب- على الرغم مما ورد في قانون الشركات وقانون الأوراق المالية وأي تشريع آخر، يتم إنشاء الشركة بأحكام خاصة تنظم أعمالها وذلك بموجب نظام يصدره مجلس الوزراء لهذه الغاية، ولها أن تطرح أسهمها للاكتتاب العام.",
       "parent_section_id": "law-2016-16-v1-art-0025",
       "display_order": 27,
+<<<<<<< HEAD
       "original_text": "ب- على الرغم مما ورد في قانون الشركات وقانون الأوراق المالية وأي تشريع آخر، يتم إنشاء الشركة بأحكام خاصة تنظم أعمالها وذلك بموجب نظام يصدره مجلس الوزراء لهذه الغاية، ولها أن تطرح أسهمها للاكتتاب العام.\nج-1- يتوجب أن يتناسب تشكيل مجلس إدارة الشركة مع حصص المساهمين فيها.\n\n2-لا يحق لأي مساهم حضور اجتماعات الشركة ما لم يملك (1%) من أسهمها بالأصالة أو بالوكالة.",
       "normalized_text": "ب- علي الرغم مما ورد في قانون الشركات وقانون الاوراق الماليه واي تشريع اخر، يتم انشاء الشركه باحكام خاصه تنظم اعمالها وذلك بموجب نظام يصدره مجلس الوزراء لهذه الغايه، ولها ان تطرح اسهمها للاكتتاب العام.\nج-1- يتوجب ان يتناسب تشكيل مجلس اداره الشركه مع حصص المساهمين فيها.\n\n2-لا يحق لاي مساهم حضور اجتماعات الشركه ما لم يملك (1%) من اسهمها بالاصاله او بالوكاله.",
+=======
+      "original_text": "ب- على الرغم مما ورد في قانون الشركات وقانون الأوراق المالية وأي تشريع آخر، يتم إنشاء الشركة بأحكام خاصة تنظم أعمالها وذلك بموجب نظام يصدره مجلس الوزراء لهذه الغاية، ولها أن تطرح أسهمها للاكتتاب العام.\nج-1- يتوجب أن يتناسب تشكيل مجلس إدارة الشركة مع حصص المساهمين فيها.\n\n 2-لا يحق لأي مساهم حضور اجتماعات الشركة ما لم يملك (1%) من أسهمها بالأصالة أو بالوكالة.",
+      "normalized_text": "ب- علي الرغم مما ورد في قانون الشركات وقانون الاوراق الماليه واي تشريع اخر، يتم انشاء الشركه باحكام خاصه تنظم اعمالها وذلك بموجب نظام يصدره مجلس الوزراء لهذه الغايه، ولها ان تطرح اسهمها للاكتتاب العام.\nج-1- يتوجب ان يتناسب تشكيل مجلس اداره الشركه مع حصص المساهمين فيها.\n\n 2-لا يحق لاي مساهم حضور اجتماعات الشركه ما لم يملك (1%) من اسهمها بالاصاله او بالوكاله.",
+>>>>>>> origin/khaled
       "word_count": 63,
       "compliance_relevant": true,
       "contains_obligation": true,
@@ -732,7 +788,11 @@
       "doc_slug": "law-2016-16",
       "section_type": "paragraph",
       "section_number": "أ",
+<<<<<<< HEAD
       "section_label": "أ- تنظم علاقة الشركة بالصندوق بموجب عقود واتفاقيات استثمار وتطوير بين الطرفين.",
+=======
+      "section_label": "أ-  تنظم علاقة الشركة بالصندوق بموجب عقود واتفاقيات استثمار وتطوير بين الطرفين.",
+>>>>>>> origin/khaled
       "parent_section_id": "law-2016-16-v1-art-0028",
       "display_order": 29,
       "original_text": "أ- تنظم علاقة الشركة بالصندوق بموجب عقود واتفاقيات استثمار وتطوير بين الطرفين.",
@@ -804,7 +864,11 @@
       "doc_slug": "law-2016-16",
       "section_type": "paragraph",
       "section_number": "د",
+<<<<<<< HEAD
       "section_label": "د- يضع المجلس بعد نفاذ أحكام هذا القانون تعليمات تبين كيفية توزيع نفقات الصندوق وأرباح الاستثمارات وأي أمور إجرائية أخرى تتعلق بنشاط الصندوق.",
+=======
+      "section_label": "د-  يضع المجلس بعد نفاذ أحكام هذا القانون تعليمات تبين كيفية توزيع نفقات الصندوق وأرباح الاستثمارات وأي أمور إجرائية أخرى تتعلق بنشاط الصندوق.",
+>>>>>>> origin/khaled
       "parent_section_id": "law-2016-16-v1-art-0028",
       "display_order": 32,
       "original_text": "د- يضع المجلس بعد نفاذ أحكام هذا القانون تعليمات تبين كيفية توزيع نفقات الصندوق وأرباح الاستثمارات وأي أمور إجرائية أخرى تتعلق بنشاط الصندوق.",
@@ -879,8 +943,13 @@
       "section_label": "ب- على الرغم مما ورد في أي قانون أو تشريع آخر، تفوض الحكومة الصندوق بقرار من مجلس الوزراء:-",
       "parent_section_id": "law-2016-16-v1-art-0033",
       "display_order": 35,
+<<<<<<< HEAD
       "original_text": "ب- على الرغم مما ورد في أي قانون أو تشريع آخر، تفوض الحكومة الصندوق بقرار من مجلس الوزراء:-\n1- حق التصرف والإدارة في أملاك الخزينة لإقامة المشاريع الواردة في حقوق التطوير والاستثمار المشمول بأحكام هذا القانون.\n\n2- حق التصرف والإدارة بأراضي الحراج لغايات مشاريع النقل والبنية التحتية .",
       "normalized_text": "ب- علي الرغم مما ورد في اي قانون او تشريع اخر، تفوض الحكومه الصندوق بقرار من مجلس الوزراء:-\n1- حق التصرف والاداره في املاك الخزينه لاقامه المشاريع الوارده في حقوق التطوير والاستثمار المشمول باحكام هذا القانون.\n\n2- حق التصرف والاداره باراضي الحراج لغايات مشاريع النقل والبنيه التحتيه .",
+=======
+      "original_text": "ب- على الرغم مما ورد في أي قانون أو تشريع آخر، تفوض الحكومة الصندوق بقرار من مجلس الوزراء:-\n1- حق التصرف والإدارة في أملاك الخزينة لإقامة المشاريع الواردة في حقوق التطوير والاستثمار المشمول بأحكام هذا القانون.\n\n 2- حق التصرف والإدارة بأراضي الحراج لغايات مشاريع النقل والبنية التحتية .",
+      "normalized_text": "ب- علي الرغم مما ورد في اي قانون او تشريع اخر، تفوض الحكومه الصندوق بقرار من مجلس الوزراء:-\n1- حق التصرف والاداره في املاك الخزينه لاقامه المشاريع الوارده في حقوق التطوير والاستثمار المشمول باحكام هذا القانون.\n\n 2- حق التصرف والاداره باراضي الحراج لغايات مشاريع النقل والبنيه التحتيه .",
+>>>>>>> origin/khaled
       "word_count": 48,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -900,7 +969,11 @@
       "doc_slug": "law-2016-16",
       "section_type": "paragraph",
       "section_number": "ج",
+<<<<<<< HEAD
       "section_label": "ج- عند انتهاء مدة عقد التطوير والاستثمار لأي من المشاريع، تؤول كافة موجودات ذلك المشروع للصندوق دون مقابل.",
+=======
+      "section_label": "ج-  عند انتهاء مدة عقد التطوير والاستثمار لأي من المشاريع، تؤول كافة موجودات ذلك المشروع للصندوق دون مقابل.",
+>>>>>>> origin/khaled
       "parent_section_id": "law-2016-16-v1-art-0033",
       "display_order": 36,
       "original_text": "ج- عند انتهاء مدة عقد التطوير والاستثمار لأي من المشاريع، تؤول كافة موجودات ذلك المشروع للصندوق دون مقابل.",
@@ -1139,18 +1212,33 @@
       "entity_id": "entity-authority-hyy-lstthmr",
       "entity_slug": "authority-hyy-lstthmr",
       "entity_name_ar": "هيئة الاستثمار",
+<<<<<<< HEAD
       "entity_type": "authority"
+=======
+      "entity_name_en": null,
+      "entity_type": "authority",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-dr-lsndwq",
       "entity_slug": "council-mjls-dr-lsndwq",
       "entity_name_ar": "مجلس إدارة الصندوق",
+<<<<<<< HEAD
       "entity_type": "council"
+=======
+      "entity_name_en": null,
+      "entity_type": "council",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-lwzr",
       "entity_slug": "council-mjls-lwzr",
       "entity_name_ar": "مجلس الوزراء",
+<<<<<<< HEAD
       "entity_type": "council"
     },
     {
@@ -1158,18 +1246,47 @@
       "entity_slug": "council-mjls-ldr",
       "entity_name_ar": "مجلس الإدارة",
       "entity_type": "council"
+=======
+      "entity_name_en": null,
+      "entity_type": "council",
+      "parent_entity_id": null,
+      "notes": ""
+    },
+    {
+      "entity_id": "entity-council-mjls-dr",
+      "entity_slug": "council-mjls-dr",
+      "entity_name_ar": "مجلس إدارة",
+      "entity_name_en": null,
+      "entity_type": "council",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-dr-lshrk",
       "entity_slug": "council-mjls-dr-lshrk",
       "entity_name_ar": "مجلس إدارة الشركة",
+<<<<<<< HEAD
       "entity_type": "council"
+=======
+      "entity_name_en": null,
+      "entity_type": "council",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-lwzr-lmwfq",
       "entity_slug": "council-mjls-lwzr-lmwfq",
       "entity_name_ar": "مجلس الوزراء الموافقة",
+<<<<<<< HEAD
       "entity_type": "council"
+=======
+      "entity_name_en": null,
+      "entity_type": "council",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     }
   ],
   "topic_assignments": [
@@ -1177,9 +1294,13 @@
       "assignment_id": "8f7a9d53-0dd3-5952-828c-0c10b3f20626",
       "doc_id": "30927184-ef18-536d-b232-146d44efca5f",
       "topic_id": "topic-investment-law",
+<<<<<<< HEAD
       "topic_slug": "investment-law",
       "topic_name_ar": "قانون الاستثمار",
       "topic_name_en": "Investment Law",
+=======
+      "topic_name_ar": "قانون الاستثمار",
+>>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 0.95,
       "extraction_method": "keyword",
@@ -1195,9 +1316,13 @@
       "assignment_id": "64a503ed-24c1-5d27-bb1c-af308c31559d",
       "doc_id": "30927184-ef18-536d-b232-146d44efca5f",
       "topic_id": "topic-commercial-law",
+<<<<<<< HEAD
       "topic_slug": "commercial-law",
       "topic_name_ar": "القانون التجاري",
       "topic_name_en": "Commercial Law",
+=======
+      "topic_name_ar": "القانون التجاري",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.6,
       "extraction_method": "keyword",
@@ -1213,9 +1338,13 @@
       "assignment_id": "83db51eb-65cb-55a3-b6a4-fce6f559f57c",
       "doc_id": "30927184-ef18-536d-b232-146d44efca5f",
       "topic_id": "topic-agricultural-insurance-law",
+<<<<<<< HEAD
       "topic_slug": "agricultural-insurance-law",
       "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
       "topic_name_en": "Agricultural & Rural Law (incl. Agricultural Mutual Funds)",
+=======
+      "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.45,
       "extraction_method": "keyword",
@@ -1228,9 +1357,13 @@
       "assignment_id": "2691696b-3a9e-5879-9d0c-af2e1f53c6de",
       "doc_id": "30927184-ef18-536d-b232-146d44efca5f",
       "topic_id": "topic-tax-financial-law",
+<<<<<<< HEAD
       "topic_slug": "tax-financial-law",
       "topic_name_ar": "القانون الضريبي والمالي",
       "topic_name_en": "Tax & Financial Law",
+=======
+      "topic_name_ar": "القانون الضريبي والمالي",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -1246,6 +1379,7 @@
       ]
     }
   ],
+<<<<<<< HEAD
   "relationships": [],
   "entity_roles": [
     {
@@ -1329,4 +1463,7 @@
       "topic_level": 1
     }
   ]
+=======
+  "relationships": []
+>>>>>>> origin/khaled
 }

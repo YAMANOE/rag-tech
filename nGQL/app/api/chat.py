@@ -1,12 +1,15 @@
 from __future__ import annotations
 
+import hashlib
+import re
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agent.graph import legal_agent
+from app.core.cache import cache_get_json, cache_set_json
 from app.db.postgres import get_db_session
 from app.db.repository import (
     append_chat_exchange,
@@ -48,17 +51,53 @@ class ChatRequest(BaseModel):
 class ChatResponse(BaseModel):
     reply: str
     sources: list[str]
+    resources: list[dict[str, str]] = Field(default_factory=list)
     session_title: str = ""
 
 
-def _generate_title(message: str) -> str:
-    """Generate a short conversation title from the first user message."""
-    # Use first 6 words of the message, stripped of punctuation
-    import re
-    cleaned = re.sub(r"[؟?!.،,]", " ", message).strip()
-    words = cleaned.split()
-    title = " ".join(words[:6])
-    return title[:80] if title else "محادثة قانونية"
+def _detect_language(text: str) -> str:
+    if re.search(r"[\u0600-\u06FF]", text):
+        return "ar"
+    if re.search(r"[A-Za-z]", text):
+        return "en"
+    return "ar"
+
+
+def _clean_title_text(text: str) -> str:
+    cleaned = " ".join(str(text).strip().split())
+    return cleaned.strip(".,:;!?؟،-—")
+
+
+def _generate_title(first_message: str, first_reply: str) -> str:
+    """Generate a concise session title from first user question and first assistant answer."""
+    lang = _detect_language(first_message)
+    message_clean = _clean_title_text(first_message)
+    reply_clean = _clean_title_text(first_reply)
+
+    if lang == "en":
+        if message_clean:
+            return message_clean[:72]
+        if reply_clean:
+            return reply_clean[:72]
+        return "New conversation"
+
+    if message_clean:
+        return message_clean[:72]
+    if reply_clean:
+        return reply_clean[:72]
+    return "محادثة جديدة"
+
+
+def _normalize_cache_text(value: str) -> str:
+    return " ".join(value.strip().lower().split())
+
+
+def _message_cache_key(message: str, user_id: str) -> str:
+    user_part = _normalize_cache_text(user_id)
+    message_part = _normalize_cache_text(message)
+    payload = f"{user_part}::{message_part}"
+    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    return f"chat:reply:{digest}"
 
 
 async def execute_chat_request(
@@ -155,6 +194,7 @@ async def execute_chat_request(
 
 @router.post("/chat", response_model=ChatResponse)
 async def chat_endpoint(
+    request: Request,
     payload: ChatRequest,
     db: AsyncSession = Depends(get_db_session),
 ) -> ChatResponse:
@@ -164,15 +204,67 @@ async def chat_endpoint(
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="user_id/session_id must be valid UUID") from exc
 
+<<<<<<< HEAD
+=======
+    has_permission = await has_chatbot_query_permission(db, user_id)
+    if not has_permission:
+        await log_audit(
+            db,
+            user_id=user_id,
+            session_id=session_id,
+            outcome="denied",
+            reason="Missing chatbot.query permission",
+        )
+        await db.commit()
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
+
+    authenticated_user_id = str(getattr(request.state, "auth_user_id", "")).strip()
+    if authenticated_user_id and authenticated_user_id != str(user_id):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Token/user mismatch")
+
+>>>>>>> origin/khaled
     try:
         request_history = [
             {"role": str(item.get("role", "user")), "content": str(item.get("content", ""))}
             for item in payload.history
             if isinstance(item, dict)
         ]
+<<<<<<< HEAD
         result = await execute_chat_request(
+=======
+
+        combined_history = db_history + request_history
+        cache_key = _message_cache_key(payload.message, str(user_id))
+        cached = await cache_get_json(cache_key)
+        if cached:
+            agent_result = cached
+        else:
+            agent_result = await legal_agent.run(
+                payload.message,
+                combined_history,
+                str(user_id),
+                str(session_id),
+            )
+            await cache_set_json(
+                cache_key,
+                {
+                    "reply": str(agent_result.get("reply", "")),
+                    "sources": agent_result.get("sources", []),
+                    "resources": agent_result.get("resources", []),
+                },
+            )
+
+        reply = str(agent_result.get("reply", ""))
+        sources_raw = agent_result.get("sources", [])
+        sources = [str(item) for item in sources_raw] if isinstance(sources_raw, list) else []
+        resources_raw = agent_result.get("resources", [])
+        resources = [item for item in resources_raw if isinstance(item, dict)] if isinstance(resources_raw, list) else []
+
+        await append_chat_exchange(
+>>>>>>> origin/khaled
             db,
             user_id=user_id,
+<<<<<<< HEAD
             session_id=session_id,
             message=payload.message,
             request_history=request_history,
@@ -183,6 +275,25 @@ async def chat_endpoint(
             sources=[str(source) for source in result["sources"]],
             session_title=str(result["session_title"]),
         )
+=======
+            user_message=payload.message,
+            ai_reply=reply,
+            sources=sources,
+            resources=resources,
+        )
+
+        # Auto-name the conversation from the first user question + first assistant answer
+        current_title = await get_session_title(db, session_id) or ""
+        if not current_title.strip() or current_title.strip().lower() == "summarize":
+            new_title = _generate_title(payload.message, reply)
+            await update_session_title(db, session_id, new_title)
+            current_title = new_title
+
+        await log_audit(db, user_id=user_id, session_id=session_id, outcome="success")
+        await db.commit()
+
+        return ChatResponse(reply=reply, sources=sources, resources=resources, session_title=current_title)
+>>>>>>> origin/khaled
     except HTTPException:
         await db.rollback()
         raise

@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1973-75",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1973-75_20260316_102716.txt",
+  "cleaned_at": "2026-03-16T10:27:23.360505+00:00",
+  "original_text": "نظام\n\nرقم 75 \n\nلسنة 1973\n\nنظام رسوم الدخول الى المواقع السياحية\n\n75\n\nنظام رسوم الدخول الى المواقع السياحية\n\n1973\n\nالمنشور على الصفحة1294\n\nمن عدد الجريدة الرسمية رقم 2429\n\n بتاريخ 07/01/1973\n\nالمادة 1\n\nيسمى هذا النظام (نظام رسوم الدخول الى المواقع السياحية لسنة 1973) ويعمل به من تاريخ نشره في الجريدة الرسمية.\n\nالمادة 2\n\nتحدد رسوم الدخول الى المواقع السياحية كالاتي:\n\nأ- منتزه دبين القومي:\n\nفلس\n\n500 عن كل باص\n\n250 عن كل سيارة\n\n050 عن كل زائر\n\nب- منطقة سويمة السياحية:\n\nفلس دينار\n\n000 1 عن كل باص\n\n250 - عن كل سيارة\n\n050 - عن كل زائر\n\nالمادة 3\n\nتستوفى الرسوم المذكورة اعلاه بموجب تذاكر خاصة ذات ارقام متسلسلة تطبع وتحفظ وتصرف وفقا للانظمة المالية المرعية.\n\nالمادة 4\n\nتعتبر هذه الرسوم واردات لخزينة الدولة.\n\n1973/6/10\n\nالمادة 5\n\n تعديلات المادة\n \n1\n\nالمادة 5- \n\nيلغى (نظام رسوم حمامات ماعين المعدنية رقم (27) لسنة 1967.",
+  "normalized_text": "نظام\n\nرقم 75 \n\nلسنه 1973\n\nنظام رسوم الدخول الي المواقع السياحيه\n\n75\n\nنظام رسوم الدخول الي المواقع السياحيه\n\n1973\n\nالمنشور علي الصفحة1294\n\nمن عدد الجريده الرسميه رقم 2429\n\n بتاريخ 07/01/1973\n\nالماده 1\n\nيسمي هذا النظام (نظام رسوم الدخول الي المواقع السياحيه لسنه 1973) ويعمل به من تاريخ نشره في الجريده الرسميه.\n\nالماده 2\n\nتحدد رسوم الدخول الي المواقع السياحيه كالاتي:\n\nا- منتزه دبين القومي:\n\nفلس\n\n500 عن كل باص\n\n250 عن كل سياره\n\n050 عن كل زائر\n\nب- منطقه سويمه السياحيه:\n\nفلس دينار\n\n000 1 عن كل باص\n\n250 - عن كل سياره\n\n050 - عن كل زائر\n\nالماده 3\n\nتستوفي الرسوم المذكوره اعلاه بموجب تذاكر خاصه ذات ارقام متسلسله تطبع وتحفظ وتصرف وفقا للانظمه الماليه المرعيه.\n\nالماده 4\n\nتعتبر هذه الرسوم واردات لخزينه الدوله.\n\n1973/6/10\n\nالماده 5\n\n تعديلات الماده\n \n1\n\nالماده 5- \n\nيلغي (نظام رسوم حمامات ماعين المعدنيه رقم (27) لسنه 1967.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 1063,
+      "chars_after": 1063,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 1063,
+      "chars_after": 1063,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 1063,
+      "chars_after": 1063,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 1063,
+      "chars_after": 1063,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 1063,
+      "chars_after": 1063,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 1063,
+      "chars_after": 818,
+      "changes": 245
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 818,
+      "chars_after": 818,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 818,
+      "chars_after": 818,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 818,
+      "chars_after": 818,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 818,
+      "chars_after": 818,
+      "changes": 0
+    }
+  ]
+}

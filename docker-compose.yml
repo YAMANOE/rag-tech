@@ -8,6 +8,7 @@ services:
       DB_HOST: postgres
       DB_PORT: 5432
       NEBULA_HOST: nebula-graphd
+<<<<<<< HEAD
       NEBULA_PORT: 9669
       NEBULA_STORAGED_HOST: nebula-storaged
       NEBULA_STORAGED_PORT: 9779
@@ -23,6 +24,21 @@ services:
         condition: service_started
       nebula-graphd:
         condition: service_started
+=======
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: amqp://guest:guest@rabbitmq:5672//
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      PYTHONUNBUFFERED: "1"
+    command: >
+      sh -lc "uv venv /opt/venv &&
+      uv pip install --python /opt/venv/bin/python -r /app/requirements.txt &&
+      i=0; ok=0; while [ \"$$i\" -lt 60 ]; do
+      /opt/venv/bin/python -c \"import socket; s=socket.socket(); s.settimeout(2); s.connect(('nebula-graphd', 9669)); s.close()\" 2>/dev/null && { ok=1; break; } || true;
+      i=$$((i+1)); sleep 2;
+      done;
+      [ \"$$ok\" -eq 1 ] &&
+      /opt/venv/bin/uvicorn app.main:app --reload --host 0.0.0.0 --port 8001"
+>>>>>>> origin/khaled
     ports:
       - "${BACKEND_PORT:-8001}:8001"
     networks:
@@ -118,9 +134,44 @@ services:
         condition: service_healthy
       nebula-graphd:
         condition: service_started
+      redis:
+        condition: service_started
+      rabbitmq:
+        condition: service_started
     networks:
       - nebula-net
 
+<<<<<<< HEAD
+=======
+  front_end:
+    image: node:20-alpine
+    container_name: regtech-frontend
+    working_dir: /app/front_end
+    env_file:
+      - ./.env
+    environment:
+      DB_HOST: postgres
+      NQGL_CHAT_API_URL: http://nGQL:8001/api/v1/chat
+      NEXT_PUBLIC_API_URL: /api/v1
+      CHOKIDAR_USEPOLLING: "true"
+    command: >
+      sh -lc "
+      if [ ! -x /app/front_end/node_modules/.bin/next ]; then
+        npm ci --no-audit --no-fund;
+      fi &&
+      npm run dev -- --hostname 0.0.0.0 --port 3000"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app
+      - frontend_node_modules:/app/front_end/node_modules
+    depends_on:
+      nGQL:
+        condition: service_started
+    networks:
+      - nebula-net
+
+>>>>>>> origin/khaled
   postgres:
     image: ${POSTGRES_IMAGE:-postgres:16}
     restart: ${POSTGRES_RESTART_POLICY:-unless-stopped}
@@ -193,6 +244,23 @@ services:
       - --heartbeat_interval_secs=2
     ports:
       - "9669:9669"
+    networks:
+      - nebula-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: regtech-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - nebula-net
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: regtech-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
     networks:
       - nebula-net
 

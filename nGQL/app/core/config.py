@@ -28,12 +28,17 @@ class Settings(BaseSettings):
     # ── Application ──────────────────────────────────────────────────────
     app_name: str = Field(default="RegTech nGQL Backend", alias="APP_NAME")
     app_env: str = Field(default="development", alias="APP_ENV")
+<<<<<<< HEAD
     frontend_origin: str = Field(default="http://127.0.0.1:3000", alias="FRONTEND_ORIGIN")
     cors_allowed_origins: str = Field(
         default="http://127.0.0.1:3000,http://localhost:3000",
         alias="CORS_ALLOWED_ORIGINS",
     )
     api_internal_origin: str = Field(default="http://nGQL:8001", alias="API_INTERNAL_ORIGIN")
+=======
+    jwt_secret: str = Field(default="dev-jpip-change-this-secret", alias="JWT_SECRET")
+    jwt_allow_legacy_unsigned_dev: bool = Field(default=False, alias="JWT_ALLOW_LEGACY_UNSIGNED_DEV")
+>>>>>>> origin/khaled
 
     # ── PostgreSQL ───────────────────────────────────────────────────────
     db_host: str = Field(default="127.0.0.1", alias="DB_HOST")
@@ -95,6 +100,7 @@ class Settings(BaseSettings):
     ingestion_embedding_min_interval_seconds: Annotated[float, Field(ge=0.0)] = Field(
         default=5.0, alias="INGESTION_EMBEDDING_MIN_INTERVAL_SECONDS"
     )
+<<<<<<< HEAD
     background_embed_batch_size: Annotated[int, Field(ge=1)] = Field(
         default=8, alias="BACKGROUND_EMBED_BATCH_SIZE"
     )
@@ -136,6 +142,36 @@ class Settings(BaseSettings):
     obligation_pilot_topic_keywords: str = Field(
         default="تجاري,التجارة,الشركات,commercial,companies,business",
         alias="OBLIGATION_PILOT_TOPIC_KEYWORDS",
+=======
+    ingestion_embedding_retry_attempts: Annotated[int, Field(ge=0)] = Field(
+        default=20, alias="INGESTION_EMBEDDING_RETRY_ATTEMPTS"
+    )
+    ingestion_embedding_retry_delay_seconds: Annotated[int, Field(ge=1)] = Field(
+        default=30, alias="INGESTION_EMBEDDING_RETRY_DELAY_SECONDS"
+    )
+    ingestion_require_embeddings: bool = Field(default=True, alias="INGESTION_REQUIRE_EMBEDDINGS")
+    redis_url: str = Field(default="redis://127.0.0.1:6379/0", alias="REDIS_URL")
+    chat_cache_ttl_seconds: Annotated[int, Field(ge=0)] = Field(default=900, alias="CHAT_CACHE_TTL_SECONDS")
+    celery_broker_url: str = Field(default="amqp://guest:guest@127.0.0.1:5672//", alias="CELERY_BROKER_URL")
+    celery_result_backend: str = Field(default="redis://127.0.0.1:6379/1", alias="CELERY_RESULT_BACKEND")
+    sensitive_doc_keywords: str = Field(
+        default="سري,سريه,سريّة,sensitive,classified",
+        alias="SENSITIVE_DOC_KEYWORDS",
+    )
+    draft_doc_keywords: str = Field(
+        default="مسودة,مسوّدة,draft,مشروع",
+        alias="DRAFT_DOC_KEYWORDS",
+    )
+    embedding_model_candidates: str = Field(
+        default="models/gemini-embedding-001,gemini-embedding-001,models/text-embedding-004,text-embedding-004",
+        alias="EMBEDDING_MODEL_CANDIDATES",
+    )
+    search_semantic_weight: Annotated[float, Field(ge=0.0)] = Field(
+        default=0.8, alias="SEARCH_SEMANTIC_WEIGHT"
+    )
+    search_keyword_weight: Annotated[float, Field(ge=0.0)] = Field(
+        default=0.2, alias="SEARCH_KEYWORD_WEIGHT"
+>>>>>>> origin/khaled
     )
 
     # ── Validators ───────────────────────────────────────────────────────
@@ -144,6 +180,11 @@ class Settings(BaseSettings):
     def _strip_model_name(cls, v: str) -> str:
         """Remove stray whitespace / quotes from the model name."""
         return str(v).strip().strip('"').strip("'")
+
+    @field_validator("embedding_model_candidates", mode="before")
+    @classmethod
+    def _strip_embedding_candidates(cls, v: str) -> str:
+        return str(v).strip()
 
     # ── Derived properties ───────────────────────────────────────────────
     @property
@@ -154,6 +195,7 @@ class Settings(BaseSettings):
         )
 
     @property
+<<<<<<< HEAD
     def postgres_sync_dsn(self) -> str:
         return (
             f"postgresql://{self.db_user}:{self.db_password}"
@@ -175,6 +217,24 @@ class Settings(BaseSettings):
             for item in self.gemini_embedding_model_candidates.split(",")
             if item.strip()
         ]
+=======
+    def embedding_models(self) -> list[str]:
+        models: list[str] = []
+        for item in self.embedding_model_candidates.split(","):
+            name = item.strip()
+            if not name or name in models:
+                continue
+            models.append(name)
+        return models
+
+    @property
+    def sensitive_keywords(self) -> list[str]:
+        return [item.strip().lower() for item in self.sensitive_doc_keywords.split(",") if item.strip()]
+
+    @property
+    def draft_keywords(self) -> list[str]:
+        return [item.strip().lower() for item in self.draft_doc_keywords.split(",") if item.strip()]
+>>>>>>> origin/khaled
 
 
 settings = Settings()

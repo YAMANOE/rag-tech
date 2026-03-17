@@ -13,16 +13,16 @@
   "status_normalized": "active",
   "source_status_text": "نافذ",
   "legal_basis_text": null,
-  "primary_topic": null,
-  "primary_topic_ar": null,
-  "primary_topic_confidence": null,
-  "entity_count": 16,
-  "section_count": 65,
+  "primary_topic": "topic-criminal-law",
+  "primary_topic_ar": "القانون الجنائي والعقوبات",
+  "primary_topic_confidence": 0.8,
+  "entity_count": 12,
+  "section_count": 90,
   "article_count": 40,
   "relationship_count": 0,
   "has_legal_basis": false,
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3349&LegislationType=2&isMod=false",
   "json_path": "docs/law-2016-23.json",
   "summary_path": "summaries/law-2016-23_summary.json",
-  "structured_at": "2026-03-14T18:00:00.388498+00:00"
+  "structured_at": "2026-03-16T09:35:37.765252+00:00"
 }

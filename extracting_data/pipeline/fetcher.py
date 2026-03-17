@@ -305,16 +305,34 @@ class LOBFetcher:
     def already_fetched(self, doc_slug: str) -> bool:
         """Return True if doc_slug has at least one successful fetch in registry."""
         for row in self.load_registry():
-            if row.get("doc_slug") == doc_slug and row.get("html_file_path"):
+            if row.get("doc_slug") != doc_slug:
+                continue
+
+            html_path = str(row.get("html_file_path") or "").strip()
+            text_path = str(row.get("text_file_path") or "").strip()
+
+            html_exists = bool(html_path) and Path(html_path).exists()
+            text_exists = bool(text_path) and Path(text_path).exists()
+
+            if html_exists or text_exists:
                 return True
         return False
 
     def latest_fetch(self, doc_slug: str) -> Optional[dict]:
         """Return the most recent successful registry row for a doc_slug."""
-        rows = [
-            r for r in self.load_registry()
-            if r.get("doc_slug") == doc_slug and r.get("html_file_path")
-        ]
+        rows = []
+        for row in self.load_registry():
+            if row.get("doc_slug") != doc_slug:
+                continue
+
+            html_path = str(row.get("html_file_path") or "").strip()
+            text_path = str(row.get("text_file_path") or "").strip()
+            html_exists = bool(html_path) and Path(html_path).exists()
+            text_exists = bool(text_path) and Path(text_path).exists()
+
+            if html_exists or text_exists:
+                rows.append(row)
+
         return sorted(rows, key=lambda r: r.get("fetch_timestamp", ""))[-1] if rows else None
 
     # ── LOB search page scraping ──────────────────────────────────────────────

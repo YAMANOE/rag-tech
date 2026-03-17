@@ -1,6 +1,10 @@
 {
   "doc_slug": "legislation-3452",
+<<<<<<< HEAD
   "structured_at": "2026-03-16T21:13:35.244602+00:00",
+=======
+  "structured_at": "2026-03-17T07:28:05.855150+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "3e9cfab8-67a9-56d7-97a6-588b432fbbc8",
     "doc_slug": "legislation-3452",
@@ -23,10 +27,17 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "",
+<<<<<<< HEAD
     "fetch_date": "2026-03-16T21:13:35.227130+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/html/legislation-3452_20260312_071928.html",
     "clean_json_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/clean/legislation-3452_clean.json",
+=======
+    "fetch_date": "2026-03-17T07:28:05.846479+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/html/legislation-3452_20260312_071928.html",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/legislation-3452_clean.json",
+>>>>>>> origin/khaled
     "needs_review": false,
     "has_attachment": false,
     "notes": ""

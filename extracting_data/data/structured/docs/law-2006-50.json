@@ -1,6 +1,10 @@
 {
   "doc_slug": "law-2006-50",
+<<<<<<< HEAD
   "structured_at": "2026-03-15T07:16:37.601123+00:00",
+=======
+  "structured_at": "2026-03-16T09:39:27.599048+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "5bfff9fc-2a4b-5469-b676-9fc40759d0ab",
     "doc_slug": "law-2006-50",
@@ -23,6 +27,7 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1285&LegislationType=2&isMod=false",
+<<<<<<< HEAD
     "fetch_date": "2026-03-14T18:04:32.289153+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-2006-50_20260314_180422.txt",
@@ -33,6 +38,15 @@
     "primary_topic": "topic-international-agreements-law",
     "primary_topic_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
     "primary_topic_confidence": 1.0
+=======
+    "fetch_date": "2026-03-16T09:39:27.588088+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-2006-50_20260316_093918.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/law-2006-50_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+>>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -63,9 +77,15 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
+<<<<<<< HEAD
       "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون التصديق على اتفاقية حقوق الطفل رقم 50 لسنة 2006\n50\nقانون التصديق على اتفاقية حقوق الطفل\n2006\nالمنشور على الصفحة3991 من عدد الجريدة الرسمية رقم 4787 بتاريخ 10/16/2006",
       "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون التصديق علي اتفاقيه حقوق الطفل رقم 50 لسنه 2006\n50\nقانون التصديق علي اتفاقيه حقوق الطفل\n2006\nالمنشور علي الصفحة3991 من عدد الجريده الرسميه رقم 4787 بتاريخ 10/16/2006",
       "word_count": 36,
+=======
+      "original_text": "قانون\nرقم 50 \nلسنة 2006\nقانون التصديق على اتفاقية حقوق الطفل\n50\nقانون التصديق على اتفاقية حقوق الطفل\n2006\nالمنشور على الصفحة3991\nمن عدد الجريدة الرسمية رقم 4787\n بتاريخ 10/16/2006",
+      "normalized_text": "قانون\nرقم 50 \nلسنه 2006\nقانون التصديق علي اتفاقيه حقوق الطفل\n50\nقانون التصديق علي اتفاقيه حقوق الطفل\n2006\nالمنشور علي الصفحة3991\nمن عدد الجريده الرسميه رقم 4787\n بتاريخ 10/16/2006",
+      "word_count": 30,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -111,8 +131,13 @@
       "section_label": "المادة 2",
       "parent_section_id": null,
       "display_order": 3,
+<<<<<<< HEAD
       "original_text": "المادة 2\nتعتبر اتفافية حقوق الطفل الملحقة بهذا القانون صحيحة ونافذة بالنسبة لجميع الغايات المتوخاة منها حسب الصيغة الاصلية\nالمعتمدة باللغة العربية المودعة لدى الامين العام للامم المتحدة في مقر الامم المتحدة في نيويورك وعلى ان يعتبر الاعلان\nالمرفق بوثائق التصديق جزءا لا يتجزأ من هذا القانون.",
       "normalized_text": "الماده 2\nتعتبر اتفافيه حقوق الطفل الملحقه بهذا القانون صحيحه ونافذه بالنسبه لجميع الغايات المتوخاه منها حسب الصيغه الاصليه\nالمعتمده باللغه العربيه المودعه لدي الامين العام للامم المتحده في مقر الامم المتحده في نيويورك وعلي ان يعتبر الاعلان\nالمرفق بوثائق التصديق جزءا لا يتجزا من هذا القانون.",
+=======
+      "original_text": "المادة 2\nتعتبر اتفافية حقوق الطفل الملحقة بهذا القانون صحيحة ونافذة بالنسبة لجميع الغايات المتوخاة منها حسب الصيغة الاصلية\n\nالمعتمدة باللغة العربية المودعة لدى الامين العام للامم المتحدة في مقر الامم المتحدة في نيويورك وعلى ان يعتبر الاعلان\n\nالمرفق بوثائق التصديق جزءا لا يتجزأ من هذا القانون.",
+      "normalized_text": "الماده 2\nتعتبر اتفافيه حقوق الطفل الملحقه بهذا القانون صحيحه ونافذه بالنسبه لجميع الغايات المتوخاه منها حسب الصيغه الاصليه\n\nالمعتمده باللغه العربيه المودعه لدي الامين العام للامم المتحده في مقر الامم المتحده في نيويورك وعلي ان يعتبر الاعلان\n\nالمرفق بوثائق التصديق جزءا لا يتجزا من هذا القانون.",
+>>>>>>> origin/khaled
       "word_count": 47,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -135,8 +160,13 @@
       "section_label": "المادة 3",
       "parent_section_id": null,
       "display_order": 4,
+<<<<<<< HEAD
       "original_text": "المادة 3\nتعتبر صحيحة ونافذة بالنسبة لجميع الغايات المتوخاة منها وجزءا لا يتجزأ من هذا القانون ، التحفظات التي ابدتها\nالمملكة الاردنية الهاشمية على المادة (14) المتعلقة بحق حرية الفكر والوجدان والدين وعلى المادتين (20) و (21) المتعلقتين\nبنظام التبني والرعاية البديلة للطفل المحروم بصفة دائمة او مؤقتة من بيئته العائلية .",
       "normalized_text": "الماده 3\nتعتبر صحيحه ونافذه بالنسبه لجميع الغايات المتوخاه منها وجزءا لا يتجزا من هذا القانون ، التحفظات التي ابدتها\nالمملكه الاردنيه الهاشميه علي الماده (14) المتعلقه بحق حريه الفكر والوجدان والدين وعلي المادتين (20) و (21) المتعلقتين\nبنظام التبني والرعايه البديله للطفل المحروم بصفه دائمه او مؤقته من بيئته العائليه .",
+=======
+      "original_text": "المادة 3\nتعتبر صحيحة ونافذة بالنسبة لجميع الغايات المتوخاة منها وجزءا لا يتجزأ من هذا القانون ، التحفظات التي ابدتها\n\nالمملكة الاردنية الهاشمية على المادة (14) المتعلقة بحق حرية الفكر والوجدان والدين وعلى المادتين (20) و (21) المتعلقتين\n\nبنظام التبني والرعاية البديلة للطفل المحروم بصفة دائمة او مؤقتة من بيئته العائلية .",
+      "normalized_text": "الماده 3\nتعتبر صحيحه ونافذه بالنسبه لجميع الغايات المتوخاه منها وجزءا لا يتجزا من هذا القانون ، التحفظات التي ابدتها\n\nالمملكه الاردنيه الهاشميه علي الماده (14) المتعلقه بحق حريه الفكر والوجدان والدين وعلي المادتين (20) و (21) المتعلقتين\n\nبنظام التبني والرعايه البديله للطفل المحروم بصفه دائمه او مؤقته من بيئته العائليه .",
+>>>>>>> origin/khaled
       "word_count": 52,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -180,9 +210,13 @@
       "assignment_id": "d54c8af4-5627-5a9c-bfa4-4f095aba92c3",
       "doc_id": "5bfff9fc-2a4b-5469-b676-9fc40759d0ab",
       "topic_id": "topic-international-agreements-law",
+<<<<<<< HEAD
       "topic_slug": "international-agreements-law",
       "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
       "topic_name_en": "International Agreements & Loan Ratification Law",
+=======
+      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
+>>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -198,9 +232,13 @@
       "assignment_id": "c497103b-a1f9-518a-9c1c-1a529fd4148a",
       "doc_id": "5bfff9fc-2a4b-5469-b676-9fc40759d0ab",
       "topic_id": "topic-criminal-law",
+<<<<<<< HEAD
       "topic_slug": "criminal-law",
       "topic_name_ar": "القانون الجنائي والعقوبات",
       "topic_name_en": "Criminal & Penal Law",
+=======
+      "topic_name_ar": "القانون الجنائي والعقوبات",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -209,6 +247,7 @@
       ]
     }
   ],
+<<<<<<< HEAD
   "relationships": [],
   "entity_roles": [],
   "topics": [
@@ -229,4 +268,7 @@
       "topic_level": 1
     }
   ]
+=======
+  "relationships": []
+>>>>>>> origin/khaled
 }

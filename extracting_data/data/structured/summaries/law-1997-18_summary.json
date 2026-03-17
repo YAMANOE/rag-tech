@@ -12,17 +12,17 @@
   "status": "active",
   "status_normalized": "active",
   "source_status_text": "نافذ",
-  "legal_basis_text": null,
+  "legal_basis_text": "بموجب أحكام هذا القانون مؤسسة رسمية تسمى  ( المؤسسة التعاونية الأردنية ) تتمتع بشخصية اعتبارية ذات استقلال",
   "primary_topic": "topic-civil-law",
   "primary_topic_ar": "القانون المدني",
-  "primary_topic_confidence": 0.4,
-  "entity_count": 8,
-  "section_count": 47,
+  "primary_topic_confidence": 1.0,
+  "entity_count": 3,
+  "section_count": 69,
   "article_count": 40,
   "relationship_count": 0,
-  "has_legal_basis": false,
+  "has_legal_basis": true,
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=258&LegislationType=2&isMod=false",
   "json_path": "docs/law-1997-18.json",
   "summary_path": "summaries/law-1997-18_summary.json",
-  "structured_at": "2026-03-14T18:08:48.308908+00:00"
+  "structured_at": "2026-03-16T09:42:39.420982+00:00"
 }

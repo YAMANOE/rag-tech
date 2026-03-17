@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-2021-2",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-2021-2_20260316_095954.txt",
+  "cleaned_at": "2026-03-16T10:00:00.573792+00:00",
+  "original_text": "نظام\n\nرقم 2 \n\nلسنة 2021\n\nنظام إلغاء نظام التنظيم الإداري للمركز الثقافي الملكي\n\n2\n\nنظام إلغاء نظام التنظيم الإداري للمركز الثقافي الملكي\n\n2021\n\n صادر بمقتضى المادة (120) من الدستور\n \n\nالمنشور على الصفحة9\n\nمن عدد الجريدة الرسمية رقم 5689\n\n بتاريخ 01/17/2021\n\nالمادة 1\n\nيسمى هذا النظام (نظام إلغاء نظام التنظيم الإداري للمركز الثقافي الملكي لسنة 2021) ويعمل به من تاريخ نشره في الجريدة الرسمية.\n\nالمادة 2\n\nيلغى نظام التنظيم الإداري للمركز الثقافي الملكي رقم (16) لسنة 2003 على أن يستمر العمل بالتعليمات والقرارات الصادرة بمقتضاه الى أن تلغى أو تعدل او يستبدل غيرها بها.\n\nالمادة 3\n\nينقل الموظفون والمستخدمون العاملون في المركز الثقافي الملكي إلى وزارة الثقافة وتوفق أوضاعهم وفقا لأحكام نظام الخدمة المدنية.",
+  "normalized_text": "نظام\n\nرقم 2 \n\nلسنه 2021\n\nنظام الغاء نظام التنظيم الاداري للمركز الثقافي الملكي\n\n2\n\nنظام الغاء نظام التنظيم الاداري للمركز الثقافي الملكي\n\n2021\n\n صادر بمقتضي الماده (120) من الدستور\n \n\nالمنشور علي الصفحة9\n\nمن عدد الجريده الرسميه رقم 5689\n\n بتاريخ 01/17/2021\n\nالماده 1\n\nيسمي هذا النظام (نظام الغاء نظام التنظيم الاداري للمركز الثقافي الملكي لسنه 2021) ويعمل به من تاريخ نشره في الجريده الرسميه.\n\nالماده 2\n\nيلغي نظام التنظيم الاداري للمركز الثقافي الملكي رقم (16) لسنه 2003 علي ان يستمر العمل بالتعليمات والقرارات الصادره بمقتضاه الي ان تلغي او تعدل او يستبدل غيرها بها.\n\nالماده 3\n\nينقل الموظفون والمستخدمون العاملون في المركز الثقافي الملكي الي وزاره الثقافه وتوفق اوضاعهم وفقا لاحكام نظام الخدمه المدنيه.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 791,
+      "chars_after": 791,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 791,
+      "chars_after": 791,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 791,
+      "chars_after": 784,
+      "changes": 7
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 784,
+      "chars_after": 784,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 784,
+      "chars_after": 784,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 784,
+      "chars_after": 703,
+      "changes": 81
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 703,
+      "chars_after": 703,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 703,
+      "chars_after": 703,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 703,
+      "chars_after": 703,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 703,
+      "chars_after": 703,
+      "changes": 0
+    }
+  ]
+}

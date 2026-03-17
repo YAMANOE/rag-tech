@@ -12,17 +12,17 @@
   "status": "active",
   "status_normalized": "active",
   "source_status_text": "نافذ",
-  "legal_basis_text": "وفقا لأحكام المادة (3/ أ) من هذا القانون.",
+  "legal_basis_text": "بموجب القانون رقم ( 4 ) لسنة 1974 بنكا بالمعنى المقصود",
   "primary_topic": "topic-banking-financial-services",
   "primary_topic_ar": "القانون المصرفي والخدمات المالية",
-  "primary_topic_confidence": 0.45,
-  "entity_count": 5,
-  "section_count": 8,
+  "primary_topic_confidence": 1.0,
+  "entity_count": 3,
+  "section_count": 11,
   "article_count": 5,
-  "relationship_count": 1,
+  "relationship_count": 2,
   "has_legal_basis": true,
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1072&LegislationType=2&isMod=false",
   "json_path": "docs/law-1997-16.json",
   "summary_path": "summaries/law-1997-16_summary.json",
-  "structured_at": "2026-03-14T18:08:17.045846+00:00"
+  "structured_at": "2026-03-16T09:42:18.390045+00:00"
 }

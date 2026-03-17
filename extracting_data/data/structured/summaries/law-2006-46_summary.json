@@ -13,16 +13,16 @@
   "status_normalized": "active",
   "source_status_text": "نافذ",
   "legal_basis_text": "بمقتضى احكام هذا القانون.",
-  "primary_topic": null,
-  "primary_topic_ar": null,
-  "primary_topic_confidence": null,
-  "entity_count": 7,
-  "section_count": 36,
+  "primary_topic": "topic-transport-law",
+  "primary_topic_ar": "قانون النقل والمواصلات",
+  "primary_topic_confidence": 1.0,
+  "entity_count": 4,
+  "section_count": 102,
   "article_count": 29,
   "relationship_count": 0,
   "has_legal_basis": true,
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=2918&LegislationType=2&isMod=false",
   "json_path": "docs/law-2006-46.json",
   "summary_path": "summaries/law-2006-46_summary.json",
-  "structured_at": "2026-03-14T18:03:46.773688+00:00"
+  "structured_at": "2026-03-16T09:38:53.743623+00:00"
 }

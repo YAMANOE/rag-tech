@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1929-810",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1929-810_20260316_104623.txt",
+  "cleaned_at": "2026-03-16T10:46:30.847967+00:00",
+  "original_text": "نظام\n\nرقم 810 \n\nلسنة 1929\n\nنسخة نظام في اصول المحاكم (المحاكم الشرعية ) صدر بموافقة سمو الامير المعظم محكمة معان الشرعية\n\n810\n\nنسخة نظام في اصول المحاكم (المحاكم الشرعية ) صدر بموافقة سمو الامير المعظم محكمة معان الشرعية\n\n1929\n\nالمنشور على الصفحة3\n\nالمادة 1\n\nتشمل صلاحية قاضي معان الشرعي مقاطعة العقبة",
+  "normalized_text": "نظام\n\nرقم 810 \n\nلسنه 1929\n\nنسخه نظام في اصول المحاكم (المحاكم الشرعيه ) صدر بموافقه سمو الامير المعظم محكمه معان الشرعيه\n\n810\n\nنسخه نظام في اصول المحاكم (المحاكم الشرعيه ) صدر بموافقه سمو الامير المعظم محكمه معان الشرعيه\n\n1929\n\nالمنشور علي الصفحة3\n\nالماده 1\n\nتشمل صلاحيه قاضي معان الشرعي مقاطعه العقبه",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 306,
+      "chars_after": 306,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 306,
+      "chars_after": 306,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 306,
+      "chars_after": 306,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 306,
+      "chars_after": 306,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 306,
+      "chars_after": 306,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 306,
+      "chars_after": 301,
+      "changes": 5
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 301,
+      "chars_after": 301,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 301,
+      "chars_after": 301,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 301,
+      "chars_after": 301,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 301,
+      "chars_after": 301,
+      "changes": 0
+    }
+  ]
+}

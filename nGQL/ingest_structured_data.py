@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 from pathlib import Path
 
 from app.nebula.ingest import StructuredGraphIngestor
 from app.nebula.schema_init import init_nebula_schema
 
 
-if __name__ == "__main__":
+async def _amain() -> None:
     parser = argparse.ArgumentParser(description="Ingest extracting_data structured JSON into NebulaGraph")
     parser.add_argument(
         "--structured-dir",
@@ -28,11 +29,15 @@ if __name__ == "__main__":
     default_structured_dir = root / "extracting_data" / "data" / "structured"
     target_path = Path(args.structured_dir).resolve() if args.structured_dir else default_structured_dir
 
-    init_nebula_schema()
+    await asyncio.to_thread(init_nebula_schema)
 
     ingestor = StructuredGraphIngestor()
     max_documents = args.max_documents if args.max_documents and args.max_documents > 0 else None
-    result = ingestor.ingest_directory(str(target_path), max_documents=max_documents)
+    result = await asyncio.to_thread(
+        ingestor.ingest_directory,
+        str(target_path),
+        max_documents,
+    )
 
     print("Nebula ingestion completed.")
     print(
@@ -43,3 +48,7 @@ if __name__ == "__main__":
         }
     )
     print(result)
+
+
+if __name__ == "__main__":
+    asyncio.run(_amain())

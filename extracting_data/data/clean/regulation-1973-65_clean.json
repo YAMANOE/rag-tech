@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1973-65",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1973-65_20260316_102642.txt",
+  "cleaned_at": "2026-03-16T10:26:49.614698+00:00",
+  "original_text": "نظام\n\nرقم 65 \n\nلسنة 1973\n\nنظام علاوة مستشار شؤون الصحة العامة والاطباء في وزارة الداخلية للشؤون البلدية والقروية /صادر بالاستناد الى المادة (120) من الدستور\n\n65\n\nنظام علاوة مستشار شؤون الصحة العامة والاطباء في وزارة الداخلية للشؤون البلدية والقروية /صادر بالاستناد الى المادة (120) من الدستور\n\n1973\n\nالمنشور على الصفحة1161\n\nمن عدد الجريدة الرسمية رقم 2426\n\n بتاريخ 06/16/1973\n\nالمادة 1\n\nالمادة 1- يسمى هذا النظام (نظام علاوة مستشار شؤون الصحة العامة والاطباء في وزارة الداخلية للشؤون البلدية والقروية\n\nلسنة 1973) ويعمل به من تاريخ نشره في الجريدة الرسمية.\n\nالمادة 2\n\nالمادة 2- يمنح مستشار شؤون الصحة العامة والاطباء في وزارة الداخلية للشؤون البلدية والقروية العلاوات الممنوحة لاطباء\n\nوزارة الصحة بمقتضى النظام رقم (36) لسنة 1972 وتعديلاته واي نظام اخر يحل محله.\n\n1973/5/16",
+  "normalized_text": "نظام\n\nرقم 65 \n\nلسنه 1973\n\nنظام علاوه مستشار شؤون الصحه العامه والاطباء في وزاره الداخليه للشؤون البلديه والقرويه /صادر بالاستناد الي الماده (120) من الدستور\n\n65\n\nنظام علاوه مستشار شؤون الصحه العامه والاطباء في وزاره الداخليه للشؤون البلديه والقرويه /صادر بالاستناد الي الماده (120) من الدستور\n\n1973\n\nالمنشور علي الصفحة1161\n\nمن عدد الجريده الرسميه رقم 2426\n\n بتاريخ 06/16/1973\n\nالماده 1\n\nالماده 1- يسمي هذا النظام (نظام علاوه مستشار شؤون الصحه العامه والاطباء في وزاره الداخليه للشؤون البلديه والقرويه\n\nلسنه 1973) ويعمل به من تاريخ نشره في الجريده الرسميه.\n\nالماده 2\n\nالماده 2- يمنح مستشار شؤون الصحه العامه والاطباء في وزاره الداخليه للشؤون البلديه والقرويه العلاوات الممنوحه لاطباء\n\nوزاره الصحه بمقتضي النظام رقم (36) لسنه 1972 وتعديلاته واي نظام اخر يحل محله.\n\n1973/5/16",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 779,
+      "chars_after": 779,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 779,
+      "chars_after": 779,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 779,
+      "chars_after": 779,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 779,
+      "chars_after": 779,
+      "changes": 0
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 779,
+      "chars_after": 779,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 779,
+      "chars_after": 772,
+      "changes": 7
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 772,
+      "chars_after": 772,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 772,
+      "chars_after": 772,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 772,
+      "chars_after": 772,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 772,
+      "chars_after": 772,
+      "changes": 0
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1957-839",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1957-839_20260316_103619.txt",
+  "cleaned_at": "2026-03-16T10:36:26.879237+00:00",
+  "original_text": "نظام\n\nرقم 839 \n\nلسنة 1957\n\nنظام النقل على الطرق صادر بمقتضى المادة (23) من قانون النقل على الطرق الفلسطيني والارادة الملكية السامية المنشورة في العدد 1032 من الجريدة الرسمية\n\n839\n\nنظام النقل على الطرق صادر بمقتضى المادة (23) من قانون النقل على الطرق الفلسطيني والارادة الملكية السامية المنشورة في العدد 1032 من الجريدة الرسمية\n\n1957\n\nالمنشور على الصفحة87\n\nمن عدد الجريدة الرسمية رقم 520\n\n بتاريخ 04/01/1936\n\nالمادة 1\n\nلا يسمح باعطاء رخصة للسيارات العامة (للركاب والنقل) الا بعد ان تشطب سيارة (قديمة) ورقمها بدلا منها.\n\nالمادة 2\n\nتحدد اجور النقل للتركات بعشرة فلوس للطن الواحد عن الكيلومتر الواحد على الطريق الترابية وبثمانية فلوس على الطريق\n\nالمزفته.\n\nالمادة 3\n\nيعمل بهذا النظام اعتبارا من 1957/1/1 على ان لايؤثر على الشرط الوارد في المادة (5) من نظام النقل على الطرق رقم\n\n(2) لسنه 1955 المنشور في العدد 1249 من الجريدة الرسمية.",
+  "normalized_text": "نظام\n\nرقم 839 \n\nلسنه 1957\n\nنظام النقل علي الطرق صادر بمقتضي الماده (23) من قانون النقل علي الطرق الفلسطيني والاراده الملكيه الساميه المنشوره في العدد 1032 من الجريده الرسميه\n\n839\n\nنظام النقل علي الطرق صادر بمقتضي الماده (23) من قانون النقل علي الطرق الفلسطيني والاراده الملكيه الساميه المنشوره في العدد 1032 من الجريده الرسميه\n\n1957\n\nالمنشور علي الصفحة87\n\nمن عدد الجريده الرسميه رقم 520\n\n بتاريخ 04/01/1936\n\nالماده 1\n\nلا يسمح باعطاء رخصه للسيارات العامه (للركاب والنقل) الا بعد ان تشطب سياره (قديمه) ورقمها بدلا منها.\n\nالماده 2\n\nتحدد اجور النقل للتركات بعشره فلوس للطن الواحد عن الكيلومتر الواحد علي الطريق الترابيه وبثمانيه فلوس علي الطريق\n\nالمزفته.\n\nالماده 3\n\nيعمل بهذا النظام اعتبارا من 1957/1/1 علي ان لايؤثر علي الشرط الوارد في الماده (5) من نظام النقل علي الطرق رقم\n\n(2) لسنه 1955 المنشور في العدد 1249 من الجريده الرسميه.",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 836,
+      "chars_after": 836,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 836,
+      "chars_after": 836,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 836,
+      "chars_after": 836,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 836,
+      "chars_after": 835,
+      "changes": 1
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 835,
+      "chars_after": 835,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 835,
+      "chars_after": 828,
+      "changes": 7
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 828,
+      "chars_after": 828,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 828,
+      "chars_after": 828,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 828,
+      "chars_after": 828,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 828,
+      "chars_after": 828,
+      "changes": 0
+    }
+  ]
+}

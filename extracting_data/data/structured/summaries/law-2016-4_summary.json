@@ -13,10 +13,10 @@
   "status_normalized": "active",
   "source_status_text": "نافذ",
   "legal_basis_text": null,
-  "primary_topic": null,
-  "primary_topic_ar": null,
-  "primary_topic_confidence": null,
-  "entity_count": 11,
+  "primary_topic": "topic-tax-financial-law",
+  "primary_topic_ar": "القانون الضريبي والمالي",
+  "primary_topic_confidence": 0.9,
+  "entity_count": 7,
   "section_count": 30,
   "article_count": 26,
   "relationship_count": 0,
@@ -24,5 +24,5 @@
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3302&LegislationType=2&isMod=false",
   "json_path": "docs/law-2016-4.json",
   "summary_path": "summaries/law-2016-4_summary.json",
-  "structured_at": "2026-03-14T17:59:01.978383+00:00"
+  "structured_at": "2026-03-16T09:34:44.119297+00:00"
 }

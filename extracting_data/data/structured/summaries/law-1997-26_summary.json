@@ -13,9 +13,9 @@
   "status_normalized": "active",
   "source_status_text": "نافذ",
   "legal_basis_text": null,
-  "primary_topic": null,
-  "primary_topic_ar": null,
-  "primary_topic_confidence": null,
+  "primary_topic": "topic-tax-financial-law",
+  "primary_topic_ar": "القانون الضريبي والمالي",
+  "primary_topic_confidence": 1.0,
   "entity_count": 0,
   "section_count": 5,
   "article_count": 4,
@@ -24,5 +24,5 @@
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1091&LegislationType=2&isMod=false",
   "json_path": "docs/law-1997-26.json",
   "summary_path": "summaries/law-1997-26_summary.json",
-  "structured_at": "2026-03-14T18:09:58.710578+00:00"
+  "structured_at": "2026-03-16T09:43:22.098344+00:00"
 }

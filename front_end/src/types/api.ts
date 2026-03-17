@@ -101,6 +101,8 @@ export interface ReferenceDoc {
   titleEn:  string;
   excerpt:  string;
   url?:     string;
+  docSlug?: string;
+  sectionLabel?: string;
 }
 
 // ── Admin – Users ─────────────────────────────────────────────────────────────

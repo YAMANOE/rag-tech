@@ -1427,9 +1427,9 @@ From batch run 2026-03-14 + post-processing improvements applied 2026-03-15.
 ### Bug 9: sections.csv row count misleading
 **Location:** `pipeline/exporter.py`  
 **Symptom:** `wc -l sections.csv` returns far more lines than actual section rows. Multi-line Arabic text in `original_text` and `normalized_text` fields contains embedded newlines that are valid inside CSV quoted strings.  
-**Actual row count:** 8,512 rows (confirmed via pandas). Note: count increased from ~5,839 to 8,512 after the paragraph splitting fix (see Post-Processing Improvements below).  
-**Status:** Not a bug per se — the CSV is valid and readable by pandas and csv.reader. Just don't count rows with shell line-count tools.  
-**Fix:** Use `python -c "import pandas as pd; print(len(pd.read_csv(..., sep='|')))"` to count actual rows.
+**Actual row count:** 8,512 rows (confirmed via polars). Note: count increased from ~5,839 to 8,512 after the paragraph splitting fix (see Post-Processing Improvements below).  
+**Status:** Not a bug per se — the CSV is valid and readable by polars and csv.reader. Just don't count rows with shell line-count tools.  
+**Fix:** Use `python -c "import polars as pl; print(pl.read_csv('path/to/file.csv', separator='|').height)"` to count actual rows.
 
 ### Bug 10: section_id type-abbreviation collision risk
 **Location:** `utils/id_generator.py`, `section_id()`  

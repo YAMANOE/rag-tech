@@ -13,16 +13,16 @@
   "status_normalized": "active",
   "source_status_text": "نافذ",
   "legal_basis_text": "بمقتضى هذا القانون.",
-  "primary_topic": null,
-  "primary_topic_ar": null,
-  "primary_topic_confidence": null,
-  "entity_count": 22,
-  "section_count": 33,
+  "primary_topic": "topic-constitutional-administrative-law",
+  "primary_topic_ar": "القانون الدستوري والإداري",
+  "primary_topic_confidence": 0.9,
+  "entity_count": 12,
+  "section_count": 56,
   "article_count": 26,
   "relationship_count": 1,
   "has_legal_basis": true,
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=2694&LegislationType=2&isMod=false",
   "json_path": "docs/law-1987-7.json",
   "summary_path": "summaries/law-1987-7_summary.json",
-  "structured_at": "2026-03-14T18:12:36.374570+00:00"
+  "structured_at": "2026-03-16T09:46:09.522960+00:00"
 }

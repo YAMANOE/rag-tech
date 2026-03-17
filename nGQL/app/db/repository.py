@@ -1,7 +1,11 @@
 from __future__ import annotations
 
+<<<<<<< HEAD
 from datetime import UTC, datetime, timedelta
 from typing import Any
+=======
+from datetime import datetime, timedelta, timezone
+>>>>>>> origin/khaled
 from uuid import UUID, uuid4
 
 from sqlalchemy import and_, select, text
@@ -33,6 +37,7 @@ async def has_permission(session: AsyncSession, user_id: str, *permission_codes:
     return result.scalar_one_or_none() is not None
 
 
+<<<<<<< HEAD
 async def has_chatbot_query_permission(session: AsyncSession, user_id: str) -> bool:
     return await has_permission(session, user_id, "assistant.query", "chatbot.query")
 
@@ -42,6 +47,29 @@ async def ensure_chat_partition(session: AsyncSession, timestamp: datetime | Non
         text("SELECT authz.ensure_chat_partition_for(:target_ts)"),
         {"target_ts": timestamp or datetime.now(UTC)},
     )
+=======
+async def has_permission(session: AsyncSession, user_id: str, permission_code: str) -> bool:
+    permission_stmt = (
+        select(Permission.permission_id)
+        .select_from(User)
+        .join(UserRole, UserRole.user_id == User.user_id)
+        .join(Role, Role.role_id == UserRole.role_id)
+        .join(RolePermission, RolePermission.role_id == Role.role_id)
+        .join(Permission, Permission.permission_id == RolePermission.permission_id)
+        .where(
+            and_(
+                User.user_id == user_id,
+                User.is_active.is_(True),
+                User.is_deleted.is_(False),
+                UserRole.revoked_at.is_(None),
+                Permission.permission_code == permission_code,
+            )
+        )
+        .limit(1)
+    )
+    result = await session.execute(permission_stmt)
+    return result.scalar_one_or_none() is not None
+>>>>>>> origin/khaled
 
 
 async def get_session_messages(session: AsyncSession, session_id: str, user_id: str) -> list[dict[str, str]]:
@@ -263,6 +291,7 @@ async def append_chat_exchange(
     user_message: str,
     ai_reply: str,
     sources: list[str] | None = None,
+<<<<<<< HEAD
     retrieval_context: list[dict[str, Any]] | None = None,
     response_metadata: dict[str, Any] | None = None,
 ) -> tuple[dict[str, str], dict[str, str]]:
@@ -317,6 +346,37 @@ async def append_chat_exchange(
             "suggestions": list((response_metadata or {}).get("suggestions", [])),
             "references": list(retrieval_context or []),
         },
+=======
+    resources: list[dict[str, str]] | None = None,
+) -> None:
+    await ensure_chat_session(session, session_id, user_id)
+
+    now = datetime.now(timezone.utc)
+    assistant_now = now + timedelta(microseconds=1)
+    session.add(
+        ChatMessage(
+            message_id=str(uuid4()),
+            chat_session_id=session_id,
+            user_id=user_id,
+            message_role="user",
+            message_text=user_message,
+            retrieval_context={},
+            response_metadata={},
+            created_at=now,
+        )
+    )
+    session.add(
+        ChatMessage(
+            message_id=str(uuid4()),
+            chat_session_id=session_id,
+            user_id=user_id,
+            message_role="assistant",
+            message_text=ai_reply,
+            retrieval_context={"resources": resources or []},
+            response_metadata={"agent": "langgraph-gemini-flash", "sources": sources or []},
+            created_at=assistant_now,
+        )
+>>>>>>> origin/khaled
     )
 
 

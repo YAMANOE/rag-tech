@@ -1,6 +1,10 @@
 {
   "doc_slug": "law-1997-26",
+<<<<<<< HEAD
   "structured_at": "2026-03-15T07:16:37.540353+00:00",
+=======
+  "structured_at": "2026-03-16T09:43:22.098344+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "97b7fde5-e48e-5b67-9b79-f8e23735c2b4",
     "doc_slug": "law-1997-26",
@@ -23,6 +27,7 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1091&LegislationType=2&isMod=false",
+<<<<<<< HEAD
     "fetch_date": "2026-03-14T18:09:58.701360+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-1997-26_20260314_180945.txt",
@@ -33,6 +38,15 @@
     "primary_topic": "topic-tax-financial-law",
     "primary_topic_ar": "القانون الضريبي والمالي",
     "primary_topic_confidence": 1.0
+=======
+    "fetch_date": "2026-03-16T09:43:22.085624+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-1997-26_20260316_094313.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/law-1997-26_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+>>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -63,9 +77,15 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
+<<<<<<< HEAD
       "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون التصديق على البرتوكول المالي بين حكومة المملكة الاردنية الهاشمية وحكومة الجمهورية الفرنسية رقم 26 لسنة 1997\n26\nقانون التصديق على البرتوكول المالي بين حكومة المملكة الاردنية الهاشمية وحكومة الجمهورية الفرنسية\n1997\nالمنشور على الصفحة2371 من عدد الجريدة الرسمية رقم 4205 بتاريخ 05/17/1997",
       "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون التصديق علي البرتوكول المالي بين حكومه المملكه الاردنيه الهاشميه وحكومه الجمهوريه الفرنسيه رقم 26 لسنه 1997\n26\nقانون التصديق علي البرتوكول المالي بين حكومه المملكه الاردنيه الهاشميه وحكومه الجمهوريه الفرنسيه\n1997\nالمنشور علي الصفحة2371 من عدد الجريده الرسميه رقم 4205 بتاريخ 05/17/1997",
       "word_count": 50,
+=======
+      "original_text": "قانون\nرقم 26 \nلسنة 1997\nقانون التصديق على البرتوكول المالي بين حكومة المملكة الاردنية الهاشمية وحكومة الجمهورية الفرنسية\n26\nقانون التصديق على البرتوكول المالي بين حكومة المملكة الاردنية الهاشمية وحكومة الجمهورية الفرنسية\n1997\nالمنشور على الصفحة2371\nمن عدد الجريدة الرسمية رقم 4205\n بتاريخ 05/17/1997",
+      "normalized_text": "قانون\nرقم 26 \nلسنه 1997\nقانون التصديق علي البرتوكول المالي بين حكومه المملكه الاردنيه الهاشميه وحكومه الجمهوريه الفرنسيه\n26\nقانون التصديق علي البرتوكول المالي بين حكومه المملكه الاردنيه الهاشميه وحكومه الجمهوريه الفرنسيه\n1997\nالمنشور علي الصفحة2371\nمن عدد الجريده الرسميه رقم 4205\n بتاريخ 05/17/1997",
+      "word_count": 44,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -87,9 +107,15 @@
       "section_label": "المادة 1",
       "parent_section_id": null,
       "display_order": 2,
+<<<<<<< HEAD
       "original_text": "المادة 1\nالتشريعات المرتبطة 1",
       "normalized_text": "الماده 1\nالتشريعات المرتبطه 1",
       "word_count": 5,
+=======
+      "original_text": "المادة 1\n1",
+      "normalized_text": "الماده 1\n1",
+      "word_count": 3,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -111,8 +137,13 @@
       "section_label": "المادة (1) -",
       "parent_section_id": null,
       "display_order": 3,
+<<<<<<< HEAD
       "original_text": "المادة (1) -\nيسمى هذا القانون (قانون التصديق على البرتوكول المالي بين حكومة المملكة الاردنية الهاشمية وحكومة الجمهورية الفرنسية\nلسنة 1997 ) ويعمل به من تاريخ نشره في الجريدة الرسمية",
       "normalized_text": "الماده (1) -\nيسمي هذا القانون (قانون التصديق علي البرتوكول المالي بين حكومه المملكه الاردنيه الهاشميه وحكومه الجمهوريه الفرنسيه\nلسنه 1997 ) ويعمل به من تاريخ نشره في الجريده الرسميه",
+=======
+      "original_text": "المادة (1) -\nيسمى هذا القانون (قانون التصديق على البرتوكول المالي بين حكومة المملكة الاردنية الهاشمية وحكومة الجمهورية الفرنسية\n\nلسنة 1997 ) ويعمل به من تاريخ نشره في الجريدة الرسمية",
+      "normalized_text": "الماده (1) -\nيسمي هذا القانون (قانون التصديق علي البرتوكول المالي بين حكومه المملكه الاردنيه الهاشميه وحكومه الجمهوريه الفرنسيه\n\nلسنه 1997 ) ويعمل به من تاريخ نشره في الجريده الرسميه",
+>>>>>>> origin/khaled
       "word_count": 30,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -135,8 +166,13 @@
       "section_label": "المادة 2",
       "parent_section_id": null,
       "display_order": 4,
+<<<<<<< HEAD
       "original_text": "المادة 2\nيعتبر البروتوكول المالي الملحق بهذا القانون والمعقود بين حكومة المملكة الاردنية الهاشمية وحكومة الجمهورية الفرنسية\nصحيحا ونافذا بالنسبة لجميع الغايات المتوخاة منه.",
       "normalized_text": "الماده 2\nيعتبر البروتوكول المالي الملحق بهذا القانون والمعقود بين حكومه المملكه الاردنيه الهاشميه وحكومه الجمهوريه الفرنسيه\nصحيحا ونافذا بالنسبه لجميع الغايات المتوخاه منه.",
+=======
+      "original_text": "المادة 2\nيعتبر البروتوكول المالي الملحق بهذا القانون والمعقود بين حكومة المملكة الاردنية الهاشمية وحكومة الجمهورية الفرنسية\n\nصحيحا ونافذا بالنسبة لجميع الغايات المتوخاة منه.",
+      "normalized_text": "الماده 2\nيعتبر البروتوكول المالي الملحق بهذا القانون والمعقود بين حكومه المملكه الاردنيه الهاشميه وحكومه الجمهوريه الفرنسيه\n\nصحيحا ونافذا بالنسبه لجميع الغايات المتوخاه منه.",
+>>>>>>> origin/khaled
       "word_count": 24,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -180,9 +216,13 @@
       "assignment_id": "9dd5a009-86a3-51c4-bbb1-abc27e529d97",
       "doc_id": "97b7fde5-e48e-5b67-9b79-f8e23735c2b4",
       "topic_id": "topic-tax-financial-law",
+<<<<<<< HEAD
       "topic_slug": "tax-financial-law",
       "topic_name_ar": "القانون الضريبي والمالي",
       "topic_name_en": "Tax & Financial Law",
+=======
+      "topic_name_ar": "القانون الضريبي والمالي",
+>>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -196,9 +236,13 @@
       "assignment_id": "f159fc4a-e3cd-57b8-8dae-e2fef63ce6f9",
       "doc_id": "97b7fde5-e48e-5b67-9b79-f8e23735c2b4",
       "topic_id": "topic-international-agreements-law",
+<<<<<<< HEAD
       "topic_slug": "international-agreements-law",
       "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
       "topic_name_en": "International Agreements & Loan Ratification Law",
+=======
+      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -207,6 +251,7 @@
       ]
     }
   ],
+<<<<<<< HEAD
   "relationships": [],
   "entity_roles": [],
   "topics": [
@@ -227,4 +272,7 @@
       "topic_level": 1
     }
   ]
+=======
+  "relationships": []
+>>>>>>> origin/khaled
 }

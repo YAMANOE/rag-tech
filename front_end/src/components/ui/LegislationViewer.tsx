@@ -11,6 +11,12 @@ import { X, ScrollText, Loader2, AlertTriangle } from "lucide-react";
 import type { LegislationDocumentDetail } from "@/types/api";
 import { cn } from "@/lib/utils";
 
+type DocumentLookupItem = {
+  doc_slug: string;
+  title_ar: string;
+  title_en: string;
+};
+
 // ─── Public types ─────────────────────────────────────────────────────────────
 
 export interface LegislationInfo {
@@ -22,8 +28,57 @@ export interface LegislationInfo {
   url?: string;
   /** NebulaGraph doc_slug — when present, real sections are fetched */
   docSlug?: string;
+  /** Optional section label that was retrieved by the model */
+  focusSectionLabel?: string;
+  /** Optional retrieved excerpt used in model answer */
+  excerpt?: string;
+  /** True when opened from chat references/resources */
+  fromReference?: boolean;
 }
 
+<<<<<<< HEAD
+=======
+interface Section {
+  section_id: string;
+  section_label: string;
+  normalized_text: string;
+}
+
+interface DocumentDetail {
+  doc_slug: string;
+  doc_id: string;
+  title_ar: string;
+  title_en: string;
+  sections: Section[];
+}
+
+function normalizeLookupText(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[\u064B-\u0652]/g, "")
+    .replace(/[\u0640]/g, "")
+    .replace(/[\u061F\u060C،؛,:.\-_/()\[\]{}"'`]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function resolveDocSlugByLawName(items: DocumentLookupItem[], lawName: string): string | null {
+  const target = normalizeLookupText(lawName);
+  if (!target) return null;
+
+  const exact = items.find((item) => normalizeLookupText(item.title_ar) === target);
+  if (exact) return exact.doc_slug;
+
+  const contains = items.find((item) => {
+    const ar = normalizeLookupText(item.title_ar);
+    const en = normalizeLookupText(item.title_en);
+    return ar.includes(target) || target.includes(ar) || en.includes(target);
+  });
+
+  return contains?.doc_slug ?? null;
+}
+
+>>>>>>> origin/khaled
 // ─── Component ────────────────────────────────────────────────────────────────
 
 interface Props {
@@ -41,13 +96,58 @@ export default function LegislationViewer({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const displayedSections = (() => {
+    if (!detail) return [] as Section[];
+    if (!legislation.fromReference) return detail.sections;
+
+    const focusLabel = (legislation.focusSectionLabel || legislation.articleNumber || "").trim().toLowerCase();
+    if (focusLabel) {
+      const byLabel = detail.sections.filter(
+        (section) => String(section.section_label || "").trim().toLowerCase() === focusLabel,
+      );
+      if (byLabel.length > 0) return byLabel;
+    }
+
+    const excerpt = (legislation.excerpt || "").trim();
+    if (excerpt) {
+      const snippet = excerpt.slice(0, 64).toLowerCase();
+      const byExcerpt = detail.sections.filter((section) =>
+        String(section.normalized_text || "").toLowerCase().includes(snippet),
+      );
+      if (byExcerpt.length > 0) return byExcerpt;
+
+      return [
+        {
+          section_id: `${detail.doc_slug}-retrieved-excerpt`,
+          section_label: legislation.focusSectionLabel || "retrieved_excerpt",
+          normalized_text: excerpt,
+        },
+      ];
+    }
+
+    return detail.sections.slice(0, 3);
+  })();
+
   useEffect(() => {
-    if (!legislation.docSlug) return;
     setLoading(true);
     setError(null);
     void (async () => {
       try {
-        const res = await fetch(`/api/v1/legislation/${encodeURIComponent(legislation.docSlug!)}`);
+        let targetDocSlug = legislation.docSlug;
+
+        if (!targetDocSlug) {
+          const listRes = await fetch("/api/v1/legislation");
+          if (!listRes.ok) throw new Error(`HTTP ${listRes.status}`);
+          const items = (await listRes.json()) as DocumentLookupItem[];
+          targetDocSlug = resolveDocSlugByLawName(items, legislation.lawName) ?? undefined;
+        }
+
+        if (!targetDocSlug) {
+          setDetail(null);
+          return;
+        }
+
+        const res = await fetch(`/api/v1/legislation/${encodeURIComponent(targetDocSlug)}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data: LegislationDocumentDetail = await res.json();
         setDetail(data);
@@ -57,7 +157,7 @@ export default function LegislationViewer({
         setLoading(false);
       }
     })();
-  }, [legislation.docSlug, isRtl]);
+  }, [legislation.docSlug, legislation.lawName, isRtl]);
 
   const titleAr = detail?.title_ar || legislation.lawName;
   const bannerAr = `يعرض الآن: ${titleAr}`;
@@ -123,7 +223,7 @@ export default function LegislationViewer({
             )}
           </div>
         ) : detail && detail.sections.length > 0 ? (
-          <RealDocumentContent detail={detail} isRtl={isRtl} />
+          <RealDocumentContent detail={detail} sections={displayedSections} isRtl={isRtl} fromReference={Boolean(legislation.fromReference)} />
         ) : legislation.url ? (
           <iframe
             src={legislation.url}
@@ -150,10 +250,18 @@ export default function LegislationViewer({
 
 function RealDocumentContent({
   detail,
+  sections,
   isRtl,
+  fromReference,
 }: {
+<<<<<<< HEAD
   detail: LegislationDocumentDetail;
+=======
+  detail: DocumentDetail;
+  sections: Section[];
+>>>>>>> origin/khaled
   isRtl: boolean;
+  fromReference: boolean;
 }) {
   return (
     <div
@@ -176,7 +284,9 @@ function RealDocumentContent({
         )}
         <div className="my-2" style={{ borderTop: "1px solid #D2B48C" }} />
         <p className="text-center text-[9px] text-stone-400">
-          {isRtl ? `${detail.sections.length} قسم في قاعدة البيانات` : `${detail.sections.length} section(s) in database`}
+          {fromReference
+            ? (isRtl ? `عرض المقاطع المستخدمة في الإجابة (${sections.length})` : `Showing retrieved section(s) used in answer (${sections.length})`)
+            : (isRtl ? `${detail.sections.length} قسم في قاعدة البيانات` : `${detail.sections.length} section(s) in database`)}
         </p>
       </div>
 
@@ -196,7 +306,7 @@ function RealDocumentContent({
       </div>
 
       {/* Sections */}
-      {detail.sections.map((section) => (
+      {sections.map((section) => (
         <div
           key={section.section_id}
           className="rounded-lg bg-white p-4 shadow-sm"

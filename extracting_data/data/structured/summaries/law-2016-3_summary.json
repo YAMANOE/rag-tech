@@ -12,17 +12,17 @@
   "status": "active",
   "status_normalized": "active",
   "source_status_text": "نافذ",
-  "legal_basis_text": null,
+  "legal_basis_text": "صادر بموجب المادة 31 من الدستور الاردني",
   "primary_topic": "topic-tax-financial-law",
   "primary_topic_ar": "القانون الضريبي والمالي",
-  "primary_topic_confidence": 0.4,
-  "entity_count": 12,
+  "primary_topic_confidence": 1.0,
+  "entity_count": 9,
   "section_count": 22,
   "article_count": 18,
-  "relationship_count": 0,
-  "has_legal_basis": false,
+  "relationship_count": 1,
+  "has_legal_basis": true,
   "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3301&LegislationType=2&isMod=false",
   "json_path": "docs/law-2016-3.json",
   "summary_path": "summaries/law-2016-3_summary.json",
-  "structured_at": "2026-03-14T17:58:46.130598+00:00"
+  "structured_at": "2026-03-16T09:34:32.992706+00:00"
 }

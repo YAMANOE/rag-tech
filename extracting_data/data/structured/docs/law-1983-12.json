@@ -1,6 +1,10 @@
 {
   "doc_slug": "law-1983-12",
+<<<<<<< HEAD
   "structured_at": "2026-03-15T07:16:37.377691+00:00",
+=======
+  "structured_at": "2026-03-16T09:46:43.103718+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "a079078a-b839-5cb9-8d72-ef8ae54ad372",
     "doc_slug": "law-1983-12",
@@ -23,6 +27,7 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1101&LegislationType=2&isMod=false",
+<<<<<<< HEAD
     "fetch_date": "2026-03-14T18:13:27.734778+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-1983-12_20260314_181312.txt",
@@ -33,6 +38,15 @@
     "primary_topic": "topic-international-agreements-law",
     "primary_topic_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
     "primary_topic_confidence": 1.0
+=======
+    "fetch_date": "2026-03-16T09:46:43.090260+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-1983-12_20260316_094634.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/law-1983-12_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+>>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -63,9 +77,15 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
+<<<<<<< HEAD
       "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق أتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق العربي للأنماء الاقتصادي والاجتماعي للمساهمة في تمويل مشروع التسليف الزراعي لتطوير المزارع الصغيرة في وادي الأردن رقم 12 لسنة 1983\n12\nقانون تصديق أتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق العربي للأنماء الاقتصادي والاجتماعي للمساهمة في تمويل مشروع التسليف الزراعي لتطوير المزارع الصغيرة في وادي الأردن\n1983\nالمنشور على الصفحة878 من عدد الجريدة الرسمية رقم 3152 بتاريخ 05/16/1983",
       "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق العربي للانماء الاقتصادي والاجتماعي للمساهمه في تمويل مشروع التسليف الزراعي لتطوير المزارع الصغيره في وادي الاردن رقم 12 لسنه 1983\n12\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق العربي للانماء الاقتصادي والاجتماعي للمساهمه في تمويل مشروع التسليف الزراعي لتطوير المزارع الصغيره في وادي الاردن\n1983\nالمنشور علي الصفحة878 من عدد الجريده الرسميه رقم 3152 بتاريخ 05/16/1983",
       "word_count": 74,
+=======
+      "original_text": "قانون\nرقم 12 \nلسنة 1983\nقانون تصديق أتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق العربي للأنماء الاقتصادي والاجتماعي للمساهمة في تمويل مشروع التسليف الزراعي لتطوير المزارع الصغيرة في وادي الأردن\n12\nقانون تصديق أتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق العربي للأنماء الاقتصادي والاجتماعي للمساهمة في تمويل مشروع التسليف الزراعي لتطوير المزارع الصغيرة في وادي الأردن\n1983\nالمنشور على الصفحة878\nمن عدد الجريدة الرسمية رقم 3152\n بتاريخ 05/16/1983",
+      "normalized_text": "قانون\nرقم 12 \nلسنه 1983\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق العربي للانماء الاقتصادي والاجتماعي للمساهمه في تمويل مشروع التسليف الزراعي لتطوير المزارع الصغيره في وادي الاردن\n12\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق العربي للانماء الاقتصادي والاجتماعي للمساهمه في تمويل مشروع التسليف الزراعي لتطوير المزارع الصغيره في وادي الاردن\n1983\nالمنشور علي الصفحة878\nمن عدد الجريده الرسميه رقم 3152\n بتاريخ 05/16/1983",
+      "word_count": 68,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -111,8 +131,13 @@
       "section_label": "المادة 1 -",
       "parent_section_id": null,
       "display_order": 3,
+<<<<<<< HEAD
       "original_text": "المادة 1 -\nيسمى هذا القانون (قانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق العربي للانماء الاقتصادي والاجتماعي\nللمساهمة في تمويل مشروع التسليف الزراعي لتطوير المزارع الصغيرة في وادي الادرن لسنة 1983) ويعمل به من تاريخ نشره\nفي الجريدة الرسمية.",
       "normalized_text": "الماده 1 -\nيسمي هذا القانون (قانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق العربي للانماء الاقتصادي والاجتماعي\nللمساهمه في تمويل مشروع التسليف الزراعي لتطوير المزارع الصغيره في وادي الادرن لسنه 1983) ويعمل به من تاريخ نشره\nفي الجريده الرسميه.",
+=======
+      "original_text": "المادة 1 -\nيسمى هذا القانون (قانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والصندوق العربي للانماء الاقتصادي والاجتماعي\n\nللمساهمة في تمويل مشروع التسليف الزراعي لتطوير المزارع الصغيرة في وادي الادرن لسنة 1983) ويعمل به من تاريخ نشره\n\nفي الجريدة الرسمية.",
+      "normalized_text": "الماده 1 -\nيسمي هذا القانون (قانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والصندوق العربي للانماء الاقتصادي والاجتماعي\n\nللمساهمه في تمويل مشروع التسليف الزراعي لتطوير المزارع الصغيره في وادي الادرن لسنه 1983) ويعمل به من تاريخ نشره\n\nفي الجريده الرسميه.",
+>>>>>>> origin/khaled
       "word_count": 41,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -135,8 +160,13 @@
       "section_label": "المادة 2",
       "parent_section_id": null,
       "display_order": 4,
+<<<<<<< HEAD
       "original_text": "المادة 2\nتعتبر الاتفاقية الملحقة بهذا القانون والمعقودة بين المملكة الاردنية الهاشمية والصندوق العربي للانماء والاقتصادي\nوالاجتماعي صحيحة ونافذة بالنسبة لجميع الغايات المتوخاة منها.",
       "normalized_text": "الماده 2\nتعتبر الاتفاقيه الملحقه بهذا القانون والمعقوده بين المملكه الاردنيه الهاشميه والصندوق العربي للانماء والاقتصادي\nوالاجتماعي صحيحه ونافذه بالنسبه لجميع الغايات المتوخاه منها.",
+=======
+      "original_text": "المادة 2\nتعتبر الاتفاقية الملحقة بهذا القانون والمعقودة بين المملكة الاردنية الهاشمية والصندوق العربي للانماء والاقتصادي\n\nوالاجتماعي صحيحة ونافذة بالنسبة لجميع الغايات المتوخاة منها.",
+      "normalized_text": "الماده 2\nتعتبر الاتفاقيه الملحقه بهذا القانون والمعقوده بين المملكه الاردنيه الهاشميه والصندوق العربي للانماء والاقتصادي\n\nوالاجتماعي صحيحه ونافذه بالنسبه لجميع الغايات المتوخاه منها.",
+>>>>>>> origin/khaled
       "word_count": 24,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -159,8 +189,13 @@
       "section_label": "المادة 3",
       "parent_section_id": null,
       "display_order": 5,
+<<<<<<< HEAD
       "original_text": "المادة 3\nرئيس الوزراء والوزراء مكلفون بتنفيذ أحكام هذا القانون.\n1983/4/24",
       "normalized_text": "الماده 3\nرئيس الوزراء والوزراء مكلفون بتنفيذ احكام هذا القانون.\n1983/4/24",
+=======
+      "original_text": "المادة 3\nرئيس الوزراء والوزراء مكلفون بتنفيذ أحكام هذا القانون.\n\n1983/4/24",
+      "normalized_text": "الماده 3\nرئيس الوزراء والوزراء مكلفون بتنفيذ احكام هذا القانون.\n\n1983/4/24",
+>>>>>>> origin/khaled
       "word_count": 11,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -180,9 +215,13 @@
       "assignment_id": "07bf8617-29cc-5d02-bb5a-0f1f61e1e4fc",
       "doc_id": "a079078a-b839-5cb9-8d72-ef8ae54ad372",
       "topic_id": "topic-international-agreements-law",
+<<<<<<< HEAD
       "topic_slug": "international-agreements-law",
       "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
       "topic_name_en": "International Agreements & Loan Ratification Law",
+=======
+      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
+>>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -196,9 +235,13 @@
       "assignment_id": "0560d322-b1df-5a79-bc5a-d6e22ca3fad0",
       "doc_id": "a079078a-b839-5cb9-8d72-ef8ae54ad372",
       "topic_id": "topic-agricultural-insurance-law",
+<<<<<<< HEAD
       "topic_slug": "agricultural-insurance-law",
       "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
       "topic_name_en": "Agricultural & Rural Law (incl. Agricultural Mutual Funds)",
+=======
+      "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -213,9 +256,13 @@
       "assignment_id": "95d56ee5-6af5-5dd5-b6bd-3cd66c8848ff",
       "doc_id": "a079078a-b839-5cb9-8d72-ef8ae54ad372",
       "topic_id": "topic-environmental-law",
+<<<<<<< HEAD
       "topic_slug": "environmental-law",
       "topic_name_ar": "قانون البيئة والموارد الطبيعية",
       "topic_name_en": "Environmental & Natural Resources Law",
+=======
+      "topic_name_ar": "قانون البيئة والموارد الطبيعية",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -224,6 +271,7 @@
       ]
     }
   ],
+<<<<<<< HEAD
   "relationships": [],
   "entity_roles": [],
   "topics": [
@@ -244,4 +292,7 @@
       "topic_level": 1
     }
   ]
+=======
+  "relationships": []
+>>>>>>> origin/khaled
 }

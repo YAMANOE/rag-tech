@@ -1,6 +1,10 @@
 {
   "doc_slug": "law-1983-17",
+<<<<<<< HEAD
   "structured_at": "2026-03-15T07:16:37.428270+00:00",
+=======
+  "structured_at": "2026-03-16T09:47:27.343998+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "513f3293-c042-51ff-aee0-767c3446c3e1",
     "doc_slug": "law-1983-17",
@@ -23,6 +27,7 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=985&LegislationType=2&isMod=false",
+<<<<<<< HEAD
     "fetch_date": "2026-03-14T18:14:28.920620+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-1983-17_20260314_181417.txt",
@@ -33,6 +38,15 @@
     "primary_topic": "topic-international-agreements-law",
     "primary_topic_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
     "primary_topic_confidence": 1.0
+=======
+    "fetch_date": "2026-03-16T09:47:27.332693+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-1983-17_20260316_094718.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/law-1983-17_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+>>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -63,9 +77,15 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
+<<<<<<< HEAD
       "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقية قرض مشروع ري الاغوار الجنوبية - فيفا وخنزيره - بين المملكة الاردنية الهاشمية الصندوق السعودي للتنمية - موقت - رقم 17 لسنة 1983\n17\nقانون تصديق اتفاقية قرض مشروع ري الاغوار الجنوبية - فيفا وخنزيره - بين المملكة الاردنية الهاشمية الصندوق السعودي للتنمية - موقت -\n1983\nالمنشور على الصفحة1208 من عدد الجريدة الرسمية رقم 3168 بتاريخ 08/01/1983",
       "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقيه قرض مشروع ري الاغوار الجنوبيه - فيفا وخنزيره - بين المملكه الاردنيه الهاشميه الصندوق السعودي للتنميه - موقت - رقم 17 لسنه 1983\n17\nقانون تصديق اتفاقيه قرض مشروع ري الاغوار الجنوبيه - فيفا وخنزيره - بين المملكه الاردنيه الهاشميه الصندوق السعودي للتنميه - موقت -\n1983\nالمنشور علي الصفحة1208 من عدد الجريده الرسميه رقم 3168 بتاريخ 08/01/1983",
       "word_count": 68,
+=======
+      "original_text": "قانون\nرقم 17 \nلسنة 1983\n قانون تصديق اتفاقية قرض مشروع ري الاغوار الجنوبية - فيفا وخنزيره - بين المملكة الاردنية الهاشمية الصندوق السعودي للتنمية - موقت -\n17\n قانون تصديق اتفاقية قرض مشروع ري الاغوار الجنوبية - فيفا وخنزيره - بين المملكة الاردنية الهاشمية الصندوق السعودي للتنمية - موقت -\n1983\nالمنشور على الصفحة1208\nمن عدد الجريدة الرسمية رقم 3168\n بتاريخ 08/01/1983",
+      "normalized_text": "قانون\nرقم 17 \nلسنه 1983\n قانون تصديق اتفاقيه قرض مشروع ري الاغوار الجنوبيه - فيفا وخنزيره - بين المملكه الاردنيه الهاشميه الصندوق السعودي للتنميه - موقت -\n17\n قانون تصديق اتفاقيه قرض مشروع ري الاغوار الجنوبيه - فيفا وخنزيره - بين المملكه الاردنيه الهاشميه الصندوق السعودي للتنميه - موقت -\n1983\nالمنشور علي الصفحة1208\nمن عدد الجريده الرسميه رقم 3168\n بتاريخ 08/01/1983",
+      "word_count": 62,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -228,9 +248,13 @@
       "assignment_id": "c2329687-3d90-5659-b96c-311c252cd3c5",
       "doc_id": "513f3293-c042-51ff-aee0-767c3446c3e1",
       "topic_id": "topic-international-agreements-law",
+<<<<<<< HEAD
       "topic_slug": "international-agreements-law",
       "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
       "topic_name_en": "International Agreements & Loan Ratification Law",
+=======
+      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
+>>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -244,9 +268,13 @@
       "assignment_id": "34e260f0-224b-5aba-863e-390f90650def",
       "doc_id": "513f3293-c042-51ff-aee0-767c3446c3e1",
       "topic_id": "topic-agricultural-insurance-law",
+<<<<<<< HEAD
       "topic_slug": "agricultural-insurance-law",
       "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
       "topic_name_en": "Agricultural & Rural Law (incl. Agricultural Mutual Funds)",
+=======
+      "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -255,6 +283,7 @@
       ]
     }
   ],
+<<<<<<< HEAD
   "relationships": [],
   "entity_roles": [],
   "topics": [
@@ -275,4 +304,7 @@
       "topic_level": 1
     }
   ]
+=======
+  "relationships": []
+>>>>>>> origin/khaled
 }

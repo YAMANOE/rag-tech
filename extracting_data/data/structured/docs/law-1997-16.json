@@ -1,6 +1,10 @@
 {
   "doc_slug": "law-1997-16",
+<<<<<<< HEAD
   "structured_at": "2026-03-15T07:16:37.459352+00:00",
+=======
+  "structured_at": "2026-03-16T09:42:18.390045+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "5ab1f7e1-082f-583f-853f-e27257394747",
     "doc_slug": "law-1997-16",
@@ -9,8 +13,13 @@
     "doc_type": "law",
     "doc_number": "16",
     "issue_year": 1997,
+<<<<<<< HEAD
     "issuing_entity_id": "entity-council-mjls-ldr",
     "issuing_entity_name_ar": "مجلس الإدارة",
+=======
+    "issuing_entity_id": "entity-council-mjls-dr",
+    "issuing_entity_name_ar": "مجلس ادارة",
+>>>>>>> origin/khaled
     "official_gazette_number": "4196",
     "publication_date": "1997-01-04",
     "effective_date": "1997-01-04",
@@ -23,6 +32,7 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1072&LegislationType=2&isMod=false",
+<<<<<<< HEAD
     "fetch_date": "2026-03-14T18:08:17.035573+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-1997-16_20260314_180759.txt",
@@ -33,6 +43,15 @@
     "primary_topic": "topic-banking-financial-services",
     "primary_topic_ar": "القانون المصرفي والخدمات المالية",
     "primary_topic_confidence": 1.0
+=======
+    "fetch_date": "2026-03-16T09:42:18.377784+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-1997-16_20260316_094209.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/law-1997-16_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+>>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -63,9 +82,15 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
+<<<<<<< HEAD
       "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون الغاء قانون بنك الاسكان رقم 16 لسنة 1997\n16\nقانون الغاء قانون بنك الاسكان\n1997\nالمنشور على الصفحة1427 من عدد الجريدة الرسمية رقم 4196 بتاريخ 04/01/1997",
       "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون الغاء قانون بنك الاسكان رقم 16 لسنه 1997\n16\nقانون الغاء قانون بنك الاسكان\n1997\nالمنشور علي الصفحة1427 من عدد الجريده الرسميه رقم 4196 بتاريخ 04/01/1997",
       "word_count": 34,
+=======
+      "original_text": "قانون\nرقم 16 \nلسنة 1997\nقانون الغاء قانون بنك الاسكان\n16\nقانون الغاء قانون بنك الاسكان\n1997\nالمنشور على الصفحة1427\nمن عدد الجريدة الرسمية رقم 4196\n بتاريخ 04/01/1997",
+      "normalized_text": "قانون\nرقم 16 \nلسنه 1997\nقانون الغاء قانون بنك الاسكان\n16\nقانون الغاء قانون بنك الاسكان\n1997\nالمنشور علي الصفحة1427\nمن عدد الجريده الرسميه رقم 4196\n بتاريخ 04/01/1997",
+      "word_count": 28,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -87,8 +112,13 @@
       "section_label": "المادة 1",
       "parent_section_id": null,
       "display_order": 2,
+<<<<<<< HEAD
       "original_text": "المادة 1\nالمادة -1- يسمى هذا القانون ( قانون الغاء قانون بنك الاسكان لسنة 1997 ) ويعمل به بعد مرور ثلاثين يوما على تاريخ\nنشره في الجريدة الرسمية.",
       "normalized_text": "الماده 1\nالماده -1- يسمي هذا القانون ( قانون الغاء قانون بنك الاسكان لسنه 1997 ) ويعمل به بعد مرور ثلاثين يوما علي تاريخ\nنشره في الجريده الرسميه.",
+=======
+      "original_text": "المادة 1\nالمادة -1- يسمى هذا القانون ( قانون الغاء قانون بنك الاسكان لسنة 1997 ) ويعمل به بعد مرور ثلاثين يوما على تاريخ\n\nنشره في الجريدة الرسمية.",
+      "normalized_text": "الماده 1\nالماده -1- يسمي هذا القانون ( قانون الغاء قانون بنك الاسكان لسنه 1997 ) ويعمل به بعد مرور ثلاثين يوما علي تاريخ\n\nنشره في الجريده الرسميه.",
+>>>>>>> origin/khaled
       "word_count": 28,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -183,8 +213,13 @@
       "section_label": "ج- تحقيقا للغايات المقصودة من هذا القانون يعتبر مجلس ادارة بنك الاسكان الحالي مجلس ادارة بالمعنى المقصود في قانون",
       "parent_section_id": "law-1997-16-v1-art-0003",
       "display_order": 6,
+<<<<<<< HEAD
       "original_text": "ج- تحقيقا للغايات المقصودة من هذا القانون يعتبر مجلس ادارة بنك الاسكان الحالي مجلس ادارة بالمعنى المقصود في قانون\nالشركات ويمارس أعماله وصلاحياته ومسؤولياته المنصوص عليها في قانون الشركات وفي سائر التشريعات على هذا الأساس ،\nوذلك لحين توفيق أوضاعه وفقا لأحكام المادة (3/ أ) من هذا القانون.",
       "normalized_text": "ج- تحقيقا للغايات المقصوده من هذا القانون يعتبر مجلس اداره بنك الاسكان الحالي مجلس اداره بالمعني المقصود في قانون\nالشركات ويمارس اعماله وصلاحياته ومسؤولياته المنصوص عليها في قانون الشركات وفي سائر التشريعات علي هذا الاساس ،\nوذلك لحين توفيق اوضاعه وفقا لاحكام الماده (3/ ا) من هذا القانون.",
+=======
+      "original_text": "ج- تحقيقا للغايات المقصودة من هذا القانون يعتبر مجلس ادارة بنك الاسكان الحالي مجلس ادارة بالمعنى المقصود في قانون\nالشركات ويمارس أعماله وصلاحياته ومسؤولياته المنصوص عليها في قانون الشركات وفي سائر التشريعات على هذا الأساس ،\n\nوذلك لحين توفيق أوضاعه وفقا لأحكام المادة (3/ أ) من هذا القانون.",
+      "normalized_text": "ج- تحقيقا للغايات المقصوده من هذا القانون يعتبر مجلس اداره بنك الاسكان الحالي مجلس اداره بالمعني المقصود في قانون\nالشركات ويمارس اعماله وصلاحياته ومسؤولياته المنصوص عليها في قانون الشركات وفي سائر التشريعات علي هذا الاساس ،\n\nوذلك لحين توفيق اوضاعه وفقا لاحكام الماده (3/ ا) من هذا القانون.",
+>>>>>>> origin/khaled
       "word_count": 48,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -231,8 +266,13 @@
       "section_label": "أ- على مجلس إدارة بنك الاسكان اتخاذ الاجراءات القانونية اللازمة لتوفيق أوضاع البنك كشركة مساهمة عامة وفقا لمتطلبات",
       "parent_section_id": "law-1997-16-v1-art-0007",
       "display_order": 8,
+<<<<<<< HEAD
       "original_text": "أ- على مجلس إدارة بنك الاسكان اتخاذ الاجراءات القانونية اللازمة لتوفيق أوضاع البنك كشركة مساهمة عامة وفقا لمتطلبات\nقانون البنوك وقانون الشركات المعمول بهما وذلك خلال ثلاثة أشهر من تاريخ نفاذ مفعول هذا القانون قابلة للتمديد للمدة\nالتي يحددها مجلس الوزراء، ويعتبر البنك بعد ذلك الخلف القانوني والواقعي لبنك الاسكان بما له من حقوق وما عليه من\nالتزامات، ويحل طرفا في العقود والتعهدات التي كان بنك الاسكان طرفا فيها.",
       "normalized_text": "ا- علي مجلس اداره بنك الاسكان اتخاذ الاجراءات القانونيه اللازمه لتوفيق اوضاع البنك كشركه مساهمه عامه وفقا لمتطلبات\nقانون البنوك وقانون الشركات المعمول بهما وذلك خلال ثلاثه اشهر من تاريخ نفاذ مفعول هذا القانون قابله للتمديد للمده\nالتي يحددها مجلس الوزراء، ويعتبر البنك بعد ذلك الخلف القانوني والواقعي لبنك الاسكان بما له من حقوق وما عليه من\nالتزامات، ويحل طرفا في العقود والتعهدات التي كان بنك الاسكان طرفا فيها.",
+=======
+      "original_text": "أ- على مجلس إدارة بنك الاسكان اتخاذ الاجراءات القانونية اللازمة لتوفيق أوضاع البنك كشركة مساهمة عامة وفقا لمتطلبات\nقانون البنوك وقانون الشركات المعمول بهما وذلك خلال ثلاثة أشهر من تاريخ نفاذ مفعول هذا القانون قابلة للتمديد للمدة\n\nالتي يحددها مجلس الوزراء، ويعتبر البنك بعد ذلك الخلف القانوني والواقعي لبنك الاسكان بما له من حقوق وما عليه من\n\nالتزامات، ويحل طرفا في العقود والتعهدات التي كان بنك الاسكان طرفا فيها.",
+      "normalized_text": "ا- علي مجلس اداره بنك الاسكان اتخاذ الاجراءات القانونيه اللازمه لتوفيق اوضاع البنك كشركه مساهمه عامه وفقا لمتطلبات\nقانون البنوك وقانون الشركات المعمول بهما وذلك خلال ثلاثه اشهر من تاريخ نفاذ مفعول هذا القانون قابله للتمديد للمده\n\nالتي يحددها مجلس الوزراء، ويعتبر البنك بعد ذلك الخلف القانوني والواقعي لبنك الاسكان بما له من حقوق وما عليه من\n\nالتزامات، ويحل طرفا في العقود والتعهدات التي كان بنك الاسكان طرفا فيها.",
+>>>>>>> origin/khaled
       "word_count": 69,
       "compliance_relevant": true,
       "contains_obligation": false,
@@ -279,8 +319,13 @@
       "section_label": "المادة 4",
       "parent_section_id": null,
       "display_order": 10,
+<<<<<<< HEAD
       "original_text": "المادة 4\nالمادة -4-\nيلغى ( قانون بنك الاسكان ) رقم ( 4 ) لسنة 1974 وأي تعديل أدخل عليه على أن يستمر العمل بالأنظمة الصادرة بموجبه\nوتعتبر بمثابة تعليمات وقرارات صادرة عن مجلس ادارة البنك وله تبديلها أو تعديلها أو الغاؤها في أي وقت.",
       "normalized_text": "الماده 4\nالماده -4-\nيلغي ( قانون بنك الاسكان ) رقم ( 4 ) لسنه 1974 واي تعديل ادخل عليه علي ان يستمر العمل بالانظمه الصادره بموجبه\nوتعتبر بمثابه تعليمات وقرارات صادره عن مجلس اداره البنك وله تبديلها او تعديلها او الغاؤها في اي وقت.",
+=======
+      "original_text": "المادة 4\nالمادة -4- \n\nيلغى ( قانون بنك الاسكان ) رقم ( 4 ) لسنة 1974 وأي تعديل أدخل عليه على أن يستمر العمل بالأنظمة الصادرة بموجبه\n\nوتعتبر بمثابة تعليمات وقرارات صادرة عن مجلس ادارة البنك وله تبديلها أو تعديلها أو الغاؤها في أي وقت.",
+      "normalized_text": "الماده 4\nالماده -4- \n\nيلغي ( قانون بنك الاسكان ) رقم ( 4 ) لسنه 1974 واي تعديل ادخل عليه علي ان يستمر العمل بالانظمه الصادره بموجبه\n\nوتعتبر بمثابه تعليمات وقرارات صادره عن مجلس اداره البنك وله تبديلها او تعديلها او الغاؤها في اي وقت.",
+>>>>>>> origin/khaled
       "word_count": 45,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -320,22 +365,46 @@
   ],
   "entities": [
     {
+<<<<<<< HEAD
       "entity_id": "entity-council-mjls-ldr",
       "entity_slug": "council-mjls-ldr",
       "entity_name_ar": "مجلس الإدارة",
       "entity_type": "council"
+=======
+      "entity_id": "entity-council-mjls-dr",
+      "entity_slug": "council-mjls-dr",
+      "entity_name_ar": "مجلس ادارة",
+      "entity_name_en": null,
+      "entity_type": "council",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-lwzr",
       "entity_slug": "council-mjls-lwzr",
       "entity_name_ar": "مجلس الوزراء",
+<<<<<<< HEAD
       "entity_type": "council"
+=======
+      "entity_name_en": null,
+      "entity_type": "council",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-dr-lbnk",
       "entity_slug": "council-mjls-dr-lbnk",
       "entity_name_ar": "مجلس ادارة البنك",
+<<<<<<< HEAD
       "entity_type": "council"
+=======
+      "entity_name_en": null,
+      "entity_type": "council",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     }
   ],
   "topic_assignments": [
@@ -343,9 +412,13 @@
       "assignment_id": "ac51425c-f0af-5b64-a3ec-ffed73d7984c",
       "doc_id": "5ab1f7e1-082f-583f-853f-e27257394747",
       "topic_id": "topic-banking-financial-services",
+<<<<<<< HEAD
       "topic_slug": "banking-financial-services",
       "topic_name_ar": "القانون المصرفي والخدمات المالية",
       "topic_name_en": "Banking & Financial Services Law",
+=======
+      "topic_name_ar": "القانون المصرفي والخدمات المالية",
+>>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -361,9 +434,13 @@
       "assignment_id": "0a94ef5a-2c16-5063-8a52-052323a1c95f",
       "doc_id": "5ab1f7e1-082f-583f-853f-e27257394747",
       "topic_id": "topic-commercial-law",
+<<<<<<< HEAD
       "topic_slug": "commercial-law",
       "topic_name_ar": "القانون التجاري",
       "topic_name_en": "Commercial Law",
+=======
+      "topic_name_ar": "القانون التجاري",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -402,6 +479,7 @@
       "extraction_method": "rule_based",
       "notes": ""
     }
+<<<<<<< HEAD
   ],
   "entity_roles": [
     {
@@ -458,5 +536,7 @@
       "parent_topic_id": null,
       "topic_level": 1
     }
+=======
+>>>>>>> origin/khaled
   ]
 }

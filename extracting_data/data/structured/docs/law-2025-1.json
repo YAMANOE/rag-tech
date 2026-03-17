@@ -1,6 +1,10 @@
 {
   "doc_slug": "law-2025-1",
+<<<<<<< HEAD
   "structured_at": "2026-03-15T07:16:37.694660+00:00",
+=======
+  "structured_at": "2026-03-16T09:33:12.503719+00:00",
+>>>>>>> origin/khaled
   "document": {
     "doc_id": "537be810-dbe9-5fb3-9900-ca17ca794aa6",
     "doc_slug": "law-2025-1",
@@ -18,11 +22,16 @@
     "status": "active",
     "status_normalized": "active",
     "source_status_text": "نافذ",
+<<<<<<< HEAD
     "legal_basis_text": "بمقتضى المادة ( 31 ) من الدستور",
+=======
+    "legal_basis_text": "بناءً على أوامر مالية عامة و/أو خاصة وبموجب حوالات مالية شهرية مصدقة من مدير عام دائرة الموازنة العامة.",
+>>>>>>> origin/khaled
     "applicability_scope": "unknown",
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3429&LegislationType=2&isMod=false",
+<<<<<<< HEAD
     "fetch_date": "2026-03-14T17:57:21.166202+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-2025-1_20260314_175712.txt",
@@ -33,6 +42,15 @@
     "primary_topic": "topic-tax-financial-law",
     "primary_topic_ar": "القانون الضريبي والمالي",
     "primary_topic_confidence": 1.0
+=======
+    "fetch_date": "2026-03-16T09:33:12.487910+00:00",
+    "raw_html_path": "",
+    "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-2025-1_20260316_093303.txt",
+    "clean_json_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/clean/law-2025-1_clean.json",
+    "needs_review": false,
+    "has_attachment": false,
+    "notes": ""
+>>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -63,9 +81,15 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
+<<<<<<< HEAD
       "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون الموازنة العامة للسنة المالية 2025 رقم 1 لسنة 2025\n1\nقانون الموازنة العامة للسنة المالية 2025\n2025\nبمقتضى المادة ( 31 ) من الدستور\nالمنشور على الصفحة487 من عدد الجريدة الرسمية رقم 5973 بتاريخ 01/22/2025",
       "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون الموازنه العامه للسنه الماليه 2025 رقم 1 لسنه 2025\n1\nقانون الموازنه العامه للسنه الماليه 2025\n2025\nبمقتضي الماده ( 31 ) من الدستور\nالمنشور علي الصفحة487 من عدد الجريده الرسميه رقم 5973 بتاريخ 01/22/2025",
       "word_count": 43,
+=======
+      "original_text": "قانون\nرقم 1 \nلسنة 2025\nقانون الموازنة العامة للسنة المالية 2025\n1\nقانون الموازنة العامة للسنة المالية 2025\n2025\n بمقتضى المادة ( 31 ) من الدستور\nالمنشور على الصفحة487\nمن عدد الجريدة الرسمية رقم 5973\n بتاريخ 01/22/2025",
+      "normalized_text": "قانون\nرقم 1 \nلسنه 2025\nقانون الموازنه العامه للسنه الماليه 2025\n1\nقانون الموازنه العامه للسنه الماليه 2025\n2025\n بمقتضي الماده ( 31 ) من الدستور\nالمنشور علي الصفحة487\nمن عدد الجريده الرسميه رقم 5973\n بتاريخ 01/22/2025",
+      "word_count": 37,
+>>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -615,8 +639,13 @@
       "section_label": "الباب الثاني / الوحدات الحكومية:",
       "parent_section_id": null,
       "display_order": 24,
+<<<<<<< HEAD
       "original_text": "الباب الثاني / الوحدات الحكومية:\n- يقدر مجموع إيرادات الوحدات الحكومية للسنة المالية 2025 بمبلغ (1,011,132,000) دينار وذلك على النحو التالي :-\n\nإيرادات بيع السلع والخدمات\n\n730,853,000 دينار.\n\nإيرادات دخل الملكية\n\n93,715,000 دينار.\n\nج- إيرادات مختلفة\n\n45,743,000 دينار.\n\nد- دعم حكومي\n\n41,411,000 دينار.\n\nه- منح خارجية\n\n99,410,000 دينار.",
       "normalized_text": "الباب الثاني / الوحدات الحكوميه:\n- يقدر مجموع ايرادات الوحدات الحكوميه للسنه الماليه 2025 بمبلغ (1,011,132,000) دينار وذلك علي النحو التالي :-\n\nايرادات بيع السلع والخدمات\n\n730,853,000 دينار.\n\nايرادات دخل الملكيه\n\n93,715,000 دينار.\n\nج- ايرادات مختلفه\n\n45,743,000 دينار.\n\nد- دعم حكومي\n\n41,411,000 دينار.\n\nه- منح خارجيه\n\n99,410,000 دينار.",
+=======
+      "original_text": "الباب الثاني / الوحدات الحكومية:\n- يقدر مجموع إيرادات الوحدات الحكومية للسنة المالية 2025 بمبلغ (1,011,132,000) دينار وذلك على النحو التالي :-\n\nإيرادات بيع السلع والخدمات \n\n730,853,000 دينار.\n\nإيرادات دخل الملكية \n\n93,715,000 دينار.\n\nج- إيرادات مختلفة \n\n45,743,000 دينار.\n\nد- دعم حكومي\n\n41,411,000 دينار.\n\nه- منح خارجية \n\n99,410,000 دينار.",
+      "normalized_text": "الباب الثاني / الوحدات الحكوميه:\n- يقدر مجموع ايرادات الوحدات الحكوميه للسنه الماليه 2025 بمبلغ (1,011,132,000) دينار وذلك علي النحو التالي :-\n\nايرادات بيع السلع والخدمات \n\n730,853,000 دينار.\n\nايرادات دخل الملكيه \n\n93,715,000 دينار.\n\nج- ايرادات مختلفه \n\n45,743,000 دينار.\n\nد- دعم حكومي\n\n41,411,000 دينار.\n\nه- منح خارجيه \n\n99,410,000 دينار.",
+>>>>>>> origin/khaled
       "word_count": 48,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -732,7 +761,11 @@
       "doc_slug": "law-2025-1",
       "section_type": "paragraph",
       "section_number": "أ",
+<<<<<<< HEAD
       "section_label": "أ- يقدر مجموع العجز قبل التمويل للسـنـة المـاليـة 2025 للوحدات الحكومية التي تظهـر موازناتها عجزا بمبلغ 844,495,000) دينار.",
+=======
+      "section_label": "أ- يقدر مجموع العجز قبل التمويل للسـنـة المـاليـة 2025 للوحدات  الحكومية  التي تظهـر موازناتها عجزا بمبلغ 844,495,000) دينار.",
+>>>>>>> origin/khaled
       "parent_section_id": "law-2025-1-v1-art-0028",
       "display_order": 29,
       "original_text": "أ- يقدر مجموع العجز قبل التمويل للسنة المالية 2025 للوحدات الحكومية التي تظهر موازناتها عجزا بمبلغ 844,495,000) دينار.",
@@ -852,7 +885,11 @@
       "doc_slug": "law-2025-1",
       "section_type": "paragraph",
       "section_number": "ب",
+<<<<<<< HEAD
       "section_label": "ب- يقدر مجموع الاستخدامات في موازنات الوحدات الحكومية للسنة المالية 2025 بمبلغ 2,006,879,000 دينار منها مبلغ ( 33,500,000) دينار يمثل مجموع الفوائض المقدر تحويلها للخزينة العامة.",
+=======
+      "section_label": "ب- يقدر مجموع الاستخدامات في موازنات الوحدات الحكومية للسنة المالية 2025 بمبلغ 2,006,879,000 دينار منها  مبلغ ( 33,500,000) دينار يمثل مجموع الفوائض المقدر تحويلها للخزينة العامة.",
+>>>>>>> origin/khaled
       "parent_section_id": "law-2025-1-v1-art-0032",
       "display_order": 34,
       "original_text": "ب- يقدر مجموع الاستخدامات في موازنات الوحدات الحكومية للسنة المالية 2025 بمبلغ 2,006,879,000 دينار منها مبلغ ( 33,500,000) دينار يمثل مجموع الفوائض المقدر تحويلها للخزينة العامة.",
@@ -1859,61 +1896,131 @@
       "entity_id": "entity-ministry-wzr-lmly",
       "entity_slug": "ministry-wzr-lmly",
       "entity_name_ar": "وزارة المالية",
+<<<<<<< HEAD
       "entity_type": "ministry"
+=======
+      "entity_name_en": null,
+      "entity_type": "ministry",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-ministry-wzr-lkhrjy",
       "entity_slug": "ministry-wzr-lkhrjy",
       "entity_name_ar": "وزارة الخارجية",
+<<<<<<< HEAD
       "entity_type": "ministry"
+=======
+      "entity_name_en": null,
+      "entity_type": "ministry",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-lwzr",
       "entity_slug": "council-mjls-lwzr",
       "entity_name_ar": "مجلس الوزراء",
+<<<<<<< HEAD
       "entity_type": "council"
+=======
+      "entity_name_en": null,
+      "entity_type": "council",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-lm",
       "entity_slug": "council-mjls-lm",
       "entity_name_ar": "مجلس الأمة",
+<<<<<<< HEAD
       "entity_type": "council"
+=======
+      "entity_name_en": null,
+      "entity_type": "council",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-l-yn",
       "entity_slug": "council-mjls-l-yn",
       "entity_name_ar": "مجلس الأعيان",
+<<<<<<< HEAD
       "entity_type": "council"
+=======
+      "entity_name_en": null,
+      "entity_type": "council",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-lnwb",
       "entity_slug": "council-mjls-lnwb",
       "entity_name_ar": "مجلس النواب",
+<<<<<<< HEAD
       "entity_type": "council"
+=======
+      "entity_name_en": null,
+      "entity_type": "council",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-department-dyr-lmwzn-l-m",
       "entity_slug": "department-dyr-lmwzn-l-m",
       "entity_name_ar": "دائرة الموازنة العامة",
+<<<<<<< HEAD
       "entity_type": "department"
+=======
+      "entity_name_en": null,
+      "entity_type": "department",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-department-dyr-khr",
       "entity_slug": "department-dyr-khr",
       "entity_name_ar": "دائرة أخرى",
+<<<<<<< HEAD
       "entity_type": "department"
+=======
+      "entity_name_en": null,
+      "entity_type": "department",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-department-dyr-lshwwn-lflstyny",
       "entity_slug": "department-dyr-lshwwn-lflstyny",
       "entity_name_ar": "دائرة الشؤون الفلسطينية",
+<<<<<<< HEAD
       "entity_type": "department"
+=======
+      "entity_name_en": null,
+      "entity_type": "department",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-department-dyr-hkwmy",
       "entity_slug": "department-dyr-hkwmy",
       "entity_name_ar": "دائرة حكومية",
+<<<<<<< HEAD
       "entity_type": "department"
+=======
+      "entity_name_en": null,
+      "entity_type": "department",
+      "parent_entity_id": null,
+      "notes": ""
+>>>>>>> origin/khaled
     }
   ],
   "topic_assignments": [
@@ -1921,9 +2028,13 @@
       "assignment_id": "96a79f3a-6797-58a3-986c-b60f33073fb3",
       "doc_id": "537be810-dbe9-5fb3-9900-ca17ca794aa6",
       "topic_id": "topic-tax-financial-law",
+<<<<<<< HEAD
       "topic_slug": "tax-financial-law",
       "topic_name_ar": "القانون الضريبي والمالي",
       "topic_name_en": "Tax & Financial Law",
+=======
+      "topic_name_ar": "القانون الضريبي والمالي",
+>>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -1939,9 +2050,13 @@
       "assignment_id": "edaec33e-2ed2-56c9-8e04-d796964a5e4c",
       "doc_id": "537be810-dbe9-5fb3-9900-ca17ca794aa6",
       "topic_id": "topic-constitutional-administrative-law",
+<<<<<<< HEAD
       "topic_slug": "constitutional-administrative-law",
       "topic_name_ar": "القانون الدستوري والإداري",
       "topic_name_en": "Constitutional & Administrative Law",
+=======
+      "topic_name_ar": "القانون الدستوري والإداري",
+>>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.65,
       "extraction_method": "keyword",
@@ -1971,6 +2086,7 @@
       "extraction_method": "rule_based",
       "notes": ""
     }
+<<<<<<< HEAD
   ],
   "entity_roles": [
     {
@@ -2081,5 +2197,7 @@
       "parent_topic_id": null,
       "topic_level": 1
     }
+=======
+>>>>>>> origin/khaled
   ]
 }

@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1929-801",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1929-801_20260316_104541.txt",
+  "cleaned_at": "2026-03-16T10:45:48.266993+00:00",
+  "original_text": "نظام\n\nرقم 801 \n\nلسنة 1929\n\nنظام حول تأليف لجنة مكافحة الجراد/ (صادر بموجب قانون مكافحة الجراد لسنة 1928)\n\n801\n\nنظام حول تأليف لجنة مكافحة الجراد/ (صادر بموجب قانون مكافحة الجراد لسنة 1928)\n\n1929\n\nالمنشور على الصفحة3\n\nمن عدد الجريدة الرسمية رقم 218\n\n بتاريخ 02/05/1929\n\nالمادة 1\n\n1- تؤلف لجنة لمكافحة الجراد في غور الشونة واراضي غور ابي عبيدة قوامها - كل من:-\n\nقائد درك السلط - رئيسا\n\nكاتب ثاني ادارة الزراعة اعضاء.\n\n قائد مخفر الشونة اعضاء\n\nواستنادا الى المادة (9) من القانون المذكور أمنح هذه اللجنة صلاحية الحكم في مخالفات قانون مكافحة الجراد لسنة 1928\n\nالمادة 2\n\n2- يعمل بهذا النظام اعتبارا من تاريخ نشره في الجريدة الرسمية",
+  "normalized_text": "نظام\n\nرقم 801 \n\nلسنه 1929\n\nنظام حول تاليف لجنه مكافحه الجراد/ (صادر بموجب قانون مكافحه الجراد لسنه 1928)\n\n801\n\nنظام حول تاليف لجنه مكافحه الجراد/ (صادر بموجب قانون مكافحه الجراد لسنه 1928)\n\n1929\n\nالمنشور علي الصفحة3\n\nمن عدد الجريده الرسميه رقم 218\n\n بتاريخ 02/05/1929\n\nالماده 1\n\n1- تؤلف لجنه لمكافحه الجراد في غور الشونه واراضي غور ابي عبيده قوامها - كل من:-\n\nقائد درك السلط - رئيسا\n\nكاتب ثاني اداره الزراعه اعضاء.\n\n قائد مخفر الشونه اعضاء\n\nواستنادا الي الماده (9) من القانون المذكور امنح هذه اللجنه صلاحيه الحكم في مخالفات قانون مكافحه الجراد لسنه 1928\n\nالماده 2\n\n2- يعمل بهذا النظام اعتبارا من تاريخ نشره في الجريده الرسميه",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 640,
+      "chars_after": 640,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 640,
+      "chars_after": 640,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 640,
+      "chars_after": 640,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 640,
+      "chars_after": 637,
+      "changes": 3
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 637,
+      "chars_after": 637,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 637,
+      "chars_after": 625,
+      "changes": 12
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 625,
+      "chars_after": 625,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 625,
+      "chars_after": 625,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 625,
+      "chars_after": 625,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 625,
+      "chars_after": 625,
+      "changes": 0
+    }
+  ]
+}

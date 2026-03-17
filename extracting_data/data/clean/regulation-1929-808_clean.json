@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1929-808",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1929-808_20260316_104616.txt",
+  "cleaned_at": "2026-03-16T10:46:23.212613+00:00",
+  "original_text": "نظام\n\nرقم 808 \n\nلسنة 1929\n\nنظام علاوات الميدان لدائرة الاراضي\n\n808\n\nنظام علاوات الميدان لدائرة الاراضي\n\n1929\n\nالمنشور على الصفحة7\n\nمن عدد الجريدة الرسمية رقم 244\n\n بتاريخ 12/01/1929\n\nالمادة 1\n\n1 -يستعاض عن قرار علاوات الميدان الصادر في 19 شباط سنه 1928 المنشور في العدد (183) من الجريدة الرسمية الصادرة\n\nفي 10اذار سنة 1928بما ياتي: \n\nيوميا \n\n300 ملا موظفو الدرجة الاولى والثانية \n\n200 موظفو الدرجة الثالثة والرابعة \n\n140 موظفو الدرجة الخامسة والسادسة \n\n90 موظفو الدرجة السابعة والثامنة \n\n60 موظفو الدرجة التاسعة \n\n40 موظفو الدرجة العاشرة \n\nالمادة 2\n\n2- يعمل بهذا النظام من 1 كانون اول سنة 1929 اما في الاحوال التي يوجد فيها موظفون من الدرجة الاولى والثانية قانه\n\nيعمل به من 1 نيسان 1929",
+  "normalized_text": "نظام\n\nرقم 808 \n\nلسنه 1929\n\nنظام علاوات الميدان لدائره الاراضي\n\n808\n\nنظام علاوات الميدان لدائره الاراضي\n\n1929\n\nالمنشور علي الصفحة7\n\nمن عدد الجريده الرسميه رقم 244\n\n بتاريخ 12/01/1929\n\nالماده 1\n\n1 -يستعاض عن قرار علاوات الميدان الصادر في 19 شباط سنه 1928 المنشور في العدد (183) من الجريده الرسميه الصادره\n\nفي 10اذار سنه 1928بما ياتي: \n\nيوميا \n\n300 ملا موظفو الدرجه الاولي والثانيه \n\n200 موظفو الدرجه الثالثه والرابعه \n\n140 موظفو الدرجه الخامسه والسادسه \n\n90 موظفو الدرجه السابعه والثامنه \n\n60 موظفو الدرجه التاسعه \n\n40 موظفو الدرجه العاشره \n\nالماده 2\n\n2- يعمل بهذا النظام من 1 كانون اول سنه 1929 اما في الاحوال التي يوجد فيها موظفون من الدرجه الاولي والثانيه قانه\n\nيعمل به من 1 نيسان 1929",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 736,
+      "chars_after": 736,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 736,
+      "chars_after": 736,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 736,
+      "chars_after": 736,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 736,
+      "chars_after": 735,
+      "changes": 1
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 735,
+      "chars_after": 735,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 735,
+      "chars_after": 686,
+      "changes": 49
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 686,
+      "chars_after": 686,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 686,
+      "chars_after": 686,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 686,
+      "chars_after": 686,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 686,
+      "chars_after": 686,
+      "changes": 0
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "doc_slug": "regulation-1947-956",
+  "source_file": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/regulation-1947-956_20260316_104159.txt",
+  "cleaned_at": "2026-03-16T10:42:05.857391+00:00",
+  "original_text": "نظام\n\nرقم 956 \n\nلسنة 1947\n\nنظام اصول المحاكم\n\n956\n\nنظام اصول المحاكم\n\n1947\n\nالمنشور على الصفحة853\n\nالمادة 1\n\nتعدل المادة (320) من قانون اصول المحاكمات الجزائية العثماني المعدلة بالمادة (18) من قانون اصول المحاكماات الجزائية\n\n (رقم 37 لسنة 1946) كما يلي:\n\n\"يبلغ النائب العام وجميع الفرقاء في قضايا الاستئناف التي تقدم بمقتضى المواد الانف ذكرها لان يحضروا امام محكمة\n\nالاستئناف في اليوم المعين لسماع الاستئناف ، ويسمع الاستئناف علنا \". \n\nالمادة 2\n\nيعمل بهذا النظام من تاريخ نشره في الجريدة الرسمية.\n\nفي 3 شعبان سنة 1366 الموافق 21 حزيران سنة 1947",
+  "normalized_text": "نظام\n\nرقم 956 \n\nلسنه 1947\n\nنظام اصول المحاكم\n\n956\n\nنظام اصول المحاكم\n\n1947\n\nالمنشور علي الصفحة853\n\nالماده 1\n\nتعدل الماده (320) من قانون اصول المحاكمات الجزائيه العثماني المعدله بالماده (18) من قانون اصول المحاكماات الجزائيه\n\n (رقم 37 لسنه 1946) كما يلي:\n\n\"يبلغ النائب العام وجميع الفرقاء في قضايا الاستئناف التي تقدم بمقتضي المواد الانف ذكرها لان يحضروا امام محكمه\n\nالاستئناف في اليوم المعين لسماع الاستئناف ، ويسمع الاستئناف علنا \". \n\nالماده 2\n\nيعمل بهذا النظام من تاريخ نشره في الجريده الرسميه.\n\nفي 3 شعبان سنه 1366 الموافق 21 حزيران سنه 1947",
+  "cleaning_rules_applied": [
+    "strip_html_artifacts",
+    "remove_zero_width",
+    "remove_tatweel",
+    "remove_harakat",
+    "remove_page_markers",
+    "normalize_spaces",
+    "convert_arabic_to_western_digits",
+    "normalize_alef",
+    "normalize_tamarbouta",
+    "normalize_yeh"
+  ],
+  "cleaning_log": [
+    {
+      "rule": "strip_html_artifacts",
+      "chars_before": 551,
+      "chars_after": 551,
+      "changes": 0
+    },
+    {
+      "rule": "remove_zero_width",
+      "chars_before": 551,
+      "chars_after": 551,
+      "changes": 0
+    },
+    {
+      "rule": "remove_tatweel",
+      "chars_before": 551,
+      "chars_after": 551,
+      "changes": 0
+    },
+    {
+      "rule": "remove_harakat",
+      "chars_before": 551,
+      "chars_after": 550,
+      "changes": 1
+    },
+    {
+      "rule": "remove_page_markers",
+      "chars_before": 550,
+      "chars_after": 550,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_spaces",
+      "chars_before": 550,
+      "chars_after": 544,
+      "changes": 6
+    },
+    {
+      "rule": "convert_arabic_to_western_digits",
+      "chars_before": 544,
+      "chars_after": 544,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_alef",
+      "chars_before": 544,
+      "chars_after": 544,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_tamarbouta",
+      "chars_before": 544,
+      "chars_after": 544,
+      "changes": 0
+    },
+    {
+      "rule": "normalize_yeh",
+      "chars_before": 544,
+      "chars_after": 544,
+      "changes": 0
+    }
+  ]
+}
