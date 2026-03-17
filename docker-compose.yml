@@ -23,6 +23,8 @@ services:
         condition: service_started
       nebula-graphd:
         condition: service_started
+    ports:
+      - "${BACKEND_PORT:-8001}:8001"
     networks:
       - nebula-net
     healthcheck:
@@ -50,6 +52,8 @@ services:
     depends_on:
       nGQL:
         condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
     networks:
       - nebula-net
     healthcheck:

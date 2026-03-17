@@ -16,6 +16,12 @@ from app.api.sessions import router as sessions_router
 from app.api.stream import QueueLogHandler, router as stream_router
 from app.api.upload import router as upload_router
 from app.api.users import router as users_router
+from app.api.v2_amendment_impact import router as v2_amendment_impact_router
+from app.api.v2_conflicts import router as v2_conflicts_router
+from app.api.v2_drafting import router as v2_drafting_router
+from app.api.v2_obligations import router as v2_obligations_router
+from app.api.v2_simulations import router as v2_simulations_router
+from app.api.v2_time_machine import router as v2_time_machine_router
 from app.core.config import settings
 from app.db.postgres import AsyncSessionLocal
 from app.db.schema_sync import sync_runtime_schema
@@ -70,6 +76,12 @@ app.include_router(dashboard_router)
 app.include_router(upload_router)
 app.include_router(legislation_router)
 app.include_router(stream_router)
+app.include_router(v2_amendment_impact_router)
+app.include_router(v2_time_machine_router)
+app.include_router(v2_obligations_router)
+app.include_router(v2_conflicts_router)
+app.include_router(v2_drafting_router)
+app.include_router(v2_simulations_router)
 
 
 @app.get("/health")

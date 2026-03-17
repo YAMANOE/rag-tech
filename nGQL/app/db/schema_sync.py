@@ -12,6 +12,16 @@ CANONICAL_PERMISSIONS = [
     ("assistant.query", "Use the legal assistant and persist chat sessions.", "chatbot", "query"),
     ("audit.read", "View immutable audit log records.", "audit", "read"),
     ("conflict.read", "Read graph-native conflict analysis results.", "conflict", "read"),
+    ("impact.read", "Read amendment impact analysis and history.", "metadata", "read"),
+    ("impact.analyze", "Run amendment impact analysis.", "metadata", "query"),
+    ("timeline.read", "Read law/version time-machine timeline data.", "metadata", "read"),
+    ("obligation.read", "Read extracted compliance obligations.", "metadata", "read"),
+    ("obligation.extract", "Run obligation extraction pipeline for pilot scope.", "metadata", "create"),
+    ("obligation.review", "Review and override extracted obligations.", "metadata", "approve"),
+    ("conflict.v2.read", "Read conflict v2 taxonomy and explanations.", "conflict", "read"),
+    ("conflict.v2.analyze", "Run conflict v2 analysis and taxonomy mapping.", "conflict", "query"),
+    ("drafting.review", "Run legislative drafting assistant reviews.", "metadata", "query"),
+    ("simulation.run", "Run what-if amendment simulations.", "metadata", "query"),
     ("user.read", "Read user directory and role assignments.", "user", "read"),
     ("user.write", "Create, update, and delete users and role assignments.", "user", "manage"),
 ]
@@ -25,12 +35,26 @@ ROLE_PERMISSIONS = {
         "assistant.query",
         "audit.read",
         "conflict.read",
+        "impact.read",
+        "impact.analyze",
+        "timeline.read",
+        "obligation.read",
+        "obligation.extract",
+        "obligation.review",
+        "conflict.v2.read",
+        "conflict.v2.analyze",
+        "drafting.review",
+        "simulation.run",
         "user.read",
     ],
     "viewer": [
         "regulation.read",
         "assistant.query",
         "conflict.read",
+        "impact.read",
+        "timeline.read",
+        "obligation.read",
+        "conflict.v2.read",
     ],
 }
 
@@ -149,6 +173,284 @@ SCHEMA_SQL = [
     """
     CREATE INDEX IF NOT EXISTS idx_analysis_conflicts_doc_lookup
         ON analysis.conflicts (source_doc_slug, target_doc_slug);
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.decision_traces (
+        trace_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        engine TEXT NOT NULL,
+        run_ref TEXT,
+        input_snapshot JSONB NOT NULL DEFAULT '{}'::jsonb,
+        rules_applied JSONB NOT NULL DEFAULT '[]'::jsonb,
+        model_calls JSONB NOT NULL DEFAULT '[]'::jsonb,
+        evidence_refs JSONB NOT NULL DEFAULT '[]'::jsonb,
+        final_decision JSONB NOT NULL DEFAULT '{}'::jsonb,
+        confidence_breakdown JSONB NOT NULL DEFAULT '{}'::jsonb,
+        human_review_required BOOLEAN NOT NULL DEFAULT FALSE,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_decision_traces_engine_created_at
+        ON analysis.decision_traces (engine, created_at DESC);
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.legal_events (
+        event_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        event_type TEXT NOT NULL,
+        doc_slug TEXT NOT NULL,
+        version_id TEXT,
+        article_id TEXT,
+        event_date DATE,
+        source_ref TEXT,
+        payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+        confidence NUMERIC(5,4) NOT NULL DEFAULT 1.0,
+        is_inferred BOOLEAN NOT NULL DEFAULT FALSE,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_legal_events_doc_date
+        ON analysis.legal_events (doc_slug, event_date);
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.validity_intervals (
+        interval_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        doc_slug TEXT NOT NULL,
+        version_id TEXT,
+        article_id TEXT,
+        valid_from DATE,
+        valid_to DATE,
+        is_current BOOLEAN NOT NULL DEFAULT FALSE,
+        source_ref TEXT,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_validity_intervals_doc_range
+        ON analysis.validity_intervals (doc_slug, valid_from, valid_to);
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.reference_links (
+        link_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        source_doc_slug TEXT NOT NULL,
+        source_article_id TEXT,
+        target_doc_slug TEXT NOT NULL,
+        target_article_id TEXT,
+        link_type TEXT NOT NULL,
+        confidence NUMERIC(5,4) NOT NULL DEFAULT 1.0,
+        evidence JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_reference_links_source_target
+        ON analysis.reference_links (source_doc_slug, target_doc_slug, link_type);
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.amendment_impact_runs (
+        run_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        source_doc_slug TEXT NOT NULL,
+        as_of_date DATE,
+        max_depth INTEGER NOT NULL DEFAULT 3,
+        include_speculative BOOLEAN NOT NULL DEFAULT TRUE,
+        status TEXT NOT NULL DEFAULT 'running'
+            CHECK (status IN ('running', 'completed', 'failed')),
+        summary JSONB NOT NULL DEFAULT '{}'::jsonb,
+        metrics JSONB NOT NULL DEFAULT '{}'::jsonb,
+        trace_id UUID REFERENCES analysis.decision_traces(trace_id) ON DELETE SET NULL,
+        started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        finished_at TIMESTAMPTZ
+    );
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_amendment_impact_runs_doc_started
+        ON analysis.amendment_impact_runs (source_doc_slug, started_at DESC);
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.amendment_impacts (
+        impact_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        run_id UUID NOT NULL REFERENCES analysis.amendment_impact_runs(run_id) ON DELETE CASCADE,
+        source_doc_slug TEXT NOT NULL,
+        target_doc_slug TEXT NOT NULL,
+        target_section_id TEXT,
+        impact_type TEXT NOT NULL CHECK (impact_type IN ('direct', 'indirect', 'speculative')),
+        severity TEXT NOT NULL CHECK (severity IN ('minor', 'major', 'critical')),
+        impact_score NUMERIC(6,5) NOT NULL,
+        confidence NUMERIC(6,5) NOT NULL,
+        affected_sectors JSONB NOT NULL DEFAULT '[]'::jsonb,
+        stakeholders JSONB NOT NULL DEFAULT '[]'::jsonb,
+        reasoning_text TEXT NOT NULL,
+        evidence_refs JSONB NOT NULL DEFAULT '[]'::jsonb,
+        review_recommendation TEXT NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_amendment_impacts_run_score
+        ON analysis.amendment_impacts (run_id, impact_score DESC);
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.amendment_impact_evidence (
+        evidence_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        impact_id UUID NOT NULL REFERENCES analysis.amendment_impacts(impact_id) ON DELETE CASCADE,
+        evidence_type TEXT NOT NULL,
+        source_ref TEXT,
+        payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_amendment_impact_evidence_impact
+        ON analysis.amendment_impact_evidence (impact_id, created_at DESC);
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.obligation_records (
+        obligation_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        doc_slug TEXT NOT NULL,
+        section_id TEXT NOT NULL,
+        obligation_text TEXT NOT NULL,
+        obligated_party TEXT,
+        deadline_text TEXT,
+        penalty_text TEXT,
+        regulator_text TEXT,
+        required_documents JSONB NOT NULL DEFAULT '[]'::jsonb,
+        exceptions_text TEXT,
+        conditions_text TEXT,
+        sector TEXT,
+        confidence NUMERIC(6,5) NOT NULL DEFAULT 0.5,
+        evidence JSONB NOT NULL DEFAULT '[]'::jsonb,
+        status TEXT NOT NULL DEFAULT 'review_required'
+            CHECK (status IN ('draft', 'published', 'review_required', 'overridden')),
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        UNIQUE (doc_slug, section_id, obligation_text)
+    );
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_obligation_records_sector_status
+        ON analysis.obligation_records (sector, status, confidence DESC);
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.obligation_reviews (
+        review_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        obligation_id UUID NOT NULL REFERENCES analysis.obligation_records(obligation_id) ON DELETE CASCADE,
+        reviewer_user_id UUID REFERENCES authz.users(user_id) ON DELETE SET NULL,
+        decision TEXT NOT NULL CHECK (decision IN ('approve', 'override', 'needs_review')),
+        notes TEXT,
+        overrides JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.obligation_change_alerts (
+        alert_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        obligation_id UUID NOT NULL REFERENCES analysis.obligation_records(obligation_id) ON DELETE CASCADE,
+        change_type TEXT NOT NULL,
+        message TEXT NOT NULL,
+        is_read BOOLEAN NOT NULL DEFAULT FALSE,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.conflict_records_v2 (
+        conflict_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        source_conflict_key TEXT NOT NULL,
+        conflict_taxonomy TEXT NOT NULL,
+        severity TEXT NOT NULL CHECK (severity IN ('minor', 'major', 'critical')),
+        confidence NUMERIC(6,5) NOT NULL,
+        source_doc_slug TEXT NOT NULL,
+        target_doc_slug TEXT,
+        source_section_id TEXT,
+        target_section_id TEXT,
+        explanation_summary TEXT NOT NULL,
+        evidence_refs JSONB NOT NULL DEFAULT '[]'::jsonb,
+        resolution_principle TEXT NOT NULL,
+        trace_id UUID REFERENCES analysis.decision_traces(trace_id) ON DELETE SET NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_conflict_records_v2_lookup
+        ON analysis.conflict_records_v2 (conflict_taxonomy, severity, confidence DESC);
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.conflict_explanations (
+        explanation_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        conflict_id UUID NOT NULL REFERENCES analysis.conflict_records_v2(conflict_id) ON DELETE CASCADE,
+        trace_id UUID REFERENCES analysis.decision_traces(trace_id) ON DELETE SET NULL,
+        explanation_text TEXT NOT NULL,
+        resolution_principle TEXT NOT NULL,
+        rationale_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.conflict_resolution_candidates (
+        candidate_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        conflict_id UUID NOT NULL REFERENCES analysis.conflict_records_v2(conflict_id) ON DELETE CASCADE,
+        principle TEXT NOT NULL,
+        confidence NUMERIC(6,5) NOT NULL,
+        explanation TEXT NOT NULL,
+        is_recommended BOOLEAN NOT NULL DEFAULT FALSE,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.draft_review_runs (
+        run_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        trace_id UUID REFERENCES analysis.decision_traces(trace_id) ON DELETE SET NULL,
+        source_doc_slug TEXT,
+        draft_text TEXT NOT NULL,
+        quality_score INTEGER NOT NULL,
+        summary JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.draft_review_findings (
+        finding_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        run_id UUID NOT NULL REFERENCES analysis.draft_review_runs(run_id) ON DELETE CASCADE,
+        finding_category TEXT NOT NULL,
+        severity TEXT NOT NULL CHECK (severity IN ('minor', 'major', 'critical')),
+        finding_text TEXT NOT NULL,
+        cited_refs JSONB NOT NULL DEFAULT '[]'::jsonb,
+        recommendation TEXT,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.simulation_runs (
+        run_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        trace_id UUID REFERENCES analysis.decision_traces(trace_id) ON DELETE SET NULL,
+        scenario_type TEXT NOT NULL,
+        source_doc_slug TEXT,
+        proposal_text TEXT NOT NULL,
+        summary JSONB NOT NULL DEFAULT '{}'::jsonb,
+        confidence JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.simulation_findings (
+        finding_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        run_id UUID NOT NULL REFERENCES analysis.simulation_runs(run_id) ON DELETE CASCADE,
+        finding_category TEXT NOT NULL,
+        severity TEXT NOT NULL CHECK (severity IN ('minor', 'major', 'critical')),
+        finding_text TEXT NOT NULL,
+        affected_doc_slug TEXT,
+        evidence_refs JSONB NOT NULL DEFAULT '[]'::jsonb,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS analysis.simulation_recommendations (
+        recommendation_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        run_id UUID NOT NULL REFERENCES analysis.simulation_runs(run_id) ON DELETE CASCADE,
+        recommendation_type TEXT NOT NULL,
+        recommendation_text TEXT NOT NULL,
+        priority INTEGER NOT NULL DEFAULT 1,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
     """,
     """
     CREATE OR REPLACE FUNCTION authz.ensure_chat_partition_for(target_ts timestamptz)

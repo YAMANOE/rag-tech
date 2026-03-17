@@ -129,6 +129,14 @@ class Settings(BaseSettings):
     bootstrap_max_documents: Annotated[int, Field(ge=0)] = Field(
         default=0, alias="BOOTSTRAP_MAX_DOCUMENTS"
     )
+    obligation_pilot_doc_slug_allowlist: str = Field(
+        default="",
+        alias="OBLIGATION_PILOT_DOC_SLUG_ALLOWLIST",
+    )
+    obligation_pilot_topic_keywords: str = Field(
+        default="تجاري,التجارة,الشركات,commercial,companies,business",
+        alias="OBLIGATION_PILOT_TOPIC_KEYWORDS",
+    )
 
     # ── Validators ───────────────────────────────────────────────────────
     @field_validator("gemini_model", mode="before")

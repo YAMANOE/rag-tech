@@ -204,6 +204,27 @@ FastAPI owns the application APIs:
 
 The Next.js API routes still exist, but only as same-origin transport proxies.
 
+## Legal Intelligence v2 APIs
+
+Wave vNext introduces a parallel `/api/v2` layer (without breaking `/api/v1`):
+
+- `POST /api/v2/amendment-impact/analyze`
+- `GET /api/v2/amendment-impact/runs/{run_id}`
+- `GET /api/v2/amendment-impact/laws/{doc_slug}`
+- `GET /api/v2/time-machine/laws/{doc_slug}`
+- `GET /api/v2/time-machine/as-of`
+- `GET /api/v2/time-machine/diff`
+- `POST /api/v2/obligations/extract`
+- `GET /api/v2/obligations`
+- `POST /api/v2/obligations/{obligation_id}/review`
+- `POST /api/v2/conflicts/analyze`
+- `GET /api/v2/conflicts`
+- `GET /api/v2/conflicts/{conflict_id}/explain`
+- `POST /api/v2/drafting/review`
+- `POST /api/v2/simulations/what-if`
+
+Frontend integration contract for these endpoints is documented in [`KA_wave.md`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/KA_wave.md).
+
 ## Conflict Engine
 
 Conflicts are now graph-native. Detection reads NebulaGraph metadata and edges, then persists normalized conflict records into PostgreSQL `analysis.conflicts`.
