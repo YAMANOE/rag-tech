@@ -1,10 +1,6 @@
 {
   "doc_slug": "law-2025-13",
-<<<<<<< HEAD
-  "structured_at": "2026-03-15T07:16:37.710866+00:00",
-=======
   "structured_at": "2026-03-16T09:34:12.311171+00:00",
->>>>>>> origin/khaled
   "document": {
     "doc_id": "3de5acd6-ee47-5726-940a-20dd981e36ca",
     "doc_slug": "law-2025-13",
@@ -22,27 +18,11 @@
     "status": "active",
     "status_normalized": "active",
     "source_status_text": "نافذ",
-<<<<<<< HEAD
-    "legal_basis_text": "بمقتضى المادة (31) من الدستور",
-=======
     "legal_basis_text": "بمقتضى أحكام هذا القانون والأنظمة الصادرة بمقتضاه ومؤسس من قبل أشخاص طبيعيين أو اعتباريين أو كليهما يرتبطون طوعاً من خلال ملكيتهم المشتركة وإدارتهم المنتخبة لتحقيق أهدافهم التعاونية المشتركة.",
->>>>>>> origin/khaled
     "applicability_scope": "entity_specific",
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3436&LegislationType=2&isMod=false",
-<<<<<<< HEAD
-    "fetch_date": "2026-03-14T17:58:20.977558+00:00",
-    "raw_html_path": "",
-    "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-2025-13_20260314_175810.txt",
-    "clean_json_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/clean/law-2025-13_clean.json",
-    "needs_review": false,
-    "has_attachment": false,
-    "notes": "",
-    "primary_topic": "topic-commercial-law",
-    "primary_topic_ar": "القانون التجاري",
-    "primary_topic_confidence": 0.9
-=======
     "fetch_date": "2026-03-16T09:34:12.296014+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-2025-13_20260316_093403.txt",
@@ -50,7 +30,6 @@
     "needs_review": false,
     "has_attachment": false,
     "notes": ""
->>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -81,15 +60,9 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
-<<<<<<< HEAD
-      "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون التعاونيات رقم 13 لسنة 2025\n13\nقانون التعاونيات\n2025\nبمقتضى المادة (31) من الدستور\nالمنشور على الصفحة3072 من عدد الجريدة الرسمية رقم 5996 بتاريخ 06/16/2025",
-      "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون التعاونيات رقم 13 لسنه 2025\n13\nقانون التعاونيات\n2025\nبمقتضي الماده (31) من الدستور\nالمنشور علي الصفحة3072 من عدد الجريده الرسميه رقم 5996 بتاريخ 06/16/2025",
-      "word_count": 33,
-=======
       "original_text": "قانون\nرقم 13 \nلسنة 2025\nقانون التعاونيات\n13\nقانون التعاونيات\n2025\n بمقتضى المادة (31) من الدستور\nالمنشور على الصفحة3072\nمن عدد الجريدة الرسمية رقم 5996\n بتاريخ 06/16/2025",
       "normalized_text": "قانون\nرقم 13 \nلسنه 2025\nقانون التعاونيات\n13\nقانون التعاونيات\n2025\n بمقتضي الماده (31) من الدستور\nالمنشور علي الصفحة3072\nمن عدد الجريده الرسميه رقم 5996\n بتاريخ 06/16/2025",
       "word_count": 27,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -1691,80 +1664,51 @@
       "entity_id": "entity-ministry-wzr-ldr-lmhly",
       "entity_slug": "ministry-wzr-ldr-lmhly",
       "entity_name_ar": "وزارة الإدارة المحلية",
-<<<<<<< HEAD
-      "entity_type": "ministry"
-=======
       "entity_name_en": null,
       "entity_type": "ministry",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-ministry-wzr-ltkhtyt-wlt-wn-ldwly",
       "entity_slug": "ministry-wzr-ltkhtyt-wlt-wn-ldwly",
       "entity_name_ar": "وزارة التخطيط والتعاون الدولي",
-<<<<<<< HEAD
-      "entity_type": "ministry"
-=======
       "entity_name_en": null,
       "entity_type": "ministry",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-ministry-wzr-lsn-wltjr-wltmwyn",
       "entity_slug": "ministry-wzr-lsn-wltjr-wltmwyn",
       "entity_name_ar": "وزارة الصناعة والتجارة والتموين",
-<<<<<<< HEAD
-      "entity_type": "ministry"
-=======
       "entity_name_en": null,
       "entity_type": "ministry",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-authority-hyy-drth",
       "entity_slug": "authority-hyy-drth",
       "entity_name_ar": "هيئة إدارته",
-<<<<<<< HEAD
-      "entity_type": "authority"
-=======
       "entity_name_en": null,
       "entity_type": "authority",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-dr-lmwss",
       "entity_slug": "council-mjls-dr-lmwss",
       "entity_name_ar": "مجلس إدارة المؤسسة",
-<<<<<<< HEAD
-      "entity_type": "council"
-=======
       "entity_name_en": null,
       "entity_type": "council",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-lwzr",
       "entity_slug": "council-mjls-lwzr",
       "entity_name_ar": "مجلس الوزراء",
-<<<<<<< HEAD
-      "entity_type": "council"
-    },
-    {
-      "entity_id": "entity-council-mjls-ldr",
-      "entity_slug": "council-mjls-ldr",
-      "entity_name_ar": "مجلس الإدارة",
-      "entity_type": "council"
-=======
       "entity_name_en": null,
       "entity_type": "council",
       "parent_entity_id": null,
@@ -1778,7 +1722,6 @@
       "entity_type": "council",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     }
   ],
   "topic_assignments": [
@@ -1786,13 +1729,7 @@
       "assignment_id": "1f5b233d-32f6-58d6-a971-4768fa456866",
       "doc_id": "3de5acd6-ee47-5726-940a-20dd981e36ca",
       "topic_id": "topic-commercial-law",
-<<<<<<< HEAD
-      "topic_slug": "commercial-law",
       "topic_name_ar": "القانون التجاري",
-      "topic_name_en": "Commercial Law",
-=======
-      "topic_name_ar": "القانون التجاري",
->>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 0.9,
       "extraction_method": "keyword",
@@ -1807,13 +1744,7 @@
       "assignment_id": "9b885a07-dc76-58e9-9189-9b1437619278",
       "doc_id": "3de5acd6-ee47-5726-940a-20dd981e36ca",
       "topic_id": "topic-civil-law",
-<<<<<<< HEAD
-      "topic_slug": "civil-law",
       "topic_name_ar": "القانون المدني",
-      "topic_name_en": "Civil Law",
-=======
-      "topic_name_ar": "القانون المدني",
->>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.6,
       "extraction_method": "keyword",
@@ -1829,13 +1760,7 @@
       "assignment_id": "70c15d50-a0f5-59b8-abe0-e2a78f839be9",
       "doc_id": "3de5acd6-ee47-5726-940a-20dd981e36ca",
       "topic_id": "topic-constitutional-administrative-law",
-<<<<<<< HEAD
-      "topic_slug": "constitutional-administrative-law",
       "topic_name_ar": "القانون الدستوري والإداري",
-      "topic_name_en": "Constitutional & Administrative Law",
-=======
-      "topic_name_ar": "القانون الدستوري والإداري",
->>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.5,
       "extraction_method": "keyword",
@@ -1862,83 +1787,5 @@
       "extraction_method": "rule_based",
       "notes": ""
     }
-<<<<<<< HEAD
-  ],
-  "entity_roles": [
-    {
-      "role_id": "2ba603dd-8c9e-5d2c-aaad-9d7f4a567a5e",
-      "doc_id": "3de5acd6-ee47-5726-940a-20dd981e36ca",
-      "entity_id": "entity-ministry-wzr-ldr-lmhly",
-      "entity_name_ar": "وزارة الإدارة المحلية",
-      "role": "issuer",
-      "extracted_text": "وزارة الإدارة المحلية",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "7dad9caa-20c3-5ba1-8b36-3d1e290216cc",
-      "doc_id": "3de5acd6-ee47-5726-940a-20dd981e36ca",
-      "entity_id": "entity-ministry-wzr-ltkhtyt-wlt-wn-ldwly",
-      "entity_name_ar": "وزارة التخطيط والتعاون الدولي",
-      "role": "mentioned",
-      "extracted_text": "وزارة التخطيط والتعاون الدولي",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "734bdf5e-347a-512d-94fa-f74ee04a0178",
-      "doc_id": "3de5acd6-ee47-5726-940a-20dd981e36ca",
-      "entity_id": "entity-ministry-wzr-lsn-wltjr-wltmwyn",
-      "entity_name_ar": "وزارة الصناعة والتجارة والتموين",
-      "role": "mentioned",
-      "extracted_text": "وزارة الصناعة والتجارة والتموين",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "15e6c08b-e00f-5d22-ab9c-afba886b37a1",
-      "doc_id": "3de5acd6-ee47-5726-940a-20dd981e36ca",
-      "entity_id": "entity-authority-hyy-drth",
-      "entity_name_ar": "هيئة إدارته",
-      "role": "mentioned",
-      "extracted_text": "هيئة إدارته",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "bb79a144-2f53-52da-927f-16b4c4662ed9",
-      "doc_id": "3de5acd6-ee47-5726-940a-20dd981e36ca",
-      "entity_id": "entity-council-mjls-dr-lmwss",
-      "entity_name_ar": "مجلس إدارة المؤسسة",
-      "role": "mentioned",
-      "extracted_text": "مجلس إدارة المؤسسة",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "8905ddbd-7cff-5602-8364-f32378db2e15",
-      "doc_id": "3de5acd6-ee47-5726-940a-20dd981e36ca",
-      "entity_id": "entity-council-mjls-lwzr",
-      "entity_name_ar": "مجلس الوزراء",
-      "role": "mentioned",
-      "extracted_text": "مجلس الوزراء",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "e16a0e04-203d-517a-beb2-56bbf7e638ae",
-      "doc_id": "3de5acd6-ee47-5726-940a-20dd981e36ca",
-      "entity_id": "entity-council-mjls-ldr",
-      "entity_name_ar": "مجلس الإدارة",
-      "role": "mentioned",
-      "extracted_text": "مجلس إدارة",
-      "extraction_method": "rule_based"
-    }
-  ],
-  "topics": [
-    {
-      "topic_id": "topic-commercial-law",
-      "topic_slug": "commercial-law",
-      "topic_name_ar": "القانون التجاري",
-      "topic_name_en": "Commercial Law",
-      "parent_topic_id": null,
-      "topic_level": 1
-    }
-=======
->>>>>>> origin/khaled
   ]
 }

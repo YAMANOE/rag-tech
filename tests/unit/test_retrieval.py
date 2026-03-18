@@ -34,6 +34,13 @@ def test_merge_ranked_rows_deduplicates_by_doc_section_and_passage() -> None:
     assert rows[0]["doc_slug"] == "law-2"
 
 
+def test_tokenize_query_expands_english_legal_terms() -> None:
+    tokens = retrieval._tokenize_query("what is bribery punishment in jordanian commercial law")
+    assert "رشوة" in tokens
+    assert "عقوبة" in tokens
+    assert "تجارة" in tokens
+
+
 @pytest.mark.asyncio
 async def test_query_hybrid_context_merges_metadata_semantic_and_keyword(monkeypatch: pytest.MonkeyPatch) -> None:
     async def fake_metadata(query_text: str, top_k: int = 3):
@@ -50,6 +57,7 @@ async def test_query_hybrid_context_merges_metadata_semantic_and_keyword(monkeyp
     monkeypatch.setattr(retrieval, "query_documents_by_metadata", fake_metadata)
     monkeypatch.setattr(retrieval, "query_passages_by_keyword", fake_keyword)
     monkeypatch.setattr(retrieval, "query_similar_passages_by_embedding", fake_semantic)
+    monkeypatch.setattr(retrieval, "_enrich_rows_with_titles_sync", lambda rows: rows)
 
     rows = await retrieval.query_hybrid_context(query_text="قانون التجارة", query_embedding=[0.1, 0.2], top_k=6)
-    assert [row["doc_slug"] for row in rows] == ["law-semantic", "law-keyword", "law-meta"]
+    assert [row["doc_slug"] for row in rows] == ["law-meta", "law-semantic", "law-keyword"]

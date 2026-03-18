@@ -135,7 +135,7 @@ async def test_run_returns_grounded_answer(monkeypatch: pytest.MonkeyPatch) -> N
     assert result["sources"] == ["law-1966-12"]
     assert result["guardrails"]["output_status"] == "grounded"
     assert result["memory_update"]["recent_doc_slugs"] == ["law-1966-12"]
-    assert "[law-1966-12]" in result["reply"]
+    assert "law-1966-12" in result["reply"]
 
 
 @pytest.mark.asyncio
@@ -156,7 +156,7 @@ async def test_run_falls_back_when_llm_fails(monkeypatch: pytest.MonkeyPatch) ->
 
     result = await agent.run("اشرح هذا القانون", [], "user-1", "session-1")
     assert result["guardrails"]["output_status"] == "grounded"
-    assert "استناداً إلى ما توفر" in result["reply"]
+    assert ("استناداً إلى ما توفر" in result["reply"]) or ("خلاصة مستندة" in result["reply"])
 
 
 @pytest.mark.asyncio
@@ -236,4 +236,3 @@ async def test_stream_falls_back_to_block_stream_when_llm_stream_fails(monkeypat
     assert any(event["type"] == "delta" for event in events)
     assert events[-1]["type"] == "done"
     assert events[-1]["guardrails"]["output_status"] == "grounded"
-

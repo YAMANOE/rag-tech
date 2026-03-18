@@ -195,7 +195,7 @@ def _get_authenticated_session(pool: ConnectionPool):
 
 def init_nebula_schema() -> None:
     config = Config()
-    config.max_connection_pool_size = 5
+    config.max_connection_pool_size = 256
 
     pool = ConnectionPool()
     ok = False

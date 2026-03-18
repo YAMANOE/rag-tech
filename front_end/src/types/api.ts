@@ -22,6 +22,13 @@ export interface Regulation {
   titleEn:      string;
   status:       "active" | "superseded" | "draft" | "repealed";
   category:     string;
+  docTypeKey?:  "law" | "regulation" | "instructions" | "agreement" | "other";
+  docTypeLabel?: string;
+  docNumber?:   string;
+  issueYear?:   string;
+  numberApplicable?: boolean;
+  officialReference?: string;
+  numberSource?: string;
   publishedAt:  string; // ISO date
   sourceUrl?:   string;
   conflictCount: number;
@@ -45,8 +52,13 @@ export interface LegislationDocumentDetail {
   title_ar: string;
   title_en: string;
   doc_type: string;
+  doc_type_key?: "law" | "regulation" | "instructions" | "agreement" | "other";
+  doc_type_label?: string;
   doc_number: string;
   issue_year: string;
+  number_applicable?: boolean;
+  official_reference?: string;
+  number_source?: string;
   publication_date: string;
   effective_date: string;
   status_normalized: string;
@@ -119,7 +131,7 @@ export interface AdminUser {
 // ── Audit Log ─────────────────────────────────────────────────────────────────
 export interface AuditLog {
   id:          string;
-  actorEmail:  string;
+  userId:  string;
   actionCode:  string;
   resourceType: string;
   resourceId:  string | null;
@@ -228,4 +240,113 @@ export interface GraphLink {
 export interface ConflictGraph {
   nodes: GraphNode[];
   links: GraphLink[];
+}
+
+// ── V2 Legal Intelligence Types ──────────────────────────────────────────────
+
+export interface AmendmentImpactResult {
+  run_id: string;
+  summary: Record<string, unknown>;
+  impacts: Array<{
+    target_doc_slug: string;
+    impact_type: "direct" | "indirect" | "speculative";
+    severity: "minor" | "major" | "critical";
+    impact_score: number;
+    confidence: number;
+    reasoning_text: string;
+    affected_sectors: string[];
+    stakeholders: string[];
+    review_recommendation: string;
+  }>;
+  metrics: Record<string, unknown>;
+  confidence: Record<string, unknown>;
+  explainability: ExplainabilityBlock;
+}
+
+export interface ExplainabilityBlock {
+  trace_id: string;
+  rules_applied: Array<{ rule: string }>;
+  model_steps: unknown[];
+  inference_vs_explicit: {
+    explicit_text_evidence: boolean;
+    machine_inference: boolean;
+  };
+}
+
+export interface LawTimeline {
+  doc_slug: string;
+  title_ar: string;
+  versions: Array<{
+    version_id: string;
+    version_label: string;
+    effective_from: string;
+    effective_to: string;
+    is_current: boolean;
+  }>;
+  events: Array<{
+    event_type: string;
+    event_date: string;
+    source_ref: string;
+    payload: Record<string, unknown>;
+  }>;
+  explainability: ExplainabilityBlock;
+}
+
+export interface ObligationRecord {
+  obligation_id: string;
+  doc_slug: string;
+  section_id: string;
+  obligation_text: string;
+  obligated_party: string | null;
+  deadline_text: string | null;
+  penalty_text: string | null;
+  regulator_text: string | null;
+  required_documents: string[];
+  sector: string | null;
+  confidence: number;
+  status: "draft" | "published" | "review_required" | "overridden";
+}
+
+export interface ConflictV2Record {
+  conflict_id: string;
+  source_conflict_key: string;
+  conflict_taxonomy: string;
+  severity: "minor" | "major" | "critical";
+  confidence: number;
+  source_doc_slug: string;
+  target_doc_slug: string | null;
+  explanation_summary: string;
+  resolution_principle: string;
+}
+
+export interface DraftReviewResult {
+  run_id: string;
+  quality_score: number;
+  findings: Array<{
+    finding_category: string;
+    severity: "minor" | "major" | "critical";
+    finding_text: string;
+    recommendation: string | null;
+  }>;
+  evidence: Array<Record<string, unknown>>;
+  confidence: Record<string, unknown>;
+  explainability: ExplainabilityBlock;
+}
+
+export interface SimulationResult {
+  run_id: string;
+  summary: Record<string, unknown>;
+  findings: Array<{
+    finding_category: string;
+    severity: "minor" | "major" | "critical";
+    finding_text: string;
+    affected_doc_slug: string | null;
+  }>;
+  recommendations: Array<{
+    recommendation_type: string;
+    recommendation_text: string;
+    priority: number;
+  }>;
+  confidence: Record<string, unknown>;
+  explainability: ExplainabilityBlock;
 }

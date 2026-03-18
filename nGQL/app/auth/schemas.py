@@ -30,6 +30,7 @@ class AccessTokenPayload:
 
 class CurrentUser(BaseModel):
     userId: str
+    id: str | None = None
     email: str
     fullName: str
     roles: list[RoleCode]

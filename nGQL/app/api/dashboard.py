@@ -20,7 +20,10 @@ async def dashboard_stats(
     _: Principal = Depends(require_permissions("user.read")),
     db: AsyncSession = Depends(get_db_session),
 ) -> dict[str, Any]:
-    documents = await list_all_documents()
+    try:
+        documents = await list_all_documents()
+    except Exception:
+        documents = []
 
     counts_result = await db.execute(
         text(
@@ -28,7 +31,9 @@ async def dashboard_stats(
             SELECT
               (SELECT COUNT(*) FROM authz.users WHERE is_deleted = FALSE) AS total_users,
               (SELECT COUNT(*) FROM authz.users WHERE is_deleted = FALSE AND is_active = TRUE) AS active_users,
+              (SELECT COUNT(*) FROM authz.chat_sessions) AS total_sessions,
               (SELECT COUNT(*) FROM authz.chat_sessions WHERE session_status = 'active') AS active_sessions,
+              (SELECT COUNT(*) FROM authz.chat_messages) AS total_messages,
               (SELECT COUNT(*) FROM analysis.conflicts WHERE status IN ('open', 'reviewed')) AS open_conflicts,
               (SELECT COUNT(*) FROM analysis.conflicts WHERE status = 'resolved') AS resolved_conflicts,
               (SELECT COUNT(*) FROM authz.audit_logs WHERE event_timestamp >= NOW() - INTERVAL '7 days') AS recent_audit_count,
@@ -149,6 +154,8 @@ async def dashboard_stats(
     recent_sync = max(
         [str(doc.get("publication_date", "") or "") for doc in documents if doc.get("publication_date")] or [""]
     )
+    total_sessions = int(counts.get("total_sessions", counts.get("active_sessions", 0)) or 0)
+    total_messages = int(counts.get("total_messages", 0) or 0)
     total_passages = int(counts["total_passages"] or 0)
     embedded_passages = int(counts["embedded_passages"] or 0)
     coverage_pct = round((embedded_passages / total_passages) * 100, 2) if total_passages else 0.0
@@ -156,9 +163,12 @@ async def dashboard_stats(
     return {
         "overview": {
             "totalRegulations": len(documents),
+            "totalDocuments": len(documents),
             "totalUsers": int(counts["total_users"] or 0),
             "activeUsers": int(counts["active_users"] or 0),
+            "totalSessions": total_sessions,
             "activeSessions": int(counts["active_sessions"] or 0),
+            "totalMessages": total_messages,
             "openConflicts": int(counts["open_conflicts"] or 0),
             "resolvedConflicts": int(counts["resolved_conflicts"] or 0),
             "recentAuditCount": int(counts["recent_audit_count"] or 0),
@@ -228,7 +238,7 @@ async def dashboard_recent_audits(
             """
             SELECT
               audit_log_id::text AS audit_log_id,
-              COALESCE(actor_email::text, 'system') AS actor_email,
+              COALESCE(actor_user_id::text, 'system') AS user_id,
               action_code,
               entity_type,
               outcome,
@@ -241,10 +251,10 @@ async def dashboard_recent_audits(
         {"limit": limit},
     )
     return {
-        "items": [
+        "audits": [
             {
                 "id": str(row.audit_log_id),
-                "actorEmail": str(row.actor_email),
+                "userId": str(row.user_id),
                 "actionCode": str(row.action_code),
                 "resourceType": str(row.entity_type),
                 "outcome": str(row.outcome),

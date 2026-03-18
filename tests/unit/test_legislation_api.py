@@ -1,9 +1,15 @@
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 from fastapi import HTTPException
 import pytest
 
 from app.api import legislation
+
+
+def _request_with_user(user_id: str = "") -> SimpleNamespace:
+    return SimpleNamespace(state=SimpleNamespace(auth_user_id=user_id))
 
 
 @pytest.mark.asyncio
@@ -13,7 +19,7 @@ async def test_list_legislation_maps_documents(monkeypatch: pytest.MonkeyPatch) 
 
     monkeypatch.setattr(legislation, "list_all_documents", fake_list_all_documents)
 
-    payload = await legislation.list_legislation()
+    payload = await legislation.list_legislation(request=_request_with_user(), db=None)  # type: ignore[arg-type]
     assert payload == [{"doc_slug": "law-1", "doc_id": "1", "title_ar": "قانون", "title_en": "Law"}]
 
 
@@ -50,7 +56,11 @@ async def test_get_legislation_detail_includes_full_section_fields(monkeypatch: 
 
     monkeypatch.setattr(legislation, "get_document_sections", fake_get_document_sections)
 
-    payload = await legislation.get_legislation_detail("law-1")
+    payload = await legislation.get_legislation_detail(
+        "law-1",
+        request=_request_with_user(),
+        db=None,  # type: ignore[arg-type]
+    )
     assert payload["sections"][0]["raw_text"] == "النص الأصلي"
     assert payload["sections"][0]["display_order"] == "1"
     assert payload["doc_number"] == "1"
@@ -64,5 +74,9 @@ async def test_get_legislation_detail_raises_404_when_missing(monkeypatch: pytes
     monkeypatch.setattr(legislation, "get_document_sections", fake_get_document_sections)
 
     with pytest.raises(HTTPException) as exc:
-        await legislation.get_legislation_detail("missing")
+        await legislation.get_legislation_detail(
+            "missing",
+            request=_request_with_user(),
+            db=None,  # type: ignore[arg-type]
+        )
     assert exc.value.status_code == 404

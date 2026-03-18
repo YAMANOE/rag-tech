@@ -1,10 +1,6 @@
 {
   "doc_slug": "law-2025-14",
-<<<<<<< HEAD
-  "structured_at": "2026-03-15T07:16:37.713751+00:00",
-=======
   "structured_at": "2026-03-16T09:34:22.530439+00:00",
->>>>>>> origin/khaled
   "document": {
     "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
     "doc_slug": "law-2025-14",
@@ -22,27 +18,11 @@
     "status": "active",
     "status_normalized": "active",
     "source_status_text": "نافذ",
-<<<<<<< HEAD
-    "legal_basis_text": "بمقتضى المادة (31) من الدستور",
-=======
     "legal_basis_text": "بمقتضى أي قانون آخر.",
->>>>>>> origin/khaled
     "applicability_scope": "unknown",
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3439&LegislationType=2&isMod=false",
-<<<<<<< HEAD
-    "fetch_date": "2026-03-14T17:58:33.242673+00:00",
-    "raw_html_path": "",
-    "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-2025-14_20260314_175823.txt",
-    "clean_json_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/clean/law-2025-14_clean.json",
-    "needs_review": false,
-    "has_attachment": false,
-    "notes": "",
-    "primary_topic": "topic-digital-assets-law",
-    "primary_topic_ar": "قانون الأصول الرقمية والعملات الافتراضية",
-    "primary_topic_confidence": 1.0
-=======
     "fetch_date": "2026-03-16T09:34:22.516381+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-2025-14_20260316_093414.txt",
@@ -50,7 +30,6 @@
     "needs_review": false,
     "has_attachment": false,
     "notes": ""
->>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -81,15 +60,9 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
-<<<<<<< HEAD
-      "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تنظيم التعامل بالأصول الافتراضية رقم 14 لسنة 2025\n14\nقانون تنظيم التعامل بالأصول الافتراضية\n2025\nبمقتضى المادة (31) من الدستور\nالمنشور على الصفحة3084 من عدد الجريدة الرسمية رقم 5996 بتاريخ 06/16/2025\nالمادة",
-      "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تنظيم التعامل بالاصول الافتراضيه رقم 14 لسنه 2025\n14\nقانون تنظيم التعامل بالاصول الافتراضيه\n2025\nبمقتضي الماده (31) من الدستور\nالمنشور علي الصفحة3084 من عدد الجريده الرسميه رقم 5996 بتاريخ 06/16/2025\nالماده",
-      "word_count": 40,
-=======
       "original_text": "قانون\nرقم 14 \nلسنة 2025\nقانون تنظيم التعامل بالأصول الافتراضية\n14\nقانون تنظيم التعامل بالأصول الافتراضية\n2025\n بمقتضى المادة (31) من الدستور\nالمنشور على الصفحة3084\nمن عدد الجريدة الرسمية رقم 5996\n بتاريخ 06/16/2025\nالمادة",
       "normalized_text": "قانون\nرقم 14 \nلسنه 2025\nقانون تنظيم التعامل بالاصول الافتراضيه\n14\nقانون تنظيم التعامل بالاصول الافتراضيه\n2025\n بمقتضي الماده (31) من الدستور\nالمنشور علي الصفحة3084\nمن عدد الجريده الرسميه رقم 5996\n بتاريخ 06/16/2025\nالماده",
       "word_count": 34,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -639,15 +612,9 @@
       "section_label": "المادة 9",
       "parent_section_id": null,
       "display_order": 24,
-<<<<<<< HEAD
-      "original_text": "المادة 9",
-      "normalized_text": "الماده 9",
-      "word_count": 2,
-=======
       "original_text": "المادة 9\nأ- \nتلتزم الهيئة والجهات المختصة بوضع الآليات المناسبة لاتخاذ الإجراءات اللازمة بخصوص الأشخاص الذين يمارسون أنشطة خدمات الأصول الافتراضية دون الحصول على الترخيص.",
       "normalized_text": "الماده 9\nا- \nتلتزم الهيئه والجهات المختصه بوضع الاليات المناسبه لاتخاذ الاجراءات اللازمه بخصوص الاشخاص الذين يمارسون انشطه خدمات الاصول الافتراضيه دون الحصول علي الترخيص.",
       "word_count": 25,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -665,15 +632,6 @@
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
       "section_type": "paragraph",
-<<<<<<< HEAD
-      "section_number": "أ",
-      "section_label": "أ- تلتزم الهيئة والجهات المختصة بوضع الآليات المناسبة لاتخاذ الإجراءات اللازمة بخصوص الأشخاص الذين يمارسون أنشطة خدمات الأصول الافتراضية دون الحصول على الترخيص.",
-      "parent_section_id": "law-2025-14-v1-art-0024",
-      "display_order": 25,
-      "original_text": "أ- تلتزم الهيئة والجهات المختصة بوضع الآليات المناسبة لاتخاذ الإجراءات اللازمة بخصوص الأشخاص الذين يمارسون أنشطة خدمات الأصول الافتراضية دون الحصول على الترخيص.",
-      "normalized_text": "ا- تلتزم الهيئه والجهات المختصه بوضع الاليات المناسبه لاتخاذ الاجراءات اللازمه بخصوص الاشخاص الذين يمارسون انشطه خدمات الاصول الافتراضيه دون الحصول علي الترخيص.",
-      "word_count": 23,
-=======
       "section_number": "ب",
       "section_label": "ب- على الوزارات والدوائر الحكومية والمؤسسات الرسمية العامة والمؤسسات العامة والجهات المختصة تزويد الهيئة بناء على طلبها بأي وثائق أو بيانات أو معلومات تراها لازمة لتمكينها من القيام بمهامها المنصوص عليها في هذا القانون.",
       "parent_section_id": "law-2025-14-v1-art-0024",
@@ -681,7 +639,6 @@
       "original_text": "ب- على الوزارات والدوائر الحكومية والمؤسسات الرسمية العامة والمؤسسات العامة والجهات المختصة تزويد الهيئة بناء على طلبها بأي وثائق أو بيانات أو معلومات تراها لازمة لتمكينها من القيام بمهامها المنصوص عليها في هذا القانون.",
       "normalized_text": "ب- علي الوزارات والدوائر الحكوميه والمؤسسات الرسميه العامه والمؤسسات العامه والجهات المختصه تزويد الهيئه بناء علي طلبها باي وثائق او بيانات او معلومات تراها لازمه لتمكينها من القيام بمهامها المنصوص عليها في هذا القانون.",
       "word_count": 34,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -699,41 +656,10 @@
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
       "section_type": "paragraph",
-<<<<<<< HEAD
-      "section_number": "ب",
-      "section_label": "ب- على الوزارات والدوائر الحكومية والمؤسسات الرسمية العامة والمؤسسات العامة والجهات المختصة تزويد الهيئة بناء على طلبها بأي وثائق أو بيانات أو معلومات تراها لازمة لتمكينها من القيام بمهامها المنصوص عليها في هذا القانون.",
-      "parent_section_id": "law-2025-14-v1-art-0024",
-      "display_order": 26,
-      "original_text": "ب- على الوزارات والدوائر الحكومية والمؤسسات الرسمية العامة والمؤسسات العامة والجهات المختصة تزويد الهيئة بناء على طلبها بأي وثائق أو بيانات أو معلومات تراها لازمة لتمكينها من القيام بمهامها المنصوص عليها في هذا القانون.",
-      "normalized_text": "ب- علي الوزارات والدوائر الحكوميه والمؤسسات الرسميه العامه والمؤسسات العامه والجهات المختصه تزويد الهيئه بناء علي طلبها باي وثائق او بيانات او معلومات تراها لازمه لتمكينها من القيام بمهامها المنصوص عليها في هذا القانون.",
-      "word_count": 34,
-      "compliance_relevant": false,
-      "contains_obligation": false,
-      "contains_prohibition": false,
-      "contains_approval_requirement": false,
-      "contains_deadline": false,
-      "contains_exception": false,
-      "contains_reporting_requirement": false,
-      "applicability_targets": null,
-      "legal_rules_json": null,
-      "evidence_hints_json": null
-    },
-    {
-      "section_id": "law-2025-14-v1-par-0027",
-      "version_id": "law-2025-14-v1",
-      "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
-      "doc_slug": "law-2025-14",
-      "section_type": "paragraph",
-      "section_number": "ج",
-      "section_label": "ج- على الرغم مما ورد في أي تشريع آخر، لا تتمتع حسابات مزودي خدمات الأصول الافتراضية البنكية بالسرية المصرفية في مواجهة أي استفسار مقدم بشأنها من رئيس الهيئة.",
-      "parent_section_id": "law-2025-14-v1-art-0024",
-      "display_order": 27,
-=======
       "section_number": "ج",
       "section_label": "ج- على الرغم مما ورد في أي تشريع آخر، لا تتمتع حسابات مزودي خدمات الأصول الافتراضية البنكية بالسرية المصرفية في مواجهة أي استفسار مقدم بشأنها من رئيس الهيئة.",
       "parent_section_id": "law-2025-14-v1-art-0024",
       "display_order": 26,
->>>>>>> origin/khaled
       "original_text": "ج- على الرغم مما ورد في أي تشريع آخر، لا تتمتع حسابات مزودي خدمات الأصول الافتراضية البنكية بالسرية المصرفية في مواجهة أي استفسار مقدم بشأنها من رئيس الهيئة.",
       "normalized_text": "ج- علي الرغم مما ورد في اي تشريع اخر، لا تتمتع حسابات مزودي خدمات الاصول الافتراضيه البنكيه بالسريه المصرفيه في مواجهه اي استفسار مقدم بشانها من رئيس الهيئه.",
       "word_count": 28,
@@ -749,11 +675,7 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-      "section_id": "law-2025-14-v1-art-0028",
-=======
       "section_id": "law-2025-14-v1-art-0027",
->>>>>>> origin/khaled
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
@@ -761,11 +683,7 @@
       "section_number": "10",
       "section_label": "المادة 10",
       "parent_section_id": null,
-<<<<<<< HEAD
-      "display_order": 28,
-=======
       "display_order": 27,
->>>>>>> origin/khaled
       "original_text": "المادة 10",
       "normalized_text": "الماده 10",
       "word_count": 2,
@@ -781,8 +699,6 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-=======
       "section_id": "law-2025-14-v1-par-0028",
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
@@ -807,21 +723,11 @@
       "evidence_hints_json": null
     },
     {
->>>>>>> origin/khaled
       "section_id": "law-2025-14-v1-par-0029",
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
       "section_type": "paragraph",
-<<<<<<< HEAD
-      "section_number": "أ",
-      "section_label": "أ- للبنك المركزي قبول إصدار أو استخدام أي من الأصول الافتراضية لأغراض الدفع في المملكة وفقا للضوابط والمتطلبات التي يحددها بمقتضى تعليمات يصدرها لهذه الغاية.",
-      "parent_section_id": "law-2025-14-v1-art-0028",
-      "display_order": 29,
-      "original_text": "أ- للبنك المركزي قبول إصدار أو استخدام أي من الأصول الافتراضية لأغراض الدفع في المملكة وفقا للضوابط والمتطلبات التي يحددها بمقتضى تعليمات يصدرها لهذه الغاية.",
-      "normalized_text": "ا- للبنك المركزي قبول اصدار او استخدام اي من الاصول الافتراضيه لاغراض الدفع في المملكه وفقا للضوابط والمتطلبات التي يحددها بمقتضي تعليمات يصدرها لهذه الغايه.",
-      "word_count": 25,
-=======
       "section_number": "ب",
       "section_label": "ب- يحظر على مزودي خدمات الأصول الافتراضية استخدامها أو تسهيل استخدامها لأغراض الدفع في المملكة ما لم يقرر البنك المركزي خلاف ذلك وفقا لأحكام الفقرة (أ) من هذه المادة.",
       "parent_section_id": "law-2025-14-v1-art-0027",
@@ -829,7 +735,6 @@
       "original_text": "ب- يحظر على مزودي خدمات الأصول الافتراضية استخدامها أو تسهيل استخدامها لأغراض الدفع في المملكة ما لم يقرر البنك المركزي خلاف ذلك وفقا لأحكام الفقرة (أ) من هذه المادة.",
       "normalized_text": "ب- يحظر علي مزودي خدمات الاصول الافتراضيه استخدامها او تسهيل استخدامها لاغراض الدفع في المملكه ما لم يقرر البنك المركزي خلاف ذلك وفقا لاحكام الفقره (ا) من هذه الماده.",
       "word_count": 29,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -847,41 +752,10 @@
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
       "section_type": "paragraph",
-<<<<<<< HEAD
-      "section_number": "ب",
-      "section_label": "ب- يحظر على مزودي خدمات الأصول الافتراضية استخدامها أو تسهيل استخدامها لأغراض الدفع في المملكة ما لم يقرر البنك المركزي خلاف ذلك وفقا لأحكام الفقرة (أ) من هذه المادة.",
-      "parent_section_id": "law-2025-14-v1-art-0028",
-      "display_order": 30,
-      "original_text": "ب- يحظر على مزودي خدمات الأصول الافتراضية استخدامها أو تسهيل استخدامها لأغراض الدفع في المملكة ما لم يقرر البنك المركزي خلاف ذلك وفقا لأحكام الفقرة (أ) من هذه المادة.",
-      "normalized_text": "ب- يحظر علي مزودي خدمات الاصول الافتراضيه استخدامها او تسهيل استخدامها لاغراض الدفع في المملكه ما لم يقرر البنك المركزي خلاف ذلك وفقا لاحكام الفقره (ا) من هذه الماده.",
-      "word_count": 29,
-      "compliance_relevant": false,
-      "contains_obligation": false,
-      "contains_prohibition": false,
-      "contains_approval_requirement": false,
-      "contains_deadline": false,
-      "contains_exception": false,
-      "contains_reporting_requirement": false,
-      "applicability_targets": null,
-      "legal_rules_json": null,
-      "evidence_hints_json": null
-    },
-    {
-      "section_id": "law-2025-14-v1-par-0031",
-      "version_id": "law-2025-14-v1",
-      "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
-      "doc_slug": "law-2025-14",
-      "section_type": "paragraph",
-      "section_number": "ج",
-      "section_label": "ج- لغايات هذه المادة، تعني عبارة (أغراض الدفع ) أي عملية تتم على الأصول الافتراضية بقصد الوفاء ببدل الخدمات أو السلع أو أي التزامات مالية مترتبة في الذمة.",
-      "parent_section_id": "law-2025-14-v1-art-0028",
-      "display_order": 31,
-=======
       "section_number": "ج",
       "section_label": "ج- لغايات هذه المادة، تعني عبارة (أغراض الدفع ) أي عملية تتم على الأصول الافتراضية بقصد الوفاء ببدل الخدمات أو السلع أو أي التزامات مالية مترتبة في الذمة.",
       "parent_section_id": "law-2025-14-v1-art-0027",
       "display_order": 30,
->>>>>>> origin/khaled
       "original_text": "ج- لغايات هذه المادة، تعني عبارة (أغراض الدفع ) أي عملية تتم على الأصول الافتراضية بقصد الوفاء ببدل الخدمات أو السلع أو أي التزامات مالية مترتبة في الذمة.",
       "normalized_text": "ج- لغايات هذه الماده، تعني عباره (اغراض الدفع ) اي عمليه تتم علي الاصول الافتراضيه بقصد الوفاء ببدل الخدمات او السلع او اي التزامات ماليه مترتبه في الذمه.",
       "word_count": 28,
@@ -897,11 +771,7 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-      "section_id": "law-2025-14-v1-art-0032",
-=======
       "section_id": "law-2025-14-v1-art-0031",
->>>>>>> origin/khaled
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
@@ -909,11 +779,7 @@
       "section_number": "11",
       "section_label": "المادة 11",
       "parent_section_id": null,
-<<<<<<< HEAD
-      "display_order": 32,
-=======
       "display_order": 31,
->>>>>>> origin/khaled
       "original_text": "المادة 11\nأ - تعتبر أي من الشركات الخاضعة لرقابة وإشراف البنك المركزي مرخصة لممارسة أي من أنشطة الأصول الافتراضية المنصوص عليها في البندين (2) و (5) من الفقرة (أ) من المادة (4) من هذا القانون، وذلك بعد الحصول على الموافقة المسبقة من البنك المركزي على ممارستها واستيفاء أي شروط أو متطلبات أو ضمانات يحددها لهذه الغاية.",
       "normalized_text": "الماده 11\nا - تعتبر اي من الشركات الخاضعه لرقابه واشراف البنك المركزي مرخصه لممارسه اي من انشطه الاصول الافتراضيه المنصوص عليها في البندين (2) و (5) من الفقره (ا) من الماده (4) من هذا القانون، وذلك بعد الحصول علي الموافقه المسبقه من البنك المركزي علي ممارستها واستيفاء اي شروط او متطلبات او ضمانات يحددها لهذه الغايه.",
       "word_count": 57,
@@ -929,24 +795,15 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-      "section_id": "law-2025-14-v1-par-0033",
-=======
       "section_id": "law-2025-14-v1-par-0032",
->>>>>>> origin/khaled
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
       "section_type": "paragraph",
       "section_number": "ب",
       "section_label": "ب- تخضع الشركات المشار إليها في الفقرة (أ) من هذه المادة عند ممارستها لأنشطة الأصول الافتراضية لرقابة البنك المركزي وإشرافه، وتطبق عليها عند مخالفتها أحكام هذا القانون والأنظمة والتعليمات الصادرة بمقتضاه العقوبات والإجراءات الإدارية المنصوص عليها في قانون البنوك.",
-<<<<<<< HEAD
-      "parent_section_id": "law-2025-14-v1-art-0032",
-      "display_order": 33,
-=======
       "parent_section_id": "law-2025-14-v1-art-0031",
       "display_order": 32,
->>>>>>> origin/khaled
       "original_text": "ب- تخضع الشركات المشار إليها في الفقرة (أ) من هذه المادة عند ممارستها لأنشطة الأصول الافتراضية لرقابة البنك المركزي وإشرافه، وتطبق عليها عند مخالفتها أحكام هذا القانون والأنظمة والتعليمات الصادرة بمقتضاه العقوبات والإجراءات الإدارية المنصوص عليها في قانون البنوك.",
       "normalized_text": "ب- تخضع الشركات المشار اليها في الفقره (ا) من هذه الماده عند ممارستها لانشطه الاصول الافتراضيه لرقابه البنك المركزي واشرافه، وتطبق عليها عند مخالفتها احكام هذا القانون والانظمه والتعليمات الصادره بمقتضاه العقوبات والاجراءات الاداريه المنصوص عليها في قانون البنوك.",
       "word_count": 39,
@@ -962,11 +819,7 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-      "section_id": "law-2025-14-v1-art-0034",
-=======
       "section_id": "law-2025-14-v1-art-0033",
->>>>>>> origin/khaled
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
@@ -974,11 +827,7 @@
       "section_number": "12",
       "section_label": "المادة 12",
       "parent_section_id": null,
-<<<<<<< HEAD
-      "display_order": 34,
-=======
       "display_order": 33,
->>>>>>> origin/khaled
       "original_text": "المادة 12\nعلى الرغم مما ورد في أي تشريع آخر:-\n\nأ - على مزود خدمات الأصول الافتراضية الفصل بين أمواله وأصوله الافتراضية وأموال عملائه والأصول الافتراضية العائدة لهم، وذلك وفق الشروط التي يحددها المجلس لهذه الغاية.",
       "normalized_text": "الماده 12\nعلي الرغم مما ورد في اي تشريع اخر:-\n\nا - علي مزود خدمات الاصول الافتراضيه الفصل بين امواله واصوله الافتراضيه واموال عملائه والاصول الافتراضيه العائده لهم، وذلك وفق الشروط التي يحددها المجلس لهذه الغايه.",
       "word_count": 36,
@@ -994,24 +843,15 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-      "section_id": "law-2025-14-v1-par-0035",
-=======
       "section_id": "law-2025-14-v1-par-0034",
->>>>>>> origin/khaled
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
       "section_type": "paragraph",
       "section_number": "ب",
       "section_label": "ب- لا يجوز بأي حال أن يتم توزيع الأموال والموجودات التي بحوزة مزود خدمات الأصول الافتراضية العائدة لعملائه على دائنيه في حال تصفيته أو في حال عدم وفائه بالالتزامات المترتبة عليه.",
-<<<<<<< HEAD
-      "parent_section_id": "law-2025-14-v1-art-0034",
-      "display_order": 35,
-=======
       "parent_section_id": "law-2025-14-v1-art-0033",
       "display_order": 34,
->>>>>>> origin/khaled
       "original_text": "ب- لا يجوز بأي حال أن يتم توزيع الأموال والموجودات التي بحوزة مزود خدمات الأصول الافتراضية العائدة لعملائه على دائنيه في حال تصفيته أو في حال عدم وفائه بالالتزامات المترتبة عليه.",
       "normalized_text": "ب- لا يجوز باي حال ان يتم توزيع الاموال والموجودات التي بحوزه مزود خدمات الاصول الافتراضيه العائده لعملائه علي دائنيه في حال تصفيته او في حال عدم وفائه بالالتزامات المترتبه عليه.",
       "word_count": 31,
@@ -1027,24 +867,15 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-      "section_id": "law-2025-14-v1-par-0036",
-=======
       "section_id": "law-2025-14-v1-par-0035",
->>>>>>> origin/khaled
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
       "section_type": "paragraph",
       "section_number": "ج",
       "section_label": "ج- لا تخضع الأموال والأصول الافتراضية العائدة لعملاء مزودي خدمات الأصول الافتراضية لإجراءات الحجز أو الرهن أو التصفية أو الإعسار التي يخضع لها مزود و خدمات الأصول الافتراضية.",
-<<<<<<< HEAD
-      "parent_section_id": "law-2025-14-v1-art-0034",
-      "display_order": 36,
-=======
       "parent_section_id": "law-2025-14-v1-art-0033",
       "display_order": 35,
->>>>>>> origin/khaled
       "original_text": "ج- لا تخضع الأموال والأصول الافتراضية العائدة لعملاء مزودي خدمات الأصول الافتراضية لإجراءات الحجز أو الرهن أو التصفية أو الإعسار التي يخضع لها مزود و خدمات الأصول الافتراضية.",
       "normalized_text": "ج- لا تخضع الاموال والاصول الافتراضيه العائده لعملاء مزودي خدمات الاصول الافتراضيه لاجراءات الحجز او الرهن او التصفيه او الاعسار التي يخضع لها مزود و خدمات الاصول الافتراضيه.",
       "word_count": 28,
@@ -1060,24 +891,15 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-      "section_id": "law-2025-14-v1-par-0037",
-=======
       "section_id": "law-2025-14-v1-par-0036",
->>>>>>> origin/khaled
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
       "section_type": "paragraph",
       "section_number": "د",
       "section_label": "د- يحدد البنك المركزي الشروط والمتطلبات المنصوص عليها في هذه المادة المتعلقة بالشركات الخاضعة لرقابته وإشرافه بمقتضى تعليمات يصدرها لهذه الغاية.",
-<<<<<<< HEAD
-      "parent_section_id": "law-2025-14-v1-art-0034",
-      "display_order": 37,
-=======
       "parent_section_id": "law-2025-14-v1-art-0033",
       "display_order": 36,
->>>>>>> origin/khaled
       "original_text": "د- يحدد البنك المركزي الشروط والمتطلبات المنصوص عليها في هذه المادة المتعلقة بالشركات الخاضعة لرقابته وإشرافه بمقتضى تعليمات يصدرها لهذه الغاية.",
       "normalized_text": "د- يحدد البنك المركزي الشروط والمتطلبات المنصوص عليها في هذه الماده المتعلقه بالشركات الخاضعه لرقابته واشرافه بمقتضي تعليمات يصدرها لهذه الغايه.",
       "word_count": 21,
@@ -1093,8 +915,6 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-=======
       "section_id": "law-2025-14-v1-art-0037",
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
@@ -1119,21 +939,11 @@
       "evidence_hints_json": null
     },
     {
->>>>>>> origin/khaled
       "section_id": "law-2025-14-v1-art-0038",
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
       "section_type": "article",
-<<<<<<< HEAD
-      "section_number": "13",
-      "section_label": "المادة 13",
-      "parent_section_id": null,
-      "display_order": 38,
-      "original_text": "المادة 13\nمع مراعاة أحكام الفقرة (ج) من المادة (12) من هذا القانون، تخضع الأصول الافتراضية لإجراءات حجز الأموال ومصادرتها وتجميدها وإدارتها ولإجراءات التعاون الدولي والمساعدات القانونية المتبادلة وفقا لأحكام التشريعات ذوات العلاقة.",
-      "normalized_text": "الماده 13\nمع مراعاه احكام الفقره (ج) من الماده (12) من هذا القانون، تخضع الاصول الافتراضيه لاجراءات حجز الاموال ومصادرتها وتجميدها وادارتها ولاجراءات التعاون الدولي والمساعدات القانونيه المتبادله وفقا لاحكام التشريعات ذوات العلاقه.",
-      "word_count": 33,
-=======
       "section_number": "14",
       "section_label": "المادة 14",
       "parent_section_id": null,
@@ -1141,7 +951,6 @@
       "original_text": "المادة 14\nتطبق على مزودي خدمات الأصول الافتراضية المخالفين لأحكام هذا القانون والأنظمة والتعليمات الصادرة بمقتضاه التدابير المنصوص عليها في قانون الأوراق المالية وأحكام العقوبات المنصوص عليها في قانون مكافحة غسل الأموال وتمويل الإرهاب المعمول به فيما يتعلق بمتطلبات مكافحة غسل الأموال وتمويل الإرهاب وانتشار أسلحة الدمار الشامل.",
       "normalized_text": "الماده 14\nتطبق علي مزودي خدمات الاصول الافتراضيه المخالفين لاحكام هذا القانون والانظمه والتعليمات الصادره بمقتضاه التدابير المنصوص عليها في قانون الاوراق الماليه واحكام العقوبات المنصوص عليها في قانون مكافحه غسل الاموال وتمويل الارهاب المعمول به فيما يتعلق بمتطلبات مكافحه غسل الاموال وتمويل الارهاب وانتشار اسلحه الدمار الشامل.",
       "word_count": 48,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -1159,15 +968,6 @@
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
       "section_type": "article",
-<<<<<<< HEAD
-      "section_number": "14",
-      "section_label": "المادة 14",
-      "parent_section_id": null,
-      "display_order": 39,
-      "original_text": "المادة 14\nتطبق على مزودي خدمات الأصول الافتراضية المخالفين لأحكام هذا القانون والأنظمة والتعليمات الصادرة بمقتضاه التدابير المنصوص عليها في قانون الأوراق المالية وأحكام العقوبات المنصوص عليها في قانون مكافحة غسل الأموال وتمويل الإرهاب المعمول به فيما يتعلق بمتطلبات مكافحة غسل الأموال وتمويل الإرهاب وانتشار أسلحة الدمار الشامل.",
-      "normalized_text": "الماده 14\nتطبق علي مزودي خدمات الاصول الافتراضيه المخالفين لاحكام هذا القانون والانظمه والتعليمات الصادره بمقتضاه التدابير المنصوص عليها في قانون الاوراق الماليه واحكام العقوبات المنصوص عليها في قانون مكافحه غسل الاموال وتمويل الارهاب المعمول به فيما يتعلق بمتطلبات مكافحه غسل الاموال وتمويل الارهاب وانتشار اسلحه الدمار الشامل.",
-      "word_count": 48,
-=======
       "section_number": "15",
       "section_label": "المادة 15",
       "parent_section_id": null,
@@ -1175,7 +975,6 @@
       "original_text": "المادة 15",
       "normalized_text": "الماده 15",
       "word_count": 2,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -1188,20 +987,6 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-      "section_id": "law-2025-14-v1-art-0040",
-      "version_id": "law-2025-14-v1",
-      "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
-      "doc_slug": "law-2025-14",
-      "section_type": "article",
-      "section_number": "15",
-      "section_label": "المادة 15",
-      "parent_section_id": null,
-      "display_order": 40,
-      "original_text": "المادة 15",
-      "normalized_text": "الماده 15",
-      "word_count": 2,
-=======
       "section_id": "law-2025-14-v1-par-0040",
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
@@ -1214,7 +999,6 @@
       "original_text": "أ- يعاقب كل من يخالف أحكام المادة (5) من هذا القانون بالحبس مدة لا تقل عن سنة وبغرامة لا تقل عن خمسين ألف دينار ولا تزيد على مائة ألف دينار.",
       "normalized_text": "ا- يعاقب كل من يخالف احكام الماده (5) من هذا القانون بالحبس مده لا تقل عن سنه وبغرامه لا تقل عن خمسين الف دينار ولا تزيد علي مائه الف دينار.",
       "word_count": 30,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -1232,41 +1016,10 @@
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
       "section_type": "paragraph",
-<<<<<<< HEAD
-      "section_number": "أ",
-      "section_label": "أ- يعاقب كل من يخالف أحكام المادة (5) من هذا القانون بالحبس مدة لا تقل عن سنة وبغرامة لا تقل عن خمسين ألف دينار ولا تزيد على مائة ألف دينار.",
-      "parent_section_id": "law-2025-14-v1-art-0040",
-      "display_order": 41,
-      "original_text": "أ- يعاقب كل من يخالف أحكام المادة (5) من هذا القانون بالحبس مدة لا تقل عن سنة وبغرامة لا تقل عن خمسين ألف دينار ولا تزيد على مائة ألف دينار.",
-      "normalized_text": "ا- يعاقب كل من يخالف احكام الماده (5) من هذا القانون بالحبس مده لا تقل عن سنه وبغرامه لا تقل عن خمسين الف دينار ولا تزيد علي مائه الف دينار.",
-      "word_count": 30,
-      "compliance_relevant": false,
-      "contains_obligation": false,
-      "contains_prohibition": false,
-      "contains_approval_requirement": false,
-      "contains_deadline": false,
-      "contains_exception": false,
-      "contains_reporting_requirement": false,
-      "applicability_targets": null,
-      "legal_rules_json": null,
-      "evidence_hints_json": null
-    },
-    {
-      "section_id": "law-2025-14-v1-par-0042",
-      "version_id": "law-2025-14-v1",
-      "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
-      "doc_slug": "law-2025-14",
-      "section_type": "paragraph",
-      "section_number": "ب",
-      "section_label": "ب- على الجهات المختصة اتخاذ الإجراءات اللازمة لإغلاق مكان مزاولة أنشطة الأصول الافتراضية لصالح الغير أو الترويج لها دون ترخيص ومصادرة الأدوات المستخدمة لذلك.",
-      "parent_section_id": "law-2025-14-v1-art-0040",
-      "display_order": 42,
-=======
       "section_number": "ب",
       "section_label": "ب- على الجهات المختصة اتخاذ الإجراءات اللازمة لإغلاق مكان مزاولة أنشطة الأصول الافتراضية لصالح الغير أو الترويج لها دون ترخيص ومصادرة الأدوات المستخدمة لذلك.",
       "parent_section_id": "law-2025-14-v1-art-0039",
       "display_order": 41,
->>>>>>> origin/khaled
       "original_text": "ب- على الجهات المختصة اتخاذ الإجراءات اللازمة لإغلاق مكان مزاولة أنشطة الأصول الافتراضية لصالح الغير أو الترويج لها دون ترخيص ومصادرة الأدوات المستخدمة لذلك.",
       "normalized_text": "ب- علي الجهات المختصه اتخاذ الاجراءات اللازمه لاغلاق مكان مزاوله انشطه الاصول الافتراضيه لصالح الغير او الترويج لها دون ترخيص ومصادره الادوات المستخدمه لذلك.",
       "word_count": 24,
@@ -1282,11 +1035,7 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-      "section_id": "law-2025-14-v1-art-0043",
-=======
       "section_id": "law-2025-14-v1-art-0042",
->>>>>>> origin/khaled
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
@@ -1294,11 +1043,7 @@
       "section_number": "16",
       "section_label": "المادة 16",
       "parent_section_id": null,
-<<<<<<< HEAD
-      "display_order": 43,
-=======
       "display_order": 42,
->>>>>>> origin/khaled
       "original_text": "المادة 16",
       "normalized_text": "الماده 16",
       "word_count": 2,
@@ -1314,8 +1059,6 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-=======
       "section_id": "law-2025-14-v1-par-0043",
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
@@ -1340,47 +1083,15 @@
       "evidence_hints_json": null
     },
     {
->>>>>>> origin/khaled
       "section_id": "law-2025-14-v1-par-0044",
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
       "section_type": "paragraph",
-<<<<<<< HEAD
-      "section_number": "أ",
-      "section_label": "أ- تطبق أحكام قانون الاوراق المالية فيما لم يرد عليه نص خاص في هذا القانون والأنظمة والتعليمات الصادرة بموجبه.",
-      "parent_section_id": "law-2025-14-v1-art-0043",
-      "display_order": 44,
-      "original_text": "أ- تطبق أحكام قانون الاوراق المالية فيما لم يرد عليه نص خاص في هذا القانون والأنظمة والتعليمات الصادرة بموجبه.",
-      "normalized_text": "ا- تطبق احكام قانون الاوراق الماليه فيما لم يرد عليه نص خاص في هذا القانون والانظمه والتعليمات الصادره بموجبه.",
-      "word_count": 19,
-      "compliance_relevant": false,
-      "contains_obligation": false,
-      "contains_prohibition": false,
-      "contains_approval_requirement": false,
-      "contains_deadline": false,
-      "contains_exception": false,
-      "contains_reporting_requirement": false,
-      "applicability_targets": null,
-      "legal_rules_json": null,
-      "evidence_hints_json": null
-    },
-    {
-      "section_id": "law-2025-14-v1-par-0045",
-      "version_id": "law-2025-14-v1",
-      "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
-      "doc_slug": "law-2025-14",
-      "section_type": "paragraph",
-      "section_number": "ب",
-      "section_label": "ب- لا يعمل بأي نص ورد في أي تشريع آخر إلى المدى الذي يتعارض فيه مع أحكام هذا القانون.",
-      "parent_section_id": "law-2025-14-v1-art-0043",
-      "display_order": 45,
-=======
       "section_number": "ب",
       "section_label": "ب- لا يعمل بأي نص ورد في أي تشريع آخر إلى المدى الذي يتعارض فيه مع أحكام هذا القانون.",
       "parent_section_id": "law-2025-14-v1-art-0042",
       "display_order": 44,
->>>>>>> origin/khaled
       "original_text": "ب- لا يعمل بأي نص ورد في أي تشريع آخر إلى المدى الذي يتعارض فيه مع أحكام هذا القانون.",
       "normalized_text": "ب- لا يعمل باي نص ورد في اي تشريع اخر الي المدي الذي يتعارض فيه مع احكام هذا القانون.",
       "word_count": 19,
@@ -1396,11 +1107,7 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-      "section_id": "law-2025-14-v1-art-0046",
-=======
       "section_id": "law-2025-14-v1-art-0045",
->>>>>>> origin/khaled
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
@@ -1408,11 +1115,7 @@
       "section_number": "17",
       "section_label": "المادة 17",
       "parent_section_id": null,
-<<<<<<< HEAD
-      "display_order": 46,
-=======
       "display_order": 45,
->>>>>>> origin/khaled
       "original_text": "المادة 17",
       "normalized_text": "الماده 17",
       "word_count": 2,
@@ -1428,8 +1131,6 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-=======
       "section_id": "law-2025-14-v1-par-0046",
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
@@ -1454,47 +1155,15 @@
       "evidence_hints_json": null
     },
     {
->>>>>>> origin/khaled
       "section_id": "law-2025-14-v1-par-0047",
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
       "section_type": "paragraph",
-<<<<<<< HEAD
-      "section_number": "أ",
-      "section_label": "أ- يصدر مجلس الوزراء الأنظمة اللازمة لتنفيذ أحكام هذا القانون.",
-      "parent_section_id": "law-2025-14-v1-art-0046",
-      "display_order": 47,
-      "original_text": "أ- يصدر مجلس الوزراء الأنظمة اللازمة لتنفيذ أحكام هذا القانون.",
-      "normalized_text": "ا- يصدر مجلس الوزراء الانظمه اللازمه لتنفيذ احكام هذا القانون.",
-      "word_count": 10,
-      "compliance_relevant": false,
-      "contains_obligation": false,
-      "contains_prohibition": false,
-      "contains_approval_requirement": false,
-      "contains_deadline": false,
-      "contains_exception": false,
-      "contains_reporting_requirement": false,
-      "applicability_targets": null,
-      "legal_rules_json": null,
-      "evidence_hints_json": null
-    },
-    {
-      "section_id": "law-2025-14-v1-par-0048",
-      "version_id": "law-2025-14-v1",
-      "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
-      "doc_slug": "law-2025-14",
-      "section_type": "paragraph",
-      "section_number": "ب",
-      "section_label": "ب- يصدر المجلس التعليمات اللازمة لتنفيذ أحكام هذا القانون، بما في ذلك الشروط والإجراءات والمتطلبات الفنية والتقنية المرتبطة بأنشطة الأصول الافتراضية وشروط التعامل بها.",
-      "parent_section_id": "law-2025-14-v1-art-0046",
-      "display_order": 48,
-=======
       "section_number": "ب",
       "section_label": "ب- يصدر المجلس التعليمات اللازمة لتنفيذ أحكام هذا القانون، بما في ذلك الشروط والإجراءات والمتطلبات الفنية والتقنية المرتبطة بأنشطة الأصول الافتراضية وشروط التعامل بها.",
       "parent_section_id": "law-2025-14-v1-art-0045",
       "display_order": 47,
->>>>>>> origin/khaled
       "original_text": "ب- يصدر المجلس التعليمات اللازمة لتنفيذ أحكام هذا القانون، بما في ذلك الشروط والإجراءات والمتطلبات الفنية والتقنية المرتبطة بأنشطة الأصول الافتراضية وشروط التعامل بها.",
       "normalized_text": "ب- يصدر المجلس التعليمات اللازمه لتنفيذ احكام هذا القانون، بما في ذلك الشروط والاجراءات والمتطلبات الفنيه والتقنيه المرتبطه بانشطه الاصول الافتراضيه وشروط التعامل بها.",
       "word_count": 24,
@@ -1510,11 +1179,7 @@
       "evidence_hints_json": null
     },
     {
-<<<<<<< HEAD
-      "section_id": "law-2025-14-v1-art-0049",
-=======
       "section_id": "law-2025-14-v1-art-0048",
->>>>>>> origin/khaled
       "version_id": "law-2025-14-v1",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "doc_slug": "law-2025-14",
@@ -1522,11 +1187,7 @@
       "section_number": "18",
       "section_label": "المادة 18",
       "parent_section_id": null,
-<<<<<<< HEAD
-      "display_order": 49,
-=======
       "display_order": 48,
->>>>>>> origin/khaled
       "original_text": "المادة 18\nرئيس الوزراء والوزراء مكلفون بتنفيذ أحكام هذا القانون.",
       "normalized_text": "الماده 18\nرئيس الوزراء والوزراء مكلفون بتنفيذ احكام هذا القانون.",
       "word_count": 10,
@@ -1547,40 +1208,28 @@
       "entity_id": "entity-authority-hyy-lwrq-lmly",
       "entity_slug": "authority-hyy-lwrq-lmly",
       "entity_name_ar": "هيئة الأوراق المالية",
-<<<<<<< HEAD
-      "entity_type": "authority"
-=======
       "entity_name_en": null,
       "entity_type": "authority",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-mfwdy-lhyy",
       "entity_slug": "council-mjls-mfwdy-lhyy",
       "entity_name_ar": "مجلس مفوضي الهيئة",
-<<<<<<< HEAD
-      "entity_type": "council"
-=======
       "entity_name_en": null,
       "entity_type": "council",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-lwzr",
       "entity_slug": "council-mjls-lwzr",
       "entity_name_ar": "مجلس الوزراء",
-<<<<<<< HEAD
-      "entity_type": "council"
-=======
       "entity_name_en": null,
       "entity_type": "council",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     }
   ],
   "topic_assignments": [
@@ -1588,13 +1237,7 @@
       "assignment_id": "c93903fe-8ce2-597c-bc34-7f01c0e9546a",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "topic_id": "topic-digital-assets-law",
-<<<<<<< HEAD
-      "topic_slug": "digital-assets-law",
       "topic_name_ar": "قانون الأصول الرقمية والعملات الافتراضية",
-      "topic_name_en": "Digital Assets & Virtual Currencies Law",
-=======
-      "topic_name_ar": "قانون الأصول الرقمية والعملات الافتراضية",
->>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -1608,13 +1251,7 @@
       "assignment_id": "592f5ad3-126d-5074-8995-83dd3b786f6c",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "topic_id": "topic-banking-financial-services",
-<<<<<<< HEAD
-      "topic_slug": "banking-financial-services",
       "topic_name_ar": "القانون المصرفي والخدمات المالية",
-      "topic_name_en": "Banking & Financial Services Law",
-=======
-      "topic_name_ar": "القانون المصرفي والخدمات المالية",
->>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.65,
       "extraction_method": "keyword",
@@ -1632,13 +1269,7 @@
       "assignment_id": "ade64e61-7905-55cf-b1d9-bc23a0ca5b48",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "topic_id": "topic-commercial-law",
-<<<<<<< HEAD
-      "topic_slug": "commercial-law",
       "topic_name_ar": "القانون التجاري",
-      "topic_name_en": "Commercial Law",
-=======
-      "topic_name_ar": "القانون التجاري",
->>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.5,
       "extraction_method": "keyword",
@@ -1653,13 +1284,7 @@
       "assignment_id": "9ff77a0d-0c07-5036-ad50-e3261e2f40b7",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "topic_id": "topic-constitutional-administrative-law",
-<<<<<<< HEAD
-      "topic_slug": "constitutional-administrative-law",
       "topic_name_ar": "القانون الدستوري والإداري",
-      "topic_name_en": "Constitutional & Administrative Law",
-=======
-      "topic_name_ar": "القانون الدستوري والإداري",
->>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -1672,13 +1297,7 @@
       "assignment_id": "47f21560-5ab5-569b-8ed6-f0ef636b68fd",
       "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
       "topic_id": "topic-investment-law",
-<<<<<<< HEAD
-      "topic_slug": "investment-law",
       "topic_name_ar": "قانون الاستثمار",
-      "topic_name_en": "Investment Law",
-=======
-      "topic_name_ar": "قانون الاستثمار",
->>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -1703,47 +1322,5 @@
       "extraction_method": "rule_based",
       "notes": ""
     }
-<<<<<<< HEAD
-  ],
-  "entity_roles": [
-    {
-      "role_id": "f9db3297-2ebf-52ea-893d-5616219bb339",
-      "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
-      "entity_id": "entity-authority-hyy-lwrq-lmly",
-      "entity_name_ar": "هيئة الأوراق المالية",
-      "role": "issuer",
-      "extracted_text": "هيئة الأوراق المالية",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "f8da6877-08b7-54b5-bb0e-a6f7c62f36a0",
-      "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
-      "entity_id": "entity-council-mjls-mfwdy-lhyy",
-      "entity_name_ar": "مجلس مفوضي الهيئة",
-      "role": "mentioned",
-      "extracted_text": "مجلس مفوضي الهيئة",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "0c0561cb-2a31-5b83-9a68-7fd43a300f9f",
-      "doc_id": "6a64d7ae-3ff4-5e6b-a7a4-99a673552fb9",
-      "entity_id": "entity-council-mjls-lwzr",
-      "entity_name_ar": "مجلس الوزراء",
-      "role": "mentioned",
-      "extracted_text": "مجلس الوزراء",
-      "extraction_method": "rule_based"
-    }
-  ],
-  "topics": [
-    {
-      "topic_id": "topic-banking-financial-services",
-      "topic_slug": "banking-financial-services",
-      "topic_name_ar": "القانون المصرفي والخدمات المالية",
-      "topic_name_en": "Banking & Financial Services Law",
-      "parent_topic_id": null,
-      "topic_level": 1
-    }
-=======
->>>>>>> origin/khaled
   ]
 }

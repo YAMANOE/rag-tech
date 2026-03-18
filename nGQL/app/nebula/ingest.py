@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -19,6 +20,9 @@ from app.embedding.repository import (
 from app.nebula.passages import build_passages_for_section
 
 logger = logging.getLogger(__name__)
+
+_pool_singleton: ConnectionPool | None = None
+_pool_lock = threading.Lock()
 
 
 def _is_not_found_error(exc: Exception) -> bool:
@@ -56,14 +60,26 @@ def _embedding_text(vector: list[float]) -> str:
 
 
 def _connect_pool() -> ConnectionPool:
-    config = Config()
-    config.max_connection_pool_size = 5
+    global _pool_singleton
 
-    pool = ConnectionPool()
-    ok = pool.init([(settings.nebula_host, settings.nebula_port)], config)
-    if not ok:
-        raise RuntimeError("Unable to initialize NebulaGraph connection pool.")
-    return pool
+    if _pool_singleton is not None:
+        return _pool_singleton
+
+    with _pool_lock:
+        if _pool_singleton is not None:
+            return _pool_singleton
+
+        config = Config()
+        config.max_connection_pool_size = 256
+
+        pool = ConnectionPool()
+        ok = pool.init([(settings.nebula_host, settings.nebula_port)], config)
+        if not ok:
+            raise RuntimeError("Unable to initialize NebulaGraph connection pool.")
+
+        _pool_singleton = pool
+
+    return _pool_singleton
 
 
 def _open_session(pool: ConnectionPool):
@@ -268,86 +284,6 @@ def _section_fields(section: dict[str, Any]) -> list[tuple[str, str]]:
         ("embedding", "[]"),
     ]
 
-<<<<<<< HEAD
-=======
-        self._embedding_models = settings.embedding_models
-        self._unsupported_embedding_models: set[str] = set()
-        resolved_batch_size = (
-            embedding_batch_size if embedding_batch_size is not None else settings.ingestion_embedding_batch_size
-        )
-        resolved_min_interval = (
-            embedding_min_interval_seconds
-            if embedding_min_interval_seconds is not None
-            else settings.ingestion_embedding_min_interval_seconds
-        )
-        self._embedding_batch_size = max(1, resolved_batch_size)
-        self._embedding_min_interval_seconds = max(0.0, resolved_min_interval)
-        self._last_embedding_call_at = 0.0
-        self._embedding_disabled_for_run = False
-        self._embedding_disabled_reason = ""
-        self._logged_embedding_unavailable = False
-
-    def _validate_embeddings_or_raise(self, texts: list[str], vectors: list[list[float]], context: str) -> None:
-        if len(vectors) != len(texts):
-            raise RuntimeError(
-                f"Embedding generation mismatch for {context}: expected {len(texts)} vectors, got {len(vectors)}"
-            )
-
-        if not settings.ingestion_require_embeddings:
-            return
-
-        for idx, vector in enumerate(vectors):
-            if not isinstance(vector, list) or len(vector) != settings.nebula_section_embedding_dim:
-                raise RuntimeError(
-                    f"Missing/invalid embedding for {context} item {idx + 1}; "
-                    f"expected dimension {settings.nebula_section_embedding_dim}, got {len(vector) if isinstance(vector, list) else 'non-list'}"
-                )
-
-    def _verify_embedding_integrity(self, session, doc_slug: str | None = None) -> None:
-        where_clause = ""
-        if doc_slug:
-            where_clause = f'WHERE s.Section.doc_slug == "{_escape(doc_slug)}"'
-
-        query = f"""
-        USE {settings.nebula_space};
-        MATCH (s:Section)
-        {where_clause}
-        RETURN s.Section.section_id AS section_id,
-               s.Section.doc_slug AS doc_slug,
-               s.Section.embedding AS embedding
-        LIMIT 1000000;
-        """
-
-        raw = session.execute_json(query)
-        parsed = json.loads(raw)
-        rows = _extract_rows(parsed)
-
-        invalid_rows: list[tuple[str, str]] = []
-        for row in rows:
-            section_id = _str(row.get("section_id"))
-            row_doc_slug = _str(row.get("doc_slug"))
-            embedding_raw = row.get("embedding")
-
-            if not isinstance(embedding_raw, str) or not embedding_raw.strip():
-                invalid_rows.append((section_id, row_doc_slug))
-                continue
-
-            try:
-                values = json.loads(embedding_raw)
-                if not isinstance(values, list) or len(values) != settings.nebula_section_embedding_dim:
-                    invalid_rows.append((section_id, row_doc_slug))
-            except Exception:
-                invalid_rows.append((section_id, row_doc_slug))
-
-        if invalid_rows:
-            sample = ", ".join(
-                f"{section_id or 'unknown'}@{slug or 'unknown'}" for section_id, slug in invalid_rows[:5]
-            )
-            scope = f"doc_slug '{doc_slug}'" if doc_slug else "all documents"
-            raise RuntimeError(
-                f"Embedding integrity check failed for {scope}: {len(invalid_rows)} invalid section embeddings. Sample: {sample}"
-            )
->>>>>>> origin/khaled
 
 def _passage_fields(
     passage: dict[str, Any],
@@ -376,7 +312,6 @@ def _passage_fields(
     ]
 
 
-<<<<<<< HEAD
 def update_passage_embeddings(updates: list[dict[str, Any]]) -> None:
     if not updates:
         return
@@ -389,86 +324,6 @@ def update_passage_embeddings(updates: list[dict[str, Any]]) -> None:
             passage_id = _str(item.get("passage_id"))
             vector = item.get("embedding")
             if not passage_id or not isinstance(vector, list) or not vector:
-=======
-        if self._embedding_disabled_for_run:
-            if not self._logged_embedding_unavailable:
-                logger.warning(
-                    "Embedding disabled for this run after provider failure: %s",
-                    self._embedding_disabled_reason or "unknown",
-                )
-                self._logged_embedding_unavailable = True
-            return [[] for _ in texts]
-
-        candidate_models = [name for name in self._embedding_models if name not in self._unsupported_embedding_models]
-        if not candidate_models:
-            logger.warning("No supported embedding models available; sections will be ingested without vectors.")
-            return [[] for _ in texts]
-
-        last_error: Exception | None = None
-        for model_name in candidate_models:
-            try:
-                client = GoogleGenerativeAIEmbeddings(
-                    model=model_name,
-                    google_api_key=SecretStr(settings.google_api_key),
-                    output_dimensionality=768,
-                )
-
-                vectors: list[list[float]] = []
-                for i in range(0, len(texts), self._embedding_batch_size):
-                    chunk = texts[i : i + self._embedding_batch_size]
-                    attempts = 0
-                    while True:
-                        try:
-                            self._wait_for_embedding_rate_limit()
-                            chunk_vectors = client.embed_documents(chunk)
-                            self._last_embedding_call_at = time.monotonic()
-                            break
-                        except Exception as exc:
-                            attempts += 1
-                            if _is_backoff_worthy_error(exc) and settings.ingestion_require_embeddings:
-                                if attempts > settings.ingestion_embedding_retry_attempts:
-                                    raise
-                                delay = settings.ingestion_embedding_retry_delay_seconds
-                                logger.warning(
-                                    "Embedding quota/rate limit hit (model=%s, chunk=%d, attempt=%d). Retrying in %ds...",
-                                    model_name,
-                                    (i // self._embedding_batch_size) + 1,
-                                    attempts,
-                                    delay,
-                                )
-                                time.sleep(delay)
-                                continue
-                            raise
-                    vectors.extend(chunk_vectors)
-
-                if len(vectors) == len(texts):
-                    return vectors
-
-                logger.warning(
-                    "Embedding response size mismatch for model %s; expected=%d got=%d",
-                    model_name,
-                    len(texts),
-                    len(vectors),
-                )
-            except Exception as exc:
-                last_error = exc
-                if _is_not_found_error(exc):
-                    self._unsupported_embedding_models.add(model_name)
-                    logger.warning("Embedding model %s is unavailable and will be skipped for this run.", model_name)
-                    continue
-                if _is_backoff_worthy_error(exc):
-                    if settings.ingestion_require_embeddings:
-                        logger.warning(
-                            "Embedding provider is quota/rate-limited in strict mode; moving to next model candidate."
-                        )
-                        continue
-                    self._embedding_disabled_for_run = True
-                    self._embedding_disabled_reason = str(exc)
-                    logger.warning(
-                        "Embedding provider rate-limited/quota-limited; disabling embeddings for the rest of this run."
-                    )
-                    break
->>>>>>> origin/khaled
                 continue
             _update_vertex_dynamic(
                 session,
@@ -483,10 +338,6 @@ def update_passage_embeddings(updates: list[dict[str, Any]]) -> None:
     finally:
         try:
             session.release()
-        except Exception:
-            pass
-        try:
-            pool.close()
         except Exception:
             pass
 
@@ -559,7 +410,6 @@ class StructuredGraphIngestor:
                     logger.exception("Failed to ingest file %s: %s", file_path, exc)
 
                 if counters["files"] % 10 == 0:
-<<<<<<< HEAD
                     logger.info(
                         "Ingestion progress: files=%d documents=%d sections=%d passages=%d jobs=%d",
                         counters["files"],
@@ -571,12 +421,6 @@ class StructuredGraphIngestor:
         except Exception:
             status = "failed"
             raise
-=======
-                    logger.info("Ingestion progress: %d files processed...", counters["files"])
-
-            self._verify_embedding_integrity(session)
-
->>>>>>> origin/khaled
         finally:
             try:
                 finish_ingestion_run_sync(
@@ -589,10 +433,6 @@ class StructuredGraphIngestor:
                 logger.warning("Failed to finalize ingestion run %s: %s", run_id, exc)
             try:
                 session.release()
-            except Exception:
-                pass
-            try:
-                pool.close()
             except Exception:
                 pass
 
@@ -643,10 +483,6 @@ class StructuredGraphIngestor:
                 session.release()
             except Exception:
                 pass
-            try:
-                pool.close()
-            except Exception:
-                pass
 
         logger.info("Single-document ingestion completed for %s: %s", doc_slug, counters)
         return counters
@@ -662,27 +498,24 @@ class StructuredGraphIngestor:
         if not doc_slug or not doc_id:
             return False
 
-        _insert_vertex_dynamic(
-            session,
-            "Document",
-            doc_id,
-            [
-                ("doc_id", doc_id),
-                ("doc_slug", doc_slug),
-                ("title_ar", _str(summary.get("title_ar"))),
-                ("title_en", _str(summary.get("title_en"))),
-                ("doc_type", _str(summary.get("doc_type"))),
-                ("doc_number", _str(summary.get("doc_number"))),
-                ("issue_year", _str(summary.get("issue_year"))),
-                ("publication_date", _str(summary.get("publication_date"))),
-                ("effective_date", _str(summary.get("effective_date"))),
-                ("status", _str(summary.get("status"))),
-                ("status_normalized", _str(summary.get("status_normalized"))),
-                ("legal_basis_text", _str(summary.get("legal_basis_text"))),
-                ("primary_topic", _str(summary.get("primary_topic"))),
-                ("primary_topic_ar", _str(summary.get("primary_topic_ar"))),
-            ],
-        )
+        document_fields = [
+            ("doc_id", doc_id),
+            ("doc_slug", doc_slug),
+            ("title_ar", _str(summary.get("title_ar"))),
+            ("title_en", _str(summary.get("title_en"))),
+            ("doc_type", _str(summary.get("doc_type"))),
+            ("doc_number", _str(summary.get("doc_number"))),
+            ("issue_year", _str(summary.get("issue_year"))),
+            ("publication_date", _str(summary.get("publication_date"))),
+            ("effective_date", _str(summary.get("effective_date"))),
+            ("status", _str(summary.get("status"))),
+            ("status_normalized", _str(summary.get("status_normalized"))),
+            ("legal_basis_text", _str(summary.get("legal_basis_text"))),
+            ("primary_topic", _str(summary.get("primary_topic"))),
+            ("primary_topic_ar", _str(summary.get("primary_topic_ar"))),
+        ]
+        _insert_vertex_dynamic(session, "Document", doc_id, document_fields)
+        _update_vertex_dynamic(session, "Document", doc_id, document_fields)
         counters["documents"] = int(counters["documents"]) + 1
 
         version_vid = f"{doc_slug}-v1"
@@ -713,16 +546,7 @@ class StructuredGraphIngestor:
                 f"الأساس القانوني: {_str(summary.get('legal_basis_text'))}",
                 f"الموضوع الرئيسي: {_str(summary.get('primary_topic_ar') or summary.get('primary_topic'))}",
             ]
-<<<<<<< HEAD
         ).strip()
-=======
-        )
-        
-        # Generate embedding for the summary text
-        vectors = self._embed_documents([summary_text])
-        self._validate_embeddings_or_raise([summary_text], vectors, f"summary:{doc_slug}")
-        embedding_str = _embedding_text(vectors[0]) if vectors else "[]"
->>>>>>> origin/khaled
 
         section = {
             "section_id": f"{version_vid}-sum-0001",
@@ -802,34 +626,57 @@ class StructuredGraphIngestor:
         if not doc_id or not doc_slug:
             return False
 
-        _insert_vertex_dynamic(
-            session,
-            "Document",
-            doc_id,
-            [
-                ("doc_id", doc_id),
-                ("doc_slug", doc_slug),
-                ("title_ar", _str(doc.get("title_ar"))),
-                ("title_en", _str(doc.get("title_en"))),
-                ("doc_type", _str(doc.get("doc_type"))),
-                ("doc_number", _str(doc.get("doc_number"))),
-                ("issue_year", _str(doc.get("issue_year"))),
-                ("publication_date", _str(doc.get("publication_date"))),
-                ("effective_date", _str(doc.get("effective_date"))),
-                ("status", _str(doc.get("status"))),
-                ("status_normalized", _str(doc.get("status_normalized"))),
-                ("legal_basis_text", _str(doc.get("legal_basis_text"))),
-                ("primary_topic", _str(doc.get("primary_topic"))),
-                ("primary_topic_ar", _str(doc.get("primary_topic_ar"))),
-            ],
-        )
+        document_fields = [
+            ("doc_id", doc_id),
+            ("doc_slug", doc_slug),
+            ("title_ar", _str(doc.get("title_ar"))),
+            ("title_en", _str(doc.get("title_en"))),
+            ("doc_type", _str(doc.get("doc_type"))),
+            ("doc_number", _str(doc.get("doc_number"))),
+            ("issue_year", _str(doc.get("issue_year"))),
+            ("publication_date", _str(doc.get("publication_date"))),
+            ("effective_date", _str(doc.get("effective_date"))),
+            ("status", _str(doc.get("status"))),
+            ("status_normalized", _str(doc.get("status_normalized"))),
+            ("legal_basis_text", _str(doc.get("legal_basis_text"))),
+            ("primary_topic", _str(doc.get("primary_topic"))),
+            ("primary_topic_ar", _str(doc.get("primary_topic_ar"))),
+        ]
+        _insert_vertex_dynamic(session, "Document", doc_id, document_fields)
+        _update_vertex_dynamic(session, "Document", doc_id, document_fields)
         counters["documents"] = int(counters["documents"]) + 1
 
         versions = payload.get("versions", [])
+        default_version_id = f"{doc_slug}-v1"
         if isinstance(versions, list):
             for version in versions:
                 if isinstance(version, dict):
+                    candidate = _str(version.get("version_id"))
+                    if candidate:
+                        default_version_id = candidate
+                        break
+
+        if isinstance(versions, list):
+            for version in versions:
+                if isinstance(version, dict):
+                    if not _str(version.get("doc_slug")):
+                        version = {**version, "doc_slug": doc_slug}
                     self._ingest_version(session, doc_id, version)
+        if not isinstance(versions, list) or not versions:
+            self._ingest_version(
+                session,
+                doc_id,
+                {
+                    "version_id": default_version_id,
+                    "doc_slug": doc_slug,
+                    "version_number": 1,
+                    "version_type": "base",
+                    "effective_from": _str(doc.get("effective_date") or doc.get("publication_date")),
+                    "effective_to": "",
+                    "is_current": True,
+                    "amendment_doc_id": "",
+                },
+            )
 
         embedding_jobs: list[dict[str, Any]] = []
         sections = payload.get("sections", [])
@@ -838,27 +685,22 @@ class StructuredGraphIngestor:
                 if not isinstance(section, dict):
                     continue
                 prepared_section = dict(section)
+                if not _str(prepared_section.get("doc_slug")):
+                    prepared_section["doc_slug"] = doc_slug
+                if not _str(prepared_section.get("version_id")):
+                    prepared_section["version_id"] = default_version_id
+                if not _str(prepared_section.get("section_id")):
+                    prepared_section["section_id"] = f"{_str(prepared_section.get('version_id'))}-sec-{index + 1:04d}"
                 if prepared_section.get("display_order") in (None, ""):
                     prepared_section["display_order"] = index
                 jobs = self._ingest_section(session, prepared_section)
-                counters["sections"] = int(counters["sections"]) + 1
+                if jobs or _str(prepared_section.get("section_id")):
+                    counters["sections"] = int(counters["sections"]) + 1
                 counters["passages"] = int(counters["passages"]) + len(jobs)
                 embedding_jobs.extend(jobs)
 
-<<<<<<< HEAD
         if embedding_jobs:
             counters["embedding_jobs_enqueued"] = int(counters["embedding_jobs_enqueued"]) + enqueue_embedding_jobs_sync(embedding_jobs)
-=======
-            vectors: list[list[float]] = []
-            if section_texts:
-                vectors = self._embed_documents(section_texts)
-                self._validate_embeddings_or_raise(section_texts, vectors, f"sections:{doc_slug}")
-
-            for idx, section in enumerate(section_rows):
-                vector = vectors[idx] if idx < len(vectors) else []
-                self._ingest_section(session, section, vector)
-                counters["sections"] += 1
->>>>>>> origin/khaled
 
         entities = payload.get("entities", [])
         if isinstance(entities, list):
@@ -957,6 +799,37 @@ class StructuredGraphIngestor:
             for passage in passages
             if passage.get("passage_id") and passage.get("content_hash")
         ]
+
+    def _verify_embedding_integrity(self, session, *, doc_slug: str) -> None:
+        escaped = doc_slug.replace('"', '\\"')
+        total_query = f"""
+        USE {settings.nebula_space};
+        MATCH (p:Passage)
+        WHERE p.Passage.doc_slug == "{escaped}"
+        RETURN COUNT(*) AS total;
+        """
+        ready_query = f"""
+        USE {settings.nebula_space};
+        MATCH (p:Passage)
+        WHERE p.Passage.doc_slug == "{escaped}"
+          AND p.Passage.embedding_status == "ready"
+        RETURN COUNT(*) AS ready;
+        """
+
+        try:
+            total_rows = _run_query_rows(session, total_query)
+            ready_rows = _run_query_rows(session, ready_query)
+            total = int(total_rows[0].get("total", 0)) if total_rows else 0
+            ready = int(ready_rows[0].get("ready", 0)) if ready_rows else 0
+            logger.info(
+                "Embedding integrity for %s: ready=%d total=%d pending=%d",
+                doc_slug,
+                ready,
+                total,
+                max(total - ready, 0),
+            )
+        except Exception as exc:
+            logger.warning("Embedding integrity check skipped for %s: %s", doc_slug, exc)
 
     def _ingest_entity(self, session, entity: dict[str, Any]) -> None:
         entity_id = _str(entity.get("entity_id"))

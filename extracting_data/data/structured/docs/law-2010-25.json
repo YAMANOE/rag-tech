@@ -1,10 +1,6 @@
 {
   "doc_slug": "law-2010-25",
-<<<<<<< HEAD
-  "structured_at": "2026-03-15T07:16:37.611835+00:00",
-=======
   "structured_at": "2026-03-16T09:36:33.195030+00:00",
->>>>>>> origin/khaled
   "document": {
     "doc_id": "a8da12d7-7691-54b7-a415-e011db2dfcac",
     "doc_slug": "law-2010-25",
@@ -27,18 +23,6 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1405&LegislationType=2&isMod=false",
-<<<<<<< HEAD
-    "fetch_date": "2026-03-14T18:01:12.346402+00:00",
-    "raw_html_path": "",
-    "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-2010-25_20260314_180101.txt",
-    "clean_json_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/clean/law-2010-25_clean.json",
-    "needs_review": false,
-    "has_attachment": false,
-    "notes": "",
-    "primary_topic": "topic-international-agreements-law",
-    "primary_topic_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
-    "primary_topic_confidence": 1.0
-=======
     "fetch_date": "2026-03-16T09:36:33.187379+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-2010-25_20260316_093624.txt",
@@ -46,7 +30,6 @@
     "needs_review": false,
     "has_attachment": false,
     "notes": ""
->>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -77,15 +60,9 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
-<<<<<<< HEAD
-      "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون التصديق على اتفاقية الشراكة لإقامة منطقة تجارة حرة بين المملكة الاردنية الهاشمية والجمهورية التركية رقم 25 لسنة 2010\n25\nقانون التصديق على اتفاقية الشراكة لإقامة منطقة تجارة حرة بين المملكة الاردنية الهاشمية والجمهورية التركية\n2010\nالمنشور على الصفحة4227 من عدد الجريدة الرسمية رقم 5042 بتاريخ 07/15/2010",
-      "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون التصديق علي اتفاقيه الشراكه لاقامه منطقه تجاره حره بين المملكه الاردنيه الهاشميه والجمهوريه التركيه رقم 25 لسنه 2010\n25\nقانون التصديق علي اتفاقيه الشراكه لاقامه منطقه تجاره حره بين المملكه الاردنيه الهاشميه والجمهوريه التركيه\n2010\nالمنشور علي الصفحة4227 من عدد الجريده الرسميه رقم 5042 بتاريخ 07/15/2010",
-      "word_count": 54,
-=======
       "original_text": "قانون\nرقم 25 \nلسنة 2010\nقانون التصديق على اتفاقية الشراكة لإقامة منطقة تجارة حرة بين المملكة الاردنية الهاشمية والجمهورية التركية\n25\nقانون التصديق على اتفاقية الشراكة لإقامة منطقة تجارة حرة بين المملكة الاردنية الهاشمية والجمهورية التركية\n2010\nالمنشور على الصفحة4227\nمن عدد الجريدة الرسمية رقم 5042\n بتاريخ 07/15/2010",
       "normalized_text": "قانون\nرقم 25 \nلسنه 2010\nقانون التصديق علي اتفاقيه الشراكه لاقامه منطقه تجاره حره بين المملكه الاردنيه الهاشميه والجمهوريه التركيه\n25\nقانون التصديق علي اتفاقيه الشراكه لاقامه منطقه تجاره حره بين المملكه الاردنيه الهاشميه والجمهوريه التركيه\n2010\nالمنشور علي الصفحة4227\nمن عدد الجريده الرسميه رقم 5042\n بتاريخ 07/15/2010",
       "word_count": 48,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -107,13 +84,8 @@
       "section_label": "المادة 1",
       "parent_section_id": null,
       "display_order": 2,
-<<<<<<< HEAD
-      "original_text": "المادة 1\nيسمى هذا القانون ( قانون التصديق على اتفاقية الشراكة لإقامة منطقة تجارة حرة بين المملكة الأردنية الهاشمية\nوالجمهورية التركية لسنة 2010 ) ويعمل به من تاريخ نشره في الجريدة الرسمية 0",
-      "normalized_text": "الماده 1\nيسمي هذا القانون ( قانون التصديق علي اتفاقيه الشراكه لاقامه منطقه تجاره حره بين المملكه الاردنيه الهاشميه\nوالجمهوريه التركيه لسنه 2010 ) ويعمل به من تاريخ نشره في الجريده الرسميه 0",
-=======
       "original_text": "المادة 1\nيسمى هذا القانون ( قانون التصديق على اتفاقية الشراكة لإقامة منطقة تجارة حرة بين المملكة الأردنية الهاشمية \n\nوالجمهورية التركية لسنة 2010 ) ويعمل به من تاريخ نشره في الجريدة الرسمية 0",
       "normalized_text": "الماده 1\nيسمي هذا القانون ( قانون التصديق علي اتفاقيه الشراكه لاقامه منطقه تجاره حره بين المملكه الاردنيه الهاشميه \n\nوالجمهوريه التركيه لسنه 2010 ) ويعمل به من تاريخ نشره في الجريده الرسميه 0",
->>>>>>> origin/khaled
       "word_count": 33,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -136,13 +108,8 @@
       "section_label": "المادة 2",
       "parent_section_id": null,
       "display_order": 3,
-<<<<<<< HEAD
-      "original_text": "المادة 2\nتعتبر اتفاقية الشراكة لإقامة منطقة تجارة حرة بين المملكة الأردنية الهاشمية والجمهورية التركية الملحقة بهذا\nالقانون وملاحقها صحيحة ونافذة بالنسبة لجميع الغايات المتوخاة منها 0",
-      "normalized_text": "الماده 2\nتعتبر اتفاقيه الشراكه لاقامه منطقه تجاره حره بين المملكه الاردنيه الهاشميه والجمهوريه التركيه الملحقه بهذا\nالقانون وملاحقها صحيحه ونافذه بالنسبه لجميع الغايات المتوخاه منها 0",
-=======
       "original_text": "المادة 2\nتعتبر اتفاقية الشراكة لإقامة منطقة تجارة حرة بين المملكة الأردنية الهاشمية والجمهورية التركية الملحقة بهذا \n\nالقانون وملاحقها صحيحة ونافذة بالنسبة لجميع الغايات المتوخاة منها 0",
       "normalized_text": "الماده 2\nتعتبر اتفاقيه الشراكه لاقامه منطقه تجاره حره بين المملكه الاردنيه الهاشميه والجمهوريه التركيه الملحقه بهذا \n\nالقانون وملاحقها صحيحه ونافذه بالنسبه لجميع الغايات المتوخاه منها 0",
->>>>>>> origin/khaled
       "word_count": 27,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -186,13 +153,7 @@
       "assignment_id": "c663cc1f-6781-5b57-b94f-96abad32c7dc",
       "doc_id": "a8da12d7-7691-54b7-a415-e011db2dfcac",
       "topic_id": "topic-international-agreements-law",
-<<<<<<< HEAD
-      "topic_slug": "international-agreements-law",
       "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
-      "topic_name_en": "International Agreements & Loan Ratification Law",
-=======
-      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
->>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -208,13 +169,7 @@
       "assignment_id": "e8f3e740-6168-5f12-aaa5-d150488688ee",
       "doc_id": "a8da12d7-7691-54b7-a415-e011db2dfcac",
       "topic_id": "topic-commercial-law",
-<<<<<<< HEAD
-      "topic_slug": "commercial-law",
       "topic_name_ar": "القانون التجاري",
-      "topic_name_en": "Commercial Law",
-=======
-      "topic_name_ar": "القانون التجاري",
->>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -223,28 +178,5 @@
       ]
     }
   ],
-<<<<<<< HEAD
-  "relationships": [],
-  "entity_roles": [],
-  "topics": [
-    {
-      "topic_id": "topic-commercial-law",
-      "topic_slug": "commercial-law",
-      "topic_name_ar": "القانون التجاري",
-      "topic_name_en": "Commercial Law",
-      "parent_topic_id": null,
-      "topic_level": 1
-    },
-    {
-      "topic_id": "topic-international-agreements-law",
-      "topic_slug": "international-agreements-law",
-      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
-      "topic_name_en": "International Agreements & Loan Ratification Law",
-      "parent_topic_id": null,
-      "topic_level": 1
-    }
-  ]
-=======
   "relationships": []
->>>>>>> origin/khaled
 }

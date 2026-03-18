@@ -22,7 +22,7 @@ import type { DashboardAnalytics } from "@/types/api";
 
 type RecentAuditItem = {
   id: string;
-  actorEmail: string;
+  userId: string;
   actionCode: string;
   resourceType: string;
   outcome: string;
@@ -46,7 +46,7 @@ export default function AdminDashboardPage() {
           api.dashboard.recentAudits(6),
         ]);
         setAnalytics(statsResponse.data as DashboardAnalytics);
-        setRecentAudits((auditsResponse.data.items ?? []) as RecentAuditItem[]);
+        setRecentAudits((auditsResponse.data.audits ?? []) as RecentAuditItem[]);
       } finally {
         setLoading(false);
       }
@@ -268,7 +268,7 @@ export default function AdminDashboardPage() {
                       <div className="flex items-center justify-between gap-3">
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold text-slate-800">{item.actionCode}</p>
-                          <p className="truncate text-xs text-slate-500">{item.actorEmail}</p>
+                          <p className="truncate text-xs text-slate-500">{item.userId}</p>
                         </div>
                         <span
                           className={cn(
@@ -309,6 +309,108 @@ export default function AdminDashboardPage() {
                 value={analytics.overview.lastSyncedAt || "—"}
                 hint={isRtl ? "من بيانات التشريعات الحالية" : "Derived from current legislation metadata"}
               />
+            </section>
+
+            {/* ── Legal Intelligence V2 Tools ────────────────────── */}
+            <section className="space-y-4">
+              <h2 className="text-lg font-bold text-slate-900">
+                {isRtl ? "أدوات الذكاء القانوني" : "Legal Intelligence Tools"}
+              </h2>
+              <p className="text-sm text-slate-500">
+                {isRtl
+                  ? "ميزات تحليلية متقدمة مدعومة بالذكاء الاصطناعي ومتصلة بالواجهة الخلفية V2."
+                  : "Advanced analytical features powered by AI, connected to V2 backend APIs."}
+              </p>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {[
+                  {
+                    title: isRtl ? "تحليل أثر التعديل" : "Amendment Impact Analysis",
+                    desc: isRtl
+                      ? "تحليل أثر تعديل قانون على التشريعات المرتبطة."
+                      : "Analyze how amending one law cascades across related legislation.",
+                    apiEndpoint: "/api/v2/amendment-impact/analyze",
+                    pagePath: "/amendment-impact",
+                    color: "bg-blue-50 text-blue-700",
+                    id: "v2-amendment-impact",
+                  },
+                  {
+                    title: isRtl ? "آلة الزمن" : "Time Machine",
+                    desc: isRtl
+                      ? "استعراض الجدول الزمني للقوانين ومقارنة الإصدارات."
+                      : "Browse the timeline of law versions and compare diffs.",
+                    apiEndpoint: "/api/v2/time-machine/laws/:slug",
+                    pagePath: "/time-machine",
+                    color: "bg-purple-50 text-purple-700",
+                    id: "v2-time-machine",
+                  },
+                  {
+                    title: isRtl ? "استخراج الالتزامات" : "Obligation Extraction",
+                    desc: isRtl
+                      ? "استخراج الالتزامات القانونية آلياً من النصوص التنظيمية."
+                      : "Automatically extract legal obligations from regulatory text.",
+                    apiEndpoint: "/api/v2/obligations/extract",
+                    pagePath: "/obligations",
+                    color: "bg-amber-50 text-amber-700",
+                    id: "v2-obligations",
+                  },
+                  {
+                    title: isRtl ? "مستكشف التعارضات V2" : "Conflict Explorer V2",
+                    desc: isRtl
+                      ? "تحليل تعارضات متقدم مع تصنيف ومبادئ حل."
+                      : "Advanced conflict analysis with taxonomy and resolution principles.",
+                    apiEndpoint: "/api/v2/conflicts/analyze",
+                    pagePath: "/conflicts-v2",
+                    color: "bg-red-50 text-red-700",
+                    id: "v2-conflicts",
+                  },
+                  {
+                    title: isRtl ? "مراجعة الصياغة" : "Drafting Review",
+                    desc: isRtl
+                      ? "مساعد لمراجعة مسودات التشريعات واكتشاف التداخلات."
+                      : "AI assistant reviewing draft legislation for overlaps and ambiguities.",
+                    apiEndpoint: "/api/v2/drafting/review",
+                    pagePath: "/drafting",
+                    color: "bg-emerald-50 text-emerald-700",
+                    id: "v2-drafting",
+                  },
+                  {
+                    title: isRtl ? "المحاكاة" : "What-If Simulation",
+                    desc: isRtl
+                      ? "محاكاة سيناريوهات افتراضية لتأثير تعديل مقترح."
+                      : "Simulate hypothetical amendment scenarios and their impact.",
+                    apiEndpoint: "/api/v2/simulations/what-if",
+                    pagePath: "/simulations",
+                    color: "bg-indigo-50 text-indigo-700",
+                    id: "v2-simulation",
+                  },
+                ].map((tool) => (
+                  <div
+                    key={tool.id}
+                    id={tool.id}
+                    className="group rounded-2xl border border-border bg-surface p-5 shadow-card transition-shadow hover:shadow-lg"
+                  >
+                    <span className={cn("inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider", tool.color)}>
+                      V2
+                    </span>
+                    <h3 className="mt-3 text-sm font-bold text-slate-800">{tool.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-500">{tool.desc}</p>
+                    <p className="mt-3 rounded-lg bg-surface-subtle px-3 py-1.5 font-mono text-[11px] text-slate-400">
+                      {tool.apiEndpoint}
+                    </p>
+                    <div className="mt-3 flex items-center justify-between gap-2">
+                      <p className="rounded-lg border border-border bg-white px-2.5 py-1 font-mono text-[11px] text-brand-700">
+                        {tool.pagePath}
+                      </p>
+                      <Link
+                        href={tool.pagePath}
+                        className="rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-800"
+                      >
+                        {isRtl ? "فتح الأداة" : "Open Tool"}
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </section>
           </>
         )}

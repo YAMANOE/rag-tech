@@ -186,12 +186,22 @@ def test_ensure_medium_answer_trims_long_text() -> None:
     assert len(ensure_medium_answer(value)) <= 1500
 
 
-def test_append_grounding_footer_adds_doc_slugs() -> None:
+def test_append_grounding_footer_prefers_law_names() -> None:
     answer = "هذا ملخص موجز."
-    context = [{"doc_slug": "law-1966-12"}, {"target_doc_slug": "law-1972-17"}]
+    context = [
+        {"doc_slug": "law-1966-12", "title_ar": "قانون التجارة"},
+        {"target_doc_slug": "law-1972-17", "target_title_ar": "قانون الشركات"},
+    ]
     result = append_grounding_footer(answer, context)
-    assert "[law-1966-12]" in result
-    assert "[law-1972-17]" in result
+    assert "قانون التجارة" in result
+    assert "قانون الشركات" in result
+
+
+def test_append_grounding_footer_falls_back_to_slug() -> None:
+    answer = "هذا ملخص موجز."
+    context = [{"doc_slug": "law-1966-12"}]
+    result = append_grounding_footer(answer, context)
+    assert "law-1966-12" in result
 
 
 def test_append_grounding_footer_skips_when_already_grounded() -> None:

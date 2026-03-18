@@ -9,6 +9,9 @@ const BACKEND_ORIGIN =
 
 export async function proxyRequest(request: NextRequest, path: string): Promise<NextResponse> {
   const url = new URL(path, BACKEND_ORIGIN);
+  if (!url.search) {
+    url.search = request.nextUrl.search;
+  }
   const headers = new Headers(request.headers);
   headers.delete("host");
   headers.set("x-forwarded-host", request.headers.get("host") ?? "");

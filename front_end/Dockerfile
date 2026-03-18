@@ -34,6 +34,7 @@ WORKDIR /app/front_end
 COPY --from=builder /app/front_end/.next/standalone ./
 COPY --from=builder /app/front_end/.next/static ./.next/static
 COPY --from=builder /app/front_end/public ./public
+COPY extracting_data/data/structured /app/extracting_data/data/structured
 
 EXPOSE 3000
 

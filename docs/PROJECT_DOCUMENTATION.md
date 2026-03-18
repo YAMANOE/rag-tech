@@ -2,15 +2,17 @@
 
 ## 1. Purpose
 
-RegTech is a local-first Jordanian legislation platform that combines:
+RegTech is a local-first Jordanian **evidence-aware legislative intelligence platform** that combines:
 
 - legislation extraction and structuring
 - graph-backed legal retrieval in NebulaGraph
 - a FastAPI application backend
-- a Next.js browser UI
+- a Next.js law-first browser UI
 - PostgreSQL-backed auth, RBAC, chat history, audit, and conflict persistence
 
 The project is intentionally designed so each developer can run the full stack locally with deterministic seed users and a reproducible bootstrap dataset.
+
+The core product posture is law-first: legislation resolution, article search, timeline/history, version comparison, related-law tracing, and provenance-aware outputs. The copilot/chat module is treated as a support layer.
 
 ## 2. Current Runtime Architecture
 
@@ -39,7 +41,7 @@ Runtime services:
 
 The main architectural change is ownership consolidation.
 
-FastAPI is now the single source of truth for:
+FastAPI is the single source of truth for:
 
 - authentication
 - token verification
@@ -53,7 +55,17 @@ FastAPI is now the single source of truth for:
 
 Next.js no longer owns business logic for auth or RBAC. Its `/api/v1/...` route handlers are thin transport proxies so the browser stays on one origin and the backend can still issue httpOnly cookies safely.
 
-### 2.3 Local-First Behavior
+### 2.3 Law-First Product Layers
+
+The runtime is organized around these layers:
+
+1. legislation corpus and graph storage (`Document`, `Version`, `Section`, `Passage`, relationships)
+2. resolution/search services (identifier/title/article-level lookup)
+3. legal intelligence services (timeline, article-level diff, related-law tracing, analytical modules)
+4. verification/provenance exposure (trace/source metadata and evidence states)
+5. support copilot (secondary interaction layer)
+
+### 2.4 Local-First Behavior
 
 By default, every developer has:
 
@@ -69,7 +81,7 @@ This means user accounts, uploads, and graph data do not automatically propagate
 
 ### 3.1 Backend Image
 
-[`nGQL/Dockerfile`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/Dockerfile) uses:
+[`nGQL/Dockerfile`](./nGQL/Dockerfile) uses:
 
 - `base`
 - `deps`
@@ -80,7 +92,7 @@ The backend image installs Python dependencies at build time into `/opt/venv`, c
 
 ### 3.2 Frontend Image
 
-[`front_end/Dockerfile`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/front_end/Dockerfile) uses:
+[`front_end/Dockerfile`](./front_end/Dockerfile) uses:
 
 - `deps`
 - `builder`
@@ -105,7 +117,7 @@ docker compose -f docker-compose.yml -f docker-compose.localprod.yml up --build 
 
 ## 4. Configuration
 
-The source of truth for local configuration is [`.env.example`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/.env.example), copied to `.env`.
+The source of truth for local configuration is [`.env.example`](./.env.example), copied to `.env`.
 
 High-signal variables:
 
@@ -254,7 +266,7 @@ Before chat writes, the backend also calls the partition helper, so month rollov
 
 ### 7.2 Ingestion
 
-[`nGQL/app/nebula/ingest.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/nebula/ingest.py) now:
+[`nGQL/app/nebula/ingest.py`](./nGQL/app/nebula/ingest.py) now:
 
 - treats `extracting_data/data/structured/docs/` as the canonical source when both docs and summaries exist
 - falls back to `extracting_data/data/structured/summaries/` only for slugs missing full JSON
@@ -479,15 +491,15 @@ docker compose exec -T nGQL python scripts/bootstrap_local_data.py --dataset sam
 
 Datasets:
 
-- `sample`: [`tests/fixtures/structured_seed`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/tests/fixtures/structured_seed)
-- `full`: [`extracting_data/data/structured`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/extracting_data/data/structured)
+- `sample`: [`tests/fixtures/structured_seed`](./tests/fixtures/structured_seed)
+- `full`: [`extracting_data/data/structured`](./extracting_data/data/structured)
 
 ## 12. Testing
 
 Test suites live in:
 
-- [`tests/smoke`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/tests/smoke)
-- [`tests/unit`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/tests/unit)
+- [`tests/smoke`](./tests/smoke)
+- [`tests/unit`](./tests/unit)
 
 Covered flows:
 
@@ -523,21 +535,21 @@ Latest Wave 2 verification on March 16, 2026:
 
 Primary files for future work:
 
-- [`docker-compose.yml`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/docker-compose.yml)
-- [`docker-compose.dev.yml`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/docker-compose.dev.yml)
-- [`docker-compose.localprod.yml`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/docker-compose.localprod.yml)
-- [`nGQL/app/main.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/main.py)
-- [`nGQL/app/agent/pipeline.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/agent/pipeline.py)
-- [`nGQL/app/agent/guardrails.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/agent/guardrails.py)
-- [`nGQL/app/auth/service.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/auth/service.py)
-- [`nGQL/app/db/schema_sync.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/db/schema_sync.py)
-- [`nGQL/app/conflicts/engine.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/conflicts/engine.py)
-- [`nGQL/app/api/dashboard.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/nGQL/app/api/dashboard.py)
-- [`front_end/src/server/proxy.ts`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/front_end/src/server/proxy.ts)
-- [`front_end/src/app/(platform)/assistant/page.tsx`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/front_end/src/app/(platform)/assistant/page.tsx)
-- [`front_end/src/app/(platform)/admin/page.tsx`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/front_end/src/app/(platform)/admin/page.tsx)
-- [`tests/smoke/conftest.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/tests/smoke/conftest.py)
-- [`tests/unit/test_pipeline.py`](/Users/karambalasmeh/9XAI/reg_tech/Reg-Tech/Code/tests/unit/test_pipeline.py)
+- [`docker-compose.yml`](./docker-compose.yml)
+- [`docker-compose.dev.yml`](./docker-compose.dev.yml)
+- [`docker-compose.localprod.yml`](./docker-compose.localprod.yml)
+- [`nGQL/app/main.py`](./nGQL/app/main.py)
+- [`nGQL/app/agent/pipeline.py`](./nGQL/app/agent/pipeline.py)
+- [`nGQL/app/agent/guardrails.py`](./nGQL/app/agent/guardrails.py)
+- [`nGQL/app/auth/service.py`](./nGQL/app/auth/service.py)
+- [`nGQL/app/db/schema_sync.py`](./nGQL/app/db/schema_sync.py)
+- [`nGQL/app/conflicts/engine.py`](./nGQL/app/conflicts/engine.py)
+- [`nGQL/app/api/dashboard.py`](./nGQL/app/api/dashboard.py)
+- [`front_end/src/server/proxy.ts`](./front_end/src/server/proxy.ts)
+- [`front_end/src/app/(platform)/assistant/page.tsx`](./front_end/src/app/(platform)/assistant/page.tsx)
+- [`front_end/src/app/(platform)/admin/page.tsx`](./front_end/src/app/(platform)/admin/page.tsx)
+- [`tests/smoke/conftest.py`](./tests/smoke/conftest.py)
+- [`tests/unit/test_pipeline.py`](./tests/unit/test_pipeline.py)
 
 ## 14. Known Limitations
 
@@ -547,3 +559,25 @@ Primary files for future work:
 - NebulaGraph query robustness still depends on the local Nebula version supporting the tag and edge syntax used by schema init.
 - If the model backend does not expose token-level streaming for a given configuration, the assistant falls back to fast block streaming instead of true token streaming.
 - Embedding availability still depends on the configured Gemini embedding model and credentials.
+
+## 15. Scope Boundaries (Final Submission)
+
+Implemented in current scope:
+
+- law/title resolver and article-level legal search
+- law summary, timeline/history, related-law tracing
+- version comparison with article-change output when source versions exist
+- evidence/provenance visibility and verification-state signaling
+
+Not claimed in current scope:
+
+- full judicial integration
+- full government service integration
+- real-time nationwide operational impact/compliance analytics
+
+## 16. Future Work
+
+- judicial case-linkage and precedent context
+- executive procedures and service-layer linkage
+- broader regulatory relationship graph coverage
+- stronger evidence coverage analytics across legal domains

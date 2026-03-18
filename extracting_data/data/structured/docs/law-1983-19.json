@@ -15,13 +15,8 @@
     "publication_date": "1983-01-08",
     "effective_date": "1983-01-08",
     "repeal_date": null,
-<<<<<<< HEAD
-    "status": "active",
-    "status_normalized": "active",
-=======
     "status": "repealed",
     "status_normalized": "repealed",
->>>>>>> origin/khaled
     "source_status_text": "نافذ",
     "legal_basis_text": null,
     "applicability_scope": "unknown",

@@ -107,10 +107,22 @@ export default function DataTable<T extends object>({
               paginated.map((row) => (
                 <tr
                   key={String((row as Record<string, unknown>)[String(rowKey)])}
+                  role={onRowClick ? "button" : undefined}
+                  tabIndex={onRowClick ? 0 : undefined}
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
+                  onKeyDown={
+                    onRowClick
+                      ? (event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            onRowClick(row);
+                          }
+                        }
+                      : undefined
+                  }
                   className={cn(
-                    "transition-colors hover:bg-surface-subtle",
-                    onRowClick && "cursor-pointer"
+                    "transition-colors",
+                    onRowClick && "cursor-pointer hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-none"
                   )}
                 >
                   {columns.map((col) => {

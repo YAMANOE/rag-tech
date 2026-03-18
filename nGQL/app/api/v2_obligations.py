@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 from typing import Any
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.dependencies import require_permissions
@@ -29,8 +30,30 @@ class ObligationExtractRequest(BaseModel):
 
 class ObligationReviewRequest(BaseModel):
     decision: str = Field(pattern="^(approve|override|needs_review)$")
+    status: str | None = None
     notes: str | None = None
     overrides: dict[str, Any] = Field(default_factory=dict)
+
+    @model_validator(mode="before")
+    @classmethod
+    def normalize_legacy_status(cls, data: Any) -> Any:
+        if not isinstance(data, dict):
+            return data
+        if not data.get("decision") and data.get("status"):
+            status_value = str(data.get("status", "")).strip().lower()
+            mapping = {
+                "approved": "approve",
+                "approve": "approve",
+                "overridden": "override",
+                "override": "override",
+                "rejected": "needs_review",
+                "needs_review": "needs_review",
+                "pending": "needs_review",
+            }
+            mapped = mapping.get(status_value)
+            if mapped:
+                data["decision"] = mapped
+        return data
 
 
 @router.post("/extract")
@@ -110,14 +133,14 @@ async def get_obligations(
 
 @router.post("/{obligation_id}/review")
 async def post_obligation_review(
-    obligation_id: str,
+    obligation_id: UUID,
     payload: ObligationReviewRequest,
     principal: Principal = Depends(require_permissions("obligation.review")),
     db: AsyncSession = Depends(get_db_session),
 ) -> dict[str, Any]:
     ok = await review_obligation(
         db,
-        obligation_id=obligation_id,
+        obligation_id=str(obligation_id),
         reviewer_user_id=principal.userId,
         decision=payload.decision,
         notes=payload.notes,
@@ -130,10 +153,9 @@ async def post_obligation_review(
         user_id=principal.userId,
         action_code="v2.obligations.review",
         entity_type="obligation",
-        entity_id=obligation_id,
+        entity_id=str(obligation_id),
         outcome="success",
         details={"decision": payload.decision},
     )
     await db.commit()
-    return {"success": True, "obligation_id": obligation_id, "decision": payload.decision}
-
+    return {"success": True, "obligation_id": str(obligation_id), "decision": payload.decision}

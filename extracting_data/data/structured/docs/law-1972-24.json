@@ -15,13 +15,8 @@
     "publication_date": "1972-01-01",
     "effective_date": "1972-01-01",
     "repeal_date": null,
-<<<<<<< HEAD
-    "status": "active",
-    "status_normalized": "active",
-=======
     "status": "repealed",
     "status_normalized": "repealed",
->>>>>>> origin/khaled
     "source_status_text": "نافذ",
     "legal_basis_text": "بمقتضى هذا القانون.",
     "applicability_scope": "unknown",

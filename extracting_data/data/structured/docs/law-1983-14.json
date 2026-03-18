@@ -1,10 +1,6 @@
 {
   "doc_slug": "law-1983-14",
-<<<<<<< HEAD
-  "structured_at": "2026-03-15T07:16:37.393132+00:00",
-=======
   "structured_at": "2026-03-16T09:47:05.537528+00:00",
->>>>>>> origin/khaled
   "document": {
     "doc_id": "15f2711f-e9d4-562e-a850-a67e01ccbf1c",
     "doc_slug": "law-1983-14",
@@ -27,18 +23,6 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=468&LegislationType=2&isMod=false",
-<<<<<<< HEAD
-    "fetch_date": "2026-03-14T18:14:01.292110+00:00",
-    "raw_html_path": "",
-    "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-1983-14_20260314_181346.txt",
-    "clean_json_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/clean/law-1983-14_clean.json",
-    "needs_review": false,
-    "has_attachment": false,
-    "notes": "",
-    "primary_topic": "topic-environmental-law",
-    "primary_topic_ar": "قانون البيئة والموارد الطبيعية",
-    "primary_topic_confidence": 1.0
-=======
     "fetch_date": "2026-03-16T09:47:05.523160+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-1983-14_20260316_094655.txt",
@@ -46,7 +30,6 @@
     "needs_review": false,
     "has_attachment": false,
     "notes": ""
->>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -77,15 +60,9 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
-<<<<<<< HEAD
-      "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والبنك الاسلامي للتنمية لتمويل جزء من مشروع مياه ومجاري الزرقاء و الرصيفة رقم 14 لسنة 1983\n14\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والبنك الاسلامي للتنمية لتمويل جزء من مشروع مياه ومجاري الزرقاء و الرصيفة\n1983\nمن عدد الجريدة الرسمية رقم 3156 بتاريخ 06/01/1983",
-      "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والبنك الاسلامي للتنميه لتمويل جزء من مشروع مياه ومجاري الزرقاء و الرصيفه رقم 14 لسنه 1983\n14\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والبنك الاسلامي للتنميه لتمويل جزء من مشروع مياه ومجاري الزرقاء و الرصيفه\n1983\nمن عدد الجريده الرسميه رقم 3156 بتاريخ 06/01/1983",
-      "word_count": 61,
-=======
       "original_text": "قانون\nرقم 14 \nلسنة 1983\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والبنك الاسلامي للتنمية لتمويل جزء من مشروع مياه ومجاري الزرقاء و الرصيفة\n14\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية والبنك الاسلامي للتنمية لتمويل جزء من مشروع مياه ومجاري الزرقاء و الرصيفة\n1983\nمن عدد الجريدة الرسمية رقم 3156\n بتاريخ 06/01/1983",
       "normalized_text": "قانون\nرقم 14 \nلسنه 1983\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والبنك الاسلامي للتنميه لتمويل جزء من مشروع مياه ومجاري الزرقاء و الرصيفه\n14\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والبنك الاسلامي للتنميه لتمويل جزء من مشروع مياه ومجاري الزرقاء و الرصيفه\n1983\nمن عدد الجريده الرسميه رقم 3156\n بتاريخ 06/01/1983",
       "word_count": 55,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -107,13 +84,8 @@
       "section_label": "المادة 1",
       "parent_section_id": null,
       "display_order": 2,
-<<<<<<< HEAD
-      "original_text": "المادة 1\nيسمى هذا القانون (قانون تصديق أتفاقية قرض بين المملكة الاردنية الهاشمية والبنك الاسلامي للتنمية لتمويل جزء من\nمشروع مياه ومجاري الزرقاء والرصيفه لسنة 1983) ويعمل به من تاريخ نشره في الجريدة الرسمية.",
-      "normalized_text": "الماده 1\nيسمي هذا القانون (قانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والبنك الاسلامي للتنميه لتمويل جزء من\nمشروع مياه ومجاري الزرقاء والرصيفه لسنه 1983) ويعمل به من تاريخ نشره في الجريده الرسميه.",
-=======
       "original_text": "المادة 1\nيسمى هذا القانون (قانون تصديق أتفاقية قرض بين المملكة الاردنية الهاشمية والبنك الاسلامي للتنمية لتمويل جزء من\n\nمشروع مياه ومجاري الزرقاء والرصيفه لسنة 1983) ويعمل به من تاريخ نشره في الجريدة الرسمية.",
       "normalized_text": "الماده 1\nيسمي هذا القانون (قانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه والبنك الاسلامي للتنميه لتمويل جزء من\n\nمشروع مياه ومجاري الزرقاء والرصيفه لسنه 1983) ويعمل به من تاريخ نشره في الجريده الرسميه.",
->>>>>>> origin/khaled
       "word_count": 34,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -136,13 +108,8 @@
       "section_label": "المادة 2",
       "parent_section_id": null,
       "display_order": 3,
-<<<<<<< HEAD
-      "original_text": "المادة 2\nتعتبر الاتفاقية الملحقة بهذا القانون والمعقودة بين حكومة المملكة الاردنية الهاشمية والبنك الاسلامي للتنمية صحيحة\nو نافذة بالنسبة لجميع الغايات المتوخاة منها.",
-      "normalized_text": "الماده 2\nتعتبر الاتفاقيه الملحقه بهذا القانون والمعقوده بين حكومه المملكه الاردنيه الهاشميه والبنك الاسلامي للتنميه صحيحه\nو نافذه بالنسبه لجميع الغايات المتوخاه منها.",
-=======
       "original_text": "المادة 2\nتعتبر الاتفاقية الملحقة بهذا القانون والمعقودة بين حكومة المملكة الاردنية الهاشمية والبنك الاسلامي للتنمية صحيحة\n\nو نافذة بالنسبة لجميع الغايات المتوخاة منها.",
       "normalized_text": "الماده 2\nتعتبر الاتفاقيه الملحقه بهذا القانون والمعقوده بين حكومه المملكه الاردنيه الهاشميه والبنك الاسلامي للتنميه صحيحه\n\nو نافذه بالنسبه لجميع الغايات المتوخاه منها.",
->>>>>>> origin/khaled
       "word_count": 24,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -186,13 +153,7 @@
       "assignment_id": "ae6e76f5-c580-52ba-896f-9b53c8cfae6b",
       "doc_id": "15f2711f-e9d4-562e-a850-a67e01ccbf1c",
       "topic_id": "topic-environmental-law",
-<<<<<<< HEAD
-      "topic_slug": "environmental-law",
       "topic_name_ar": "قانون البيئة والموارد الطبيعية",
-      "topic_name_en": "Environmental & Natural Resources Law",
-=======
-      "topic_name_ar": "قانون البيئة والموارد الطبيعية",
->>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -206,13 +167,7 @@
       "assignment_id": "5abd1172-de64-5abc-9bea-5e1af5b73610",
       "doc_id": "15f2711f-e9d4-562e-a850-a67e01ccbf1c",
       "topic_id": "topic-international-agreements-law",
-<<<<<<< HEAD
-      "topic_slug": "international-agreements-law",
       "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
-      "topic_name_en": "International Agreements & Loan Ratification Law",
-=======
-      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
->>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -226,13 +181,7 @@
       "assignment_id": "0ba05724-9a4d-5418-ad36-52a34eb94c08",
       "doc_id": "15f2711f-e9d4-562e-a850-a67e01ccbf1c",
       "topic_id": "topic-banking-financial-services",
-<<<<<<< HEAD
-      "topic_slug": "banking-financial-services",
       "topic_name_ar": "القانون المصرفي والخدمات المالية",
-      "topic_name_en": "Banking & Financial Services Law",
-=======
-      "topic_name_ar": "القانون المصرفي والخدمات المالية",
->>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -241,28 +190,5 @@
       ]
     }
   ],
-<<<<<<< HEAD
-  "relationships": [],
-  "entity_roles": [],
-  "topics": [
-    {
-      "topic_id": "topic-environmental-law",
-      "topic_slug": "environmental-law",
-      "topic_name_ar": "قانون البيئة والموارد الطبيعية",
-      "topic_name_en": "Environmental & Natural Resources Law",
-      "parent_topic_id": null,
-      "topic_level": 1
-    },
-    {
-      "topic_id": "topic-international-agreements-law",
-      "topic_slug": "international-agreements-law",
-      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
-      "topic_name_en": "International Agreements & Loan Ratification Law",
-      "parent_topic_id": null,
-      "topic_level": 1
-    }
-  ]
-=======
   "relationships": []
->>>>>>> origin/khaled
 }

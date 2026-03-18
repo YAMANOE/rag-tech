@@ -60,7 +60,7 @@ def verify_access_token(token: str | None) -> AuthenticatedUser | None:
     except Exception:
         return None
 
-    token_type = str(payload.get("tokenType", "")).strip().lower()
+    token_type = str(payload.get("token_type") or payload.get("tokenType") or "").strip().lower()
     if token_type != "access":
         return None
 
@@ -72,7 +72,7 @@ def verify_access_token(token: str | None) -> AuthenticatedUser | None:
     if exp <= int(time.time()):
         return None
 
-    user_id = str(payload.get("userId", "")).strip()
+    user_id = str(payload.get("sub") or payload.get("userId") or "").strip()
     email = str(payload.get("email", "")).strip()
     if not user_id or not email:
         return None

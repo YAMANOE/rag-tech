@@ -29,7 +29,7 @@ BASE_SCORES = {
 
 def _connect_pool() -> ConnectionPool:
     cfg = Config()
-    cfg.max_connection_pool_size = 4
+    cfg.max_connection_pool_size = 256
     pool = ConnectionPool()
     if not pool.init([(settings.nebula_host, settings.nebula_port)], cfg):
         raise RuntimeError("Failed to initialize NebulaGraph connection pool.")

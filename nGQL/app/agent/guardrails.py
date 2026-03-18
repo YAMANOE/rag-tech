@@ -6,6 +6,15 @@ from typing import Any
 from app.agent.schemas import InputAssessment
 
 
+def detect_language(text: str) -> str:
+    """Return 'ar' if text contains Arabic characters, otherwise 'en'."""
+    if re.search(r"[\u0600-\u06FF]", text):
+        return "ar"
+    if re.search(r"[A-Za-z]", text):
+        return "en"
+    return "ar"
+
+
 _GREETING_TERMS = {
     "مرحبا",
     "أهلا",
@@ -148,7 +157,13 @@ def has_recent_legal_context(history: list[dict[str, str]], session_memory: dict
     return False
 
 
-def build_greeting_response() -> str:
+def build_greeting_response(lang: str = "ar") -> str:
+    if lang == "en":
+        return (
+            "Welcome! I am a legal assistant specializing in Jordanian legislation on the RegTech platform. "
+            "I can help you explain laws, summarize articles, trace relationships between regulations, "
+            "and check for conflicts or legal basis. To get started, provide a law name, number, or describe your legal question."
+        )
     return (
         "مرحباً بك. أنا مساعد قانوني متخصص بالتشريعات الأردنية داخل منصة RegTech. "
         "يمكنني مساعدتك في شرح القوانين، تلخيص المواد، تتبع العلاقات بين التشريعات، "
@@ -156,7 +171,13 @@ def build_greeting_response() -> str:
     )
 
 
-def build_off_topic_response() -> str:
+def build_off_topic_response(lang: str = "ar") -> str:
+    if lang == "en":
+        return (
+            "I'd be happy to help, but my expertise is limited to Jordanian legislation and analysis on the RegTech platform. "
+            "I can assist you with explaining laws, summarizing articles, comparing regulations, or checking for conflicts and legal relationships. "
+            "Please rephrase your question in a legal context or mention the legislation name/number and I'll follow up."
+        )
     return (
         "يسعدني مساعدتك، لكن اختصاصي هنا محصور بالتشريعات الأردنية وتحليلها داخل منصة RegTech. "
         "أستطيع دعمك في شرح قانون، تلخيص مادة، مقارنة تشريعين، أو فحص التعارض والعلاقات القانونية. "
@@ -168,6 +189,7 @@ def assess_user_input(
     message: str,
     history: list[dict[str, str]],
     session_memory: dict[str, Any] | None = None,
+    lang: str = "ar",
 ) -> InputAssessment:
     normalized = normalize_text(message)
     recent_context = has_recent_legal_context(history, session_memory)
@@ -181,7 +203,7 @@ def assess_user_input(
             intent="greeting",
             domain_score=0.2 if not recent_context else 0.5,
             should_retrieve=False,
-            direct_response=build_greeting_response(),
+            direct_response=build_greeting_response(lang),
             explanation="Greeting detected.",
         )
 
@@ -190,7 +212,7 @@ def assess_user_input(
             intent="off_topic",
             domain_score=0.0 if clear_off_topic else 0.2,
             should_retrieve=False,
-            direct_response=build_off_topic_response(),
+            direct_response=build_off_topic_response(lang),
             explanation="Question appears outside legal/product scope.",
         )
 
@@ -210,7 +232,12 @@ def assess_user_input(
     )
 
 
-def build_insufficient_context_response() -> str:
+def build_insufficient_context_response(lang: str = "ar") -> str:
+    if lang == "en":
+        return (
+            "I currently don't have sufficient evidence from the knowledge base to confidently answer this question. "
+            "Please provide the legislation name, number, or the specific article, and I'll try to retrieve more accurate results."
+        )
     return (
         "لا تتوفر لديّ حالياً أدلة كافية من قاعدة المعرفة للإجابة بثقة على هذا السؤال. "
         "يمكنك تزويدي باسم التشريع أو رقمه أو المادة المطلوبة، وسأحاول الاسترجاع بشكل أدق."
@@ -240,26 +267,40 @@ def ensure_medium_answer(answer: str) -> str:
     return " ".join(clipped).strip() or cleaned[:1500].strip()
 
 
-def append_grounding_footer(answer: str, retrieved_context: list[dict[str, Any]]) -> str:
+def append_grounding_footer(answer: str, retrieved_context: list[dict[str, Any]], lang: str = "ar") -> str:
     if not retrieved_context:
         return answer
 
     normalized_answer = normalize_text(answer)
-    if "المراجع" in normalized_answer or "الاستناد" in normalized_answer:
+    if "المراجع" in normalized_answer or "الاستناد" in normalized_answer or "references" in normalized_answer:
         return answer
 
-    doc_slugs: list[str] = []
+    labels: list[str] = []
+    seen_keys: set[str] = set()
     for item in retrieved_context:
+        title_ar = str(item.get("title_ar", "") or item.get("target_title_ar", "")).strip()
+        title_en = str(item.get("title_en", "") or item.get("target_title_en", "")).strip()
         doc_slug = str(item.get("doc_slug", "") or item.get("target_doc_slug", "")).strip()
-        if doc_slug and doc_slug not in doc_slugs:
-            doc_slugs.append(doc_slug)
-        if len(doc_slugs) >= 2:
+        identity_key = (doc_slug or title_ar or title_en).strip().lower()
+        if not identity_key or identity_key in seen_keys:
+            continue
+        seen_keys.add(identity_key)
+        if lang == "en":
+            label = title_en or title_ar or doc_slug
+        else:
+            label = title_ar or title_en or doc_slug
+        if label and label not in labels:
+            labels.append(label)
+        if len(labels) >= 2:
             break
 
-    if not doc_slugs:
+    if not labels:
         return answer
 
-    footer = " \n\nالاستناد الرئيس: " + "، ".join(f"[{doc_slug}]" for doc_slug in doc_slugs)
+    if lang == "en":
+        footer = " \n\nPrimary references: " + ", ".join(labels)
+    else:
+        footer = " \n\nالاستناد الرئيس: " + "، ".join(labels)
     return answer.rstrip() + footer
 
 

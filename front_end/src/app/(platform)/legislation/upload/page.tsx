@@ -118,15 +118,13 @@ function UploadForm() {
 
   const isValidFile = (f: File) =>
     f.type === "application/pdf" ||
-    f.type === "application/json" ||
-    f.name.endsWith(".pdf") ||
-    f.name.endsWith(".json");
+    f.name.endsWith(".pdf");
 
   const acceptFile = useCallback(
     (f: File) => {
       if (!isValidFile(f)) {
         setFileError(
-          isRtl ? "يُقبل ملف PDF أو JSON فقط." : "Only PDF or JSON files are accepted.",
+          isRtl ? "يُقبل ملف PDF فقط." : "Only PDF files are accepted.",
         );
         return;
       }
@@ -291,7 +289,7 @@ function UploadForm() {
                         ? "اسحب ملف المشروع هنا أو انقر للاختيار"
                         : "Drag project file here, or click to select"}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">PDF · JSON — max 20 MB</p>
+                    <p className="mt-1 text-xs text-slate-400">PDF — max 20 MB</p>
                   </div>
                 </>
               )}
@@ -301,7 +299,7 @@ function UploadForm() {
             <input
               ref={fileInputRef}
               type="file"
-              accept=".pdf,.json,application/pdf,application/json"
+              accept=".pdf,application/pdf"
               className="sr-only"
               aria-hidden="true"
               onChange={(e) => {

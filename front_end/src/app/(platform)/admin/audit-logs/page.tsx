@@ -24,7 +24,7 @@ import type { AuditLog, DashboardAnalytics } from "@/types/api";
 import { cn } from "@/lib/utils";
 
 const COLUMNS: Column<AuditLog>[] = [
-  { key: "actorEmail",  header: "Actor Email", sortable: true,
+  { key: "userId",  header: "User ID", sortable: true,
     render: (v) => <span className="font-mono text-xs text-slate-700">{String(v)}</span>,
   },
   { key: "actionCode",  header: "Action Code", sortable: true,
@@ -140,7 +140,7 @@ export default function AuditLogsPage() {
         
         const newAudit: AuditLog = {
           id: String(data.id),
-          actorEmail: data.actor,
+          userId: data.userId,
           actionCode: data.action,
           outcome: data.outcome,
           createdAt: data.timestamp,
@@ -164,7 +164,7 @@ export default function AuditLogsPage() {
       const q = query.toLowerCase();
       return (
         !q ||
-        l.actorEmail.toLowerCase().includes(q) ||
+        l.userId.toLowerCase().includes(q) ||
         l.actionCode.toLowerCase().includes(q)
       );
     });

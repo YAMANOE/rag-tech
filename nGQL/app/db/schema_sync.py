@@ -58,6 +58,27 @@ ROLE_PERMISSIONS = {
     ],
 }
 
+SEEDED_AUTH_USERS = [
+    {
+        "email": "superadmin@regtech.gov.jo",
+        "full_name": "Platform Super Admin",
+        "password_hash": "scrypt$regtechsuperadminsalt$54b45d6a90e89cbf32865bf7cc17904475b1b9b97a818e117550d8e7c9550b9bcf2d1895ca0f7de08ebfda87d72775c8ef9dabbbb30714c2fc1f2fa6b1f94c91",
+        "role_code": "super_admin",
+    },
+    {
+        "email": "admin1@regtech.gov.jo",
+        "full_name": "Platform Admin",
+        "password_hash": "scrypt$regtechadminsalt$5071100433028975d86f62ac28d811b45f8450b94e0494f9d0b57d09fbc970244ded53888671bf68f68a2b826fdee1ce835812736cf4f23c3480088bbc90156d",
+        "role_code": "admin",
+    },
+    {
+        "email": "viewer1@regtech.gov.jo",
+        "full_name": "Legal Analyst One",
+        "password_hash": "scrypt$regtechvieweronesalt$5e8e36bb3e57a36836312d14410a9fa2686d6cc13c5107db01fc735db8aefbe374adcc0ddf4724644412e55d82a8df74760bc6ecc1cfa7adb68fcf1cb050d238",
+        "role_code": "viewer",
+    },
+]
+
 
 SCHEMA_SQL = [
     """
@@ -475,6 +496,67 @@ SCHEMA_SQL = [
 ]
 
 
+async def _ensure_seed_auth_users(session: AsyncSession) -> None:
+    for seeded_user in SEEDED_AUTH_USERS:
+        await session.execute(
+            text(
+                """
+                INSERT INTO authz.users (email, password_hash, full_name, email_verified_at, is_active, is_deleted)
+                VALUES (:email, :password_hash, :full_name, NOW(), TRUE, FALSE)
+                ON CONFLICT (email) DO UPDATE
+                SET
+                    password_hash = EXCLUDED.password_hash,
+                    full_name = EXCLUDED.full_name,
+                    is_active = TRUE,
+                    is_deleted = FALSE,
+                    updated_at = NOW()
+                """
+            ),
+            seeded_user,
+        )
+
+        await session.execute(
+            text(
+                """
+                UPDATE authz.user_roles ur
+                SET
+                    revoked_at = NOW(),
+                    revoked_by = ur.user_id
+                FROM authz.users u
+                JOIN authz.roles target_role ON target_role.role_code = :role_code
+                WHERE ur.user_id = u.user_id
+                  AND u.email = :email
+                  AND ur.revoked_at IS NULL
+                  AND ur.role_id <> target_role.role_id
+                """
+            ),
+            seeded_user,
+        )
+
+        await session.execute(
+            text(
+                """
+                INSERT INTO authz.user_roles (user_id, role_id, assigned_at, assignment_reason)
+                SELECT
+                    u.user_id,
+                    r.role_id,
+                    NOW(),
+                    'Deterministic seed alignment'
+                FROM authz.users u
+                JOIN authz.roles r ON r.role_code = :role_code
+                WHERE u.email = :email
+                ON CONFLICT (user_id, role_id) DO UPDATE
+                SET
+                    revoked_at = NULL,
+                    revoked_by = NULL,
+                    assigned_at = NOW(),
+                    assignment_reason = EXCLUDED.assignment_reason
+                """
+            ),
+            seeded_user,
+        )
+
+
 async def sync_runtime_schema(session: AsyncSession) -> None:
     for statement in SCHEMA_SQL:
         await session.execute(text(statement))
@@ -503,6 +585,22 @@ async def sync_runtime_schema(session: AsyncSession) -> None:
         await session.execute(
             text(
                 """
+                DELETE FROM authz.role_permissions rp
+                USING authz.roles r, authz.permissions p
+                WHERE rp.role_id = r.role_id
+                  AND rp.permission_id = p.permission_id
+                  AND r.role_code = :role_code
+                  AND NOT (p.permission_code = ANY(:permission_codes))
+                """
+            ),
+            {
+                "role_code": role_code,
+                "permission_codes": permission_codes,
+            },
+        )
+        await session.execute(
+            text(
+                """
                 INSERT INTO authz.role_permissions (role_id, permission_id)
                 SELECT r.role_id, p.permission_id
                 FROM authz.roles r
@@ -516,6 +614,8 @@ async def sync_runtime_schema(session: AsyncSession) -> None:
                 "permission_codes": permission_codes,
             },
         )
+
+    await _ensure_seed_auth_users(session)
 
     now = datetime.now(UTC)
     next_month = (now.replace(day=1, hour=0, minute=0, second=0, microsecond=0) + timedelta(days=32)).replace(day=1)

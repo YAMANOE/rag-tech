@@ -1,10 +1,6 @@
 {
   "doc_slug": "law-2025-5",
-<<<<<<< HEAD
-  "structured_at": "2026-03-15T07:16:37.715712+00:00",
-=======
   "structured_at": "2026-03-16T09:33:23.223931+00:00",
->>>>>>> origin/khaled
   "document": {
     "doc_id": "8861d145-0dc7-557b-993c-88dc3e3beb1a",
     "doc_slug": "law-2025-5",
@@ -27,18 +23,6 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3452&LegislationType=2&isMod=false",
-<<<<<<< HEAD
-    "fetch_date": "2026-03-14T17:57:33.553988+00:00",
-    "raw_html_path": "",
-    "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-2025-5_20260314_175723.txt",
-    "clean_json_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/clean/law-2025-5_clean.json",
-    "needs_review": false,
-    "has_attachment": false,
-    "notes": "",
-    "primary_topic": "topic-agricultural-insurance-law",
-    "primary_topic_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
-    "primary_topic_confidence": 1.0
-=======
     "fetch_date": "2026-03-16T09:33:23.213292+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-2025-5_20260316_093314.txt",
@@ -46,7 +30,6 @@
     "needs_review": false,
     "has_attachment": false,
     "notes": ""
->>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -77,15 +60,9 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
-<<<<<<< HEAD
-      "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون صندوق التكافل للحد من المخاطر الزراعية رقم 5 لسنة 2025\n5\nقانون صندوق التكافل للحد من المخاطر الزراعية\n2025\nصادر بمقتضى المادة (31) من الدستور\nالمنشور على الصفحة2242 من عدد الجريدة الرسمية رقم 5991 بتاريخ 04/30/2025",
-      "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون صندوق التكافل للحد من المخاطر الزراعيه رقم 5 لسنه 2025\n5\nقانون صندوق التكافل للحد من المخاطر الزراعيه\n2025\nصادر بمقتضي الماده (31) من الدستور\nالمنشور علي الصفحة2242 من عدد الجريده الرسميه رقم 5991 بتاريخ 04/30/2025",
-      "word_count": 44,
-=======
       "original_text": "قانون\nرقم 5 \nلسنة 2025\nقانون صندوق التكافل للحد من المخاطر الزراعية\n5\nقانون صندوق التكافل للحد من المخاطر الزراعية\n2025\n صادر بمقتضى المادة (31) من الدستور\nالمنشور على الصفحة2242\nمن عدد الجريدة الرسمية رقم 5991\n بتاريخ 04/30/2025",
       "normalized_text": "قانون\nرقم 5 \nلسنه 2025\nقانون صندوق التكافل للحد من المخاطر الزراعيه\n5\nقانون صندوق التكافل للحد من المخاطر الزراعيه\n2025\n صادر بمقتضي الماده (31) من الدستور\nالمنشور علي الصفحة2242\nمن عدد الجريده الرسميه رقم 5991\n بتاريخ 04/30/2025",
       "word_count": 38,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -991,53 +968,37 @@
       "entity_id": "entity-ministry-wzr-lzr",
       "entity_slug": "ministry-wzr-lzr",
       "entity_name_ar": "وزارة الزراعة",
-<<<<<<< HEAD
-      "entity_type": "ministry"
-=======
       "entity_name_en": null,
       "entity_type": "ministry",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-ministry-wzr-lnql",
       "entity_slug": "ministry-wzr-lnql",
       "entity_name_ar": "وزارة النقل",
-<<<<<<< HEAD
-      "entity_type": "ministry"
-=======
       "entity_name_en": null,
       "entity_type": "ministry",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-lwzr",
       "entity_slug": "council-mjls-lwzr",
       "entity_name_ar": "مجلس الوزراء",
-<<<<<<< HEAD
-      "entity_type": "council"
-=======
       "entity_name_en": null,
       "entity_type": "council",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-department-dyr-lmwzn-l-m",
       "entity_slug": "department-dyr-lmwzn-l-m",
       "entity_name_ar": "دائرة الموازنة العامة",
-<<<<<<< HEAD
-      "entity_type": "department"
-=======
       "entity_name_en": null,
       "entity_type": "department",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     }
   ],
   "topic_assignments": [
@@ -1045,13 +1006,7 @@
       "assignment_id": "fb4b2832-7889-5c93-9713-e76cb1467abf",
       "doc_id": "8861d145-0dc7-557b-993c-88dc3e3beb1a",
       "topic_id": "topic-agricultural-insurance-law",
-<<<<<<< HEAD
-      "topic_slug": "agricultural-insurance-law",
       "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
-      "topic_name_en": "Agricultural & Rural Law (incl. Agricultural Mutual Funds)",
-=======
-      "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
->>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -1088,13 +1043,7 @@
       "assignment_id": "825a5f95-14f3-53e9-aa41-0804b4483d5c",
       "doc_id": "8861d145-0dc7-557b-993c-88dc3e3beb1a",
       "topic_id": "topic-constitutional-administrative-law",
-<<<<<<< HEAD
-      "topic_slug": "constitutional-administrative-law",
       "topic_name_ar": "القانون الدستوري والإداري",
-      "topic_name_en": "Constitutional & Administrative Law",
-=======
-      "topic_name_ar": "القانون الدستوري والإداري",
->>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.5,
       "extraction_method": "keyword",
@@ -1121,56 +1070,5 @@
       "extraction_method": "rule_based",
       "notes": ""
     }
-<<<<<<< HEAD
-  ],
-  "entity_roles": [
-    {
-      "role_id": "7f47048a-61e5-5ba0-bcb2-b4daaa6e63fd",
-      "doc_id": "8861d145-0dc7-557b-993c-88dc3e3beb1a",
-      "entity_id": "entity-ministry-wzr-lzr",
-      "entity_name_ar": "وزارة الزراعة",
-      "role": "issuer",
-      "extracted_text": "وزارة الزراعة",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "2ca13145-d675-53ed-9f7a-18007e1583e4",
-      "doc_id": "8861d145-0dc7-557b-993c-88dc3e3beb1a",
-      "entity_id": "entity-ministry-wzr-lnql",
-      "entity_name_ar": "وزارة النقل",
-      "role": "mentioned",
-      "extracted_text": "وزارة النقل",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "6738eb6f-8fea-5707-94f8-2186032a0e24",
-      "doc_id": "8861d145-0dc7-557b-993c-88dc3e3beb1a",
-      "entity_id": "entity-council-mjls-lwzr",
-      "entity_name_ar": "مجلس الوزراء",
-      "role": "mentioned",
-      "extracted_text": "مجلس الوزراء",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "95bad486-f72e-57ed-94f1-abb69540d962",
-      "doc_id": "8861d145-0dc7-557b-993c-88dc3e3beb1a",
-      "entity_id": "entity-department-dyr-lmwzn-l-m",
-      "entity_name_ar": "دائرة الموازنة العامة",
-      "role": "mentioned",
-      "extracted_text": "دائرة الموازنة العامة",
-      "extraction_method": "rule_based"
-    }
-  ],
-  "topics": [
-    {
-      "topic_id": "topic-agricultural-insurance-law",
-      "topic_slug": "agricultural-insurance-law",
-      "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
-      "topic_name_en": "Agricultural & Rural Law (incl. Agricultural Mutual Funds)",
-      "parent_topic_id": null,
-      "topic_level": 1
-    }
-=======
->>>>>>> origin/khaled
   ]
 }

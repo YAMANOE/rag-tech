@@ -121,5 +121,7 @@ async def logout(
 
 
 @router.get("/me")
-async def me(principal: Principal = Depends(get_current_principal)) -> dict[str, CurrentUser]:
-    return {"user": CurrentUser(**principal.model_dump())}
+async def me(principal: Principal = Depends(get_current_principal)) -> dict[str, Any]:
+    data = principal.model_dump()
+    data["id"] = data["userId"]
+    return {"user": data}

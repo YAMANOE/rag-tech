@@ -1,10 +1,6 @@
 {
   "doc_slug": "law-2016-5",
-<<<<<<< HEAD
-  "structured_at": "2026-03-15T07:16:37.681337+00:00",
-=======
   "structured_at": "2026-03-16T09:34:55.073955+00:00",
->>>>>>> origin/khaled
   "document": {
     "doc_id": "51e2ab74-1389-5983-9a99-34c8c3847b49",
     "doc_slug": "law-2016-5",
@@ -27,18 +23,6 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=3136&LegislationType=2&isMod=false",
-<<<<<<< HEAD
-    "fetch_date": "2026-03-14T17:59:13.786939+00:00",
-    "raw_html_path": "",
-    "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-2016-5_20260314_175904.txt",
-    "clean_json_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/clean/law-2016-5_clean.json",
-    "needs_review": false,
-    "has_attachment": false,
-    "notes": "",
-    "primary_topic": "topic-constitutional-administrative-law",
-    "primary_topic_ar": "القانون الدستوري والإداري",
-    "primary_topic_confidence": 0.95
-=======
     "fetch_date": "2026-03-16T09:34:55.065127+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-2016-5_20260316_093446.txt",
@@ -46,7 +30,6 @@
     "needs_review": false,
     "has_attachment": false,
     "notes": ""
->>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -77,15 +60,9 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
-<<<<<<< HEAD
-      "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون اللجنة الوطنية للقانون الدولي الإنساني رقم 5 لسنة 2016\n5\nقانون اللجنة الوطنية للقانون الدولي الإنساني\n2016\nالمنشور على الصفحة452 من عدد الجريدة الرسمية رقم 5378 بتاريخ 02/01/2016",
-      "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون اللجنه الوطنيه للقانون الدولي الانساني رقم 5 لسنه 2016\n5\nقانون اللجنه الوطنيه للقانون الدولي الانساني\n2016\nالمنشور علي الصفحة452 من عدد الجريده الرسميه رقم 5378 بتاريخ 02/01/2016",
-      "word_count": 36,
-=======
       "original_text": "قانون\nرقم 5 \nلسنة 2016\nقانون اللجنة الوطنية للقانون الدولي الإنساني\n5\nقانون اللجنة الوطنية للقانون الدولي الإنساني\n2016\nالمنشور على الصفحة452\nمن عدد الجريدة الرسمية رقم 5378\n بتاريخ 02/01/2016",
       "normalized_text": "قانون\nرقم 5 \nلسنه 2016\nقانون اللجنه الوطنيه للقانون الدولي الانساني\n5\nقانون اللجنه الوطنيه للقانون الدولي الانساني\n2016\nالمنشور علي الصفحة452\nمن عدد الجريده الرسميه رقم 5378\n بتاريخ 02/01/2016",
       "word_count": 30,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -131,15 +108,9 @@
       "section_label": "المادة 2",
       "parent_section_id": null,
       "display_order": 3,
-<<<<<<< HEAD
-      "original_text": "المادة 2\nيكون للكلمات التالية حيثما وردت في هذا القانون المعاني المخصصة لها ادناه ما لم تدل القرينة على غير ذلك :-\n\nاللجنة\n\n:\n\nاللجنة الوطنية للقانون الدولي الإنساني المنشأة بموجب احكام هذا القانون .\n\nالرئيس\n\n:\n\nرئيس اللجنة .",
-      "normalized_text": "الماده 2\nيكون للكلمات التاليه حيثما وردت في هذا القانون المعاني المخصصه لها ادناه ما لم تدل القرينه علي غير ذلك :-\n\nاللجنه\n\n:\n\nاللجنه الوطنيه للقانون الدولي الانساني المنشاه بموجب احكام هذا القانون .\n\nالرئيس\n\n:\n\nرئيس اللجنه .",
-      "word_count": 40,
-=======
       "original_text": "المادة 2\nيكون للكلمات التالية حيثما وردت في هذا القانون المعاني المخصصة لها ادناه ما لم تدل القرينة على غير ذلك \n:\n-\n\nاللجنة\n\n:\n\nاللجنة الوطنية للقانون الدولي الإنساني المنشأة بموجب احكام هذا القانون \n.\n\nالرئيس\n\n:\n\nرئيس اللجنة .",
       "normalized_text": "الماده 2\nيكون للكلمات التاليه حيثما وردت في هذا القانون المعاني المخصصه لها ادناه ما لم تدل القرينه علي غير ذلك \n:\n-\n\nاللجنه\n\n:\n\nاللجنه الوطنيه للقانون الدولي الانساني المنشاه بموجب احكام هذا القانون \n.\n\nالرئيس\n\n:\n\nرئيس اللجنه .",
       "word_count": 41,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -182,19 +153,11 @@
       "doc_slug": "law-2016-5",
       "section_type": "paragraph",
       "section_number": "أ",
-<<<<<<< HEAD
-      "section_label": "أ- تنشأ في المملكة لجنة أهلية تسمى ( اللجنة الوطنية للقانون الدولي الإنساني ) تتمتع بشخصية اعتبارية ذات استقلال مالي وإداري ، ولها بهذه الصفة تملك الاموال المنقولة وغير المنقولة اللازمة لتحقيق اهدافها والقيام بجميع التصرفات القانونية بما في ذلك ابرام العقود والاتفاقيات وان تنيب عنها في الاجراءات القضائية أي محام .",
-      "parent_section_id": "law-2016-5-v1-art-0004",
-      "display_order": 5,
-      "original_text": "أ- تنشأ في المملكة لجنة أهلية تسمى ( اللجنة الوطنية للقانون الدولي الإنساني ) تتمتع بشخصية اعتبارية ذات استقلال مالي وإداري ، ولها بهذه الصفة تملك الاموال المنقولة وغير المنقولة اللازمة لتحقيق اهدافها والقيام بجميع التصرفات القانونية بما في ذلك ابرام العقود والاتفاقيات وان تنيب عنها في الاجراءات القضائية أي محام .",
-      "normalized_text": "ا- تنشا في المملكه لجنه اهليه تسمي ( اللجنه الوطنيه للقانون الدولي الانساني ) تتمتع بشخصيه اعتباريه ذات استقلال مالي واداري ، ولها بهذه الصفه تملك الاموال المنقوله وغير المنقوله اللازمه لتحقيق اهدافها والقيام بجميع التصرفات القانونيه بما في ذلك ابرام العقود والاتفاقيات وان تنيب عنها في الاجراءات القضائيه اي محام .",
-=======
       "section_label": "أ- تنشأ في المملكة لجنة أهلية تسمى ( اللجنة الوطنية للقانون الدولي الإنساني ) تتمتع بشخصية اعتبارية ذات استقلال مالي وإداري ، ولها بهذه الصفة تملك الاموال المنقولة وغير المنقولة اللازمة لتحقيق اهدافها والقيام بجميع التصرفات القانونية بما في ذلك ابرام العقود والاتفاقيات وان تنيب عنها في الاجراءات القضائية أي محام",
       "parent_section_id": "law-2016-5-v1-art-0004",
       "display_order": 5,
       "original_text": "أ- تنشأ في المملكة لجنة أهلية تسمى ( اللجنة الوطنية للقانون الدولي الإنساني ) تتمتع بشخصية اعتبارية ذات استقلال مالي وإداري ، ولها بهذه الصفة تملك الاموال المنقولة وغير المنقولة اللازمة لتحقيق اهدافها والقيام بجميع التصرفات القانونية بما في ذلك ابرام العقود والاتفاقيات وان تنيب عنها في الاجراءات القضائية أي محام\n.",
       "normalized_text": "ا- تنشا في المملكه لجنه اهليه تسمي ( اللجنه الوطنيه للقانون الدولي الانساني ) تتمتع بشخصيه اعتباريه ذات استقلال مالي واداري ، ولها بهذه الصفه تملك الاموال المنقوله وغير المنقوله اللازمه لتحقيق اهدافها والقيام بجميع التصرفات القانونيه بما في ذلك ابرام العقود والاتفاقيات وان تنيب عنها في الاجراءات القضائيه اي محام\n.",
->>>>>>> origin/khaled
       "word_count": 52,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -241,13 +204,8 @@
       "section_label": "المادة 4",
       "parent_section_id": null,
       "display_order": 7,
-<<<<<<< HEAD
-      "original_text": "المادة 4\nتشكل اللجنة مما يلي :-\n\nأ - رئيس يعين بإرادة ملكية سامية .",
-      "normalized_text": "الماده 4\nتشكل اللجنه مما يلي :-\n\nا - رئيس يعين باراده ملكيه ساميه .",
-=======
       "original_text": "المادة 4\nتشكل اللجنة مما يلي :- \n\nأ - رئيس يعين بإرادة ملكية سامية \n.",
       "normalized_text": "الماده 4\nتشكل اللجنه مما يلي :- \n\nا - رئيس يعين باراده ملكيه ساميه \n.",
->>>>>>> origin/khaled
       "word_count": 15,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -267,21 +225,12 @@
       "doc_slug": "law-2016-5",
       "section_type": "paragraph",
       "section_number": "ب",
-<<<<<<< HEAD
-      "section_label": "ب- اعضاء يمثلون الجهات التالية :-",
-      "parent_section_id": "law-2016-5-v1-art-0007",
-      "display_order": 8,
-      "original_text": "ب- اعضاء يمثلون الجهات التالية :-\n1- رئاسة الوزراء .\n\n2- ممثل أو اكثر عن وزارة الدفاع .\n\n3- وزارة العدل .\n\n4- وزارة الخارجية وشؤون المغتربين .\n\n5- ممثل أو اكثر عن وزارة الداخلية .\n\n6- وزارة التربية والتعليم .\n\n7- وزارة الصحة .\n\n8- مجلس النواب ويسميه رئيس مجلس النواب .\n\n9- مجلس الاعيان ويسميه رئيس مجلس الاعيان .\n\n10- رئيس الجمعية الوطنية للهلال الأحمر الأردني .\n\n11- أربعة اشخاص من ذوي الخبرة والاختصاص يعينهم رئيس اللجنة وله انهاء عضوية أي منهم وتعيين بديل له في أي وقت .",
-      "normalized_text": "ب- اعضاء يمثلون الجهات التاليه :-\n1- رئاسه الوزراء .\n\n2- ممثل او اكثر عن وزاره الدفاع .\n\n3- وزاره العدل .\n\n4- وزاره الخارجيه وشؤون المغتربين .\n\n5- ممثل او اكثر عن وزاره الداخليه .\n\n6- وزاره التربيه والتعليم .\n\n7- وزاره الصحه .\n\n8- مجلس النواب ويسميه رئيس مجلس النواب .\n\n9- مجلس الاعيان ويسميه رئيس مجلس الاعيان .\n\n10- رئيس الجمعيه الوطنيه للهلال الاحمر الاردني .\n\n11- اربعه اشخاص من ذوي الخبره والاختصاص يعينهم رئيس اللجنه وله انهاء عضويه اي منهم وتعيين بديل له في اي وقت .",
-      "word_count": 91,
-=======
       "section_label": "ب- اعضاء يمثلون الجهات التالية",
       "parent_section_id": "law-2016-5-v1-art-0007",
       "display_order": 8,
       "original_text": "ب- اعضاء يمثلون الجهات التالية\n:\n-\n\n1- رئاسة الوزراء \n.\n\n2- \nممثل أو اكثر عن وزارة الدفاع .\n\n3- وزارة العدل \n.\n\n4- وزارة الخارجية وشؤون المغتربين \n.\n\n5- ممثل أو اكثر عن وزارة الداخلية \n.\n\n6- \nوزارة التربية والتعليم \n.\n\n7- \nوزارة الصحة \n.\n\n8- \nمجلس النواب ويسميه رئيس مجلس النواب \n.\n\n9- \nمجلس الاعيان ويسميه رئيس مجلس الاعيان \n.\n\n10- رئيس الجمعية الوطنية للهلال الأحمر الأردني \n.\n\n11- أربعة اشخاص من ذوي الخبرة والاختصاص يعينهم رئيس اللجنة وله انهاء عضوية أي منهم وتعيين بديل له في أي وقت \n.",
       "normalized_text": "ب- اعضاء يمثلون الجهات التاليه\n:\n-\n\n1- رئاسه الوزراء \n.\n\n2- \nممثل او اكثر عن وزاره الدفاع .\n\n3- وزاره العدل \n.\n\n4- وزاره الخارجيه وشؤون المغتربين \n.\n\n5- ممثل او اكثر عن وزاره الداخليه \n.\n\n6- \nوزاره التربيه والتعليم \n.\n\n7- \nوزاره الصحه \n.\n\n8- \nمجلس النواب ويسميه رئيس مجلس النواب \n.\n\n9- \nمجلس الاعيان ويسميه رئيس مجلس الاعيان \n.\n\n10- رئيس الجمعيه الوطنيه للهلال الاحمر الاردني \n.\n\n11- اربعه اشخاص من ذوي الخبره والاختصاص يعينهم رئيس اللجنه وله انهاء عضويه اي منهم وتعيين بديل له في اي وقت \n.",
       "word_count": 92,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -300,19 +249,11 @@
       "doc_slug": "law-2016-5",
       "section_type": "paragraph",
       "section_number": "ج",
-<<<<<<< HEAD
-      "section_label": "ج- يعين اعضاء اللجنة المنصوص عليهم في البنود من (1 ) الى (7) من الفقرة (ب) من هذه المادة بقرار من الجهات ذات العلاقة ولأي جهة انهاء عضوية أي منهم وتعيين بديل له في أي وقت او بناء على طلب من رئيس اللجنة .",
-      "parent_section_id": "law-2016-5-v1-art-0007",
-      "display_order": 9,
-      "original_text": "ج- يعين اعضاء اللجنة المنصوص عليهم في البنود من (1 ) الى (7) من الفقرة (ب) من هذه المادة بقرار من الجهات ذات العلاقة ولأي جهة انهاء عضوية أي منهم وتعيين بديل له في أي وقت او بناء على طلب من رئيس اللجنة .",
-      "normalized_text": "ج- يعين اعضاء اللجنه المنصوص عليهم في البنود من (1 ) الي (7) من الفقره (ب) من هذه الماده بقرار من الجهات ذات العلاقه ولاي جهه انهاء عضويه اي منهم وتعيين بديل له في اي وقت او بناء علي طلب من رئيس اللجنه .",
-=======
       "section_label": "ج- يعين اعضاء اللجنة المنصوص عليهم في البنود من (1 ) الى (7) من الفقرة (ب) من هذه المادة بقرار من الجهات ذات العلاقة ولأي جهة انهاء عضوية أي منهم وتعيين بديل له في أي وقت او بناء على طلب من رئيس اللجنة",
       "parent_section_id": "law-2016-5-v1-art-0007",
       "display_order": 9,
       "original_text": "ج- يعين اعضاء اللجنة المنصوص عليهم في البنود من (1 ) الى (7) من الفقرة (ب) من هذه المادة بقرار من الجهات ذات العلاقة ولأي جهة انهاء عضوية أي منهم وتعيين بديل له في أي وقت او بناء على طلب من رئيس اللجنة\n.",
       "normalized_text": "ج- يعين اعضاء اللجنه المنصوص عليهم في البنود من (1 ) الي (7) من الفقره (ب) من هذه الماده بقرار من الجهات ذات العلاقه ولاي جهه انهاء عضويه اي منهم وتعيين بديل له في اي وقت او بناء علي طلب من رئيس اللجنه\n.",
->>>>>>> origin/khaled
       "word_count": 44,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -692,21 +633,12 @@
       "doc_slug": "law-2016-5",
       "section_type": "paragraph",
       "section_number": "أ",
-<<<<<<< HEAD
-      "section_label": "أ- يتولى الرئيس المهام والصلاحيات التالية :-",
-      "parent_section_id": "law-2016-5-v1-art-0024",
-      "display_order": 25,
-      "original_text": "أ- يتولى الرئيس المهام والصلاحيات التالية :-\n1- الاشراف على إدارة اللجنة من النواحي المالية والفنية .\n\n2- متابعة تنفيذ قرارات اللجنة .\n\n3- تمثيل اللجنة داخليا وخارجيا .\n\n4- تعيين الموظفين والعاملين لدى اللجنة .\n\n5- تنظيم عمل اللجنة واجتماعاتها .",
-      "normalized_text": "ا- يتولي الرئيس المهام والصلاحيات التاليه :-\n1- الاشراف علي اداره اللجنه من النواحي الماليه والفنيه .\n\n2- متابعه تنفيذ قرارات اللجنه .\n\n3- تمثيل اللجنه داخليا وخارجيا .\n\n4- تعيين الموظفين والعاملين لدي اللجنه .\n\n5- تنظيم عمل اللجنه واجتماعاتها .",
-      "word_count": 42,
-=======
       "section_label": "أ- يتولى الرئيس المهام والصلاحيات التالية",
       "parent_section_id": "law-2016-5-v1-art-0024",
       "display_order": 25,
       "original_text": "أ- يتولى الرئيس المهام والصلاحيات التالية\n:\n-\n\n1- \nالاشراف على إدارة اللجنة من النواحي المالية والفنية .\n\n2- متابعة تنفيذ قرارات اللجنة \n.\n\n3- \nتمثيل اللجنة داخليا وخارجيا .\n\n4- \nتعيين الموظفين والعاملين لدى اللجنة .\n\n5- \nتنظيم عمل اللجنة واجتماعاتها .",
       "normalized_text": "ا- يتولي الرئيس المهام والصلاحيات التاليه\n:\n-\n\n1- \nالاشراف علي اداره اللجنه من النواحي الماليه والفنيه .\n\n2- متابعه تنفيذ قرارات اللجنه \n.\n\n3- \nتمثيل اللجنه داخليا وخارجيا .\n\n4- \nتعيين الموظفين والعاملين لدي اللجنه .\n\n5- \nتنظيم عمل اللجنه واجتماعاتها .",
       "word_count": 43,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -800,13 +732,8 @@
       "section_label": "ب- تتولى اللجنة التنفيذية المهام التالية :-",
       "parent_section_id": "law-2016-5-v1-art-0027",
       "display_order": 29,
-<<<<<<< HEAD
-      "original_text": "ب- تتولى اللجنة التنفيذية المهام التالية :-\n1- اعداد الخطط والبرامج اللازمة لتنفيذ الاستراتيجية الوطنية وترسيخ القانون الدولي الإنساني ورفعها الى اللجنة لإقرارها .\n\n2- تنفيذ الخطط التي تقرها اللجنة والقرارات والتوصيات التي تصدرها ومتابعة ذلك .\n\n3- اعداد برامج تمويل الخطط المتعلقة بأعمال اللجنة ومهامها ورفعها الى اللجنة للمصادقة عليها .\n\n4- أي أمور أخرى ترتبط بنشاط اللجنة ومهامها او تكلفها اللجنة بها .",
-      "normalized_text": "ب- تتولي اللجنه التنفيذيه المهام التاليه :-\n1- اعداد الخطط والبرامج اللازمه لتنفيذ الاستراتيجيه الوطنيه وترسيخ القانون الدولي الانساني ورفعها الي اللجنه لاقرارها .\n\n2- تنفيذ الخطط التي تقرها اللجنه والقرارات والتوصيات التي تصدرها ومتابعه ذلك .\n\n3- اعداد برامج تمويل الخطط المتعلقه باعمال اللجنه ومهامها ورفعها الي اللجنه للمصادقه عليها .\n\n4- اي امور اخري ترتبط بنشاط اللجنه ومهامها او تكلفها اللجنه بها .",
-=======
       "original_text": "ب- تتولى اللجنة التنفيذية المهام التالية :-\n1- اعداد الخطط والبرامج اللازمة لتنفيذ الاستراتيجية الوطنية وترسيخ القانون الدولي الإنساني ورفعها الى اللجنة لإقرارها\n .\n\n2- \nتنفيذ الخطط التي تقرها اللجنة والقرارات والتوصيات التي تصدرها ومتابعة ذلك\n .\n\n3- اعداد برامج تمويل الخطط المتعلقة بأعمال اللجنة ومهامها ورفعها الى اللجنة للمصادقة عليها\n .\n\n4- أي أمور أخرى ترتبط بنشاط اللجنة ومهامها او تكلفها اللجنة بها .",
       "normalized_text": "ب- تتولي اللجنه التنفيذيه المهام التاليه :-\n1- اعداد الخطط والبرامج اللازمه لتنفيذ الاستراتيجيه الوطنيه وترسيخ القانون الدولي الانساني ورفعها الي اللجنه لاقرارها\n .\n\n2- \nتنفيذ الخطط التي تقرها اللجنه والقرارات والتوصيات التي تصدرها ومتابعه ذلك\n .\n\n3- اعداد برامج تمويل الخطط المتعلقه باعمال اللجنه ومهامها ورفعها الي اللجنه للمصادقه عليها\n .\n\n4- اي امور اخري ترتبط بنشاط اللجنه ومهامها او تكلفها اللجنه بها .",
->>>>>>> origin/khaled
       "word_count": 65,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -853,13 +780,8 @@
       "section_label": "المادة 9",
       "parent_section_id": null,
       "display_order": 31,
-<<<<<<< HEAD
-      "original_text": "المادة 9\nأ - تبدأ السنة المالية للجنة اعتبارا من اليوم الأول من شهر كانون الثاني من كل سنة وتنتهي في اليوم الحادي والثلاثين من شهر كانون الأول من السنة ذاتها .",
-      "normalized_text": "الماده 9\nا - تبدا السنه الماليه للجنه اعتبارا من اليوم الاول من شهر كانون الثاني من كل سنه وتنتهي في اليوم الحادي والثلاثين من شهر كانون الاول من السنه ذاتها .",
-=======
       "original_text": "المادة 9\nأ - تبدأ السنة المالية للجنة اعتبارا من اليوم الأول من شهر كانون الثاني من كل سنة وتنتهي في اليوم الحادي والثلاثين من شهر كانون الأول من السنة ذاتها \n.",
       "normalized_text": "الماده 9\nا - تبدا السنه الماليه للجنه اعتبارا من اليوم الاول من شهر كانون الثاني من كل سنه وتنتهي في اليوم الحادي والثلاثين من شهر كانون الاول من السنه ذاتها \n.",
->>>>>>> origin/khaled
       "word_count": 32,
       "compliance_relevant": false,
       "contains_obligation": false,
@@ -906,15 +828,9 @@
       "section_label": "المادة 10",
       "parent_section_id": null,
       "display_order": 33,
-<<<<<<< HEAD
-      "original_text": "المادة 10\nتصدر اللجنة التعليمات اللازمة لأعمال اللجنة بما في ذلك :-\n\nأ - الشؤون المالية والإدارية وما يتعلق بشؤون العاملين في اللجنة .",
-      "normalized_text": "الماده 10\nتصدر اللجنه التعليمات اللازمه لاعمال اللجنه بما في ذلك :-\n\nا - الشؤون الماليه والاداريه وما يتعلق بشؤون العاملين في اللجنه .",
-      "word_count": 24,
-=======
       "original_text": "المادة 10\nتصدر اللجنة التعليمات اللازمة لأعمال اللجنة بما في ذلك \n:\n- \n\nأ - الشؤون المالية والإدارية وما يتعلق بشؤون العاملين في اللجنة \n.",
       "normalized_text": "الماده 10\nتصدر اللجنه التعليمات اللازمه لاعمال اللجنه بما في ذلك \n:\n- \n\nا - الشؤون الماليه والاداريه وما يتعلق بشؤون العاملين في اللجنه \n.",
       "word_count": 25,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -1004,119 +920,82 @@
       "entity_id": "entity-ministry-wzr-ldf",
       "entity_slug": "ministry-wzr-ldf",
       "entity_name_ar": "وزارة الدفاع",
-<<<<<<< HEAD
-      "entity_type": "ministry"
-=======
       "entity_name_en": null,
       "entity_type": "ministry",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-ministry-wzr-l-dl",
       "entity_slug": "ministry-wzr-l-dl",
       "entity_name_ar": "وزارة العدل",
-<<<<<<< HEAD
-      "entity_type": "ministry"
-=======
       "entity_name_en": null,
       "entity_type": "ministry",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-ministry-wzr-lkhrjy",
       "entity_slug": "ministry-wzr-lkhrjy",
       "entity_name_ar": "وزارة الخارجية",
-<<<<<<< HEAD
-      "entity_type": "ministry"
-=======
       "entity_name_en": null,
       "entity_type": "ministry",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-ministry-wzr-ldkhly",
       "entity_slug": "ministry-wzr-ldkhly",
       "entity_name_ar": "وزارة الداخلية",
-<<<<<<< HEAD
-      "entity_type": "ministry"
-=======
       "entity_name_en": null,
       "entity_type": "ministry",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-ministry-wzr-ltrby-wlt-lym",
       "entity_slug": "ministry-wzr-ltrby-wlt-lym",
       "entity_name_ar": "وزارة التربية والتعليم",
-<<<<<<< HEAD
-      "entity_type": "ministry"
-=======
       "entity_name_en": null,
       "entity_type": "ministry",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-ministry-wzr-lsh",
       "entity_slug": "ministry-wzr-lsh",
       "entity_name_ar": "وزارة الصحة",
-<<<<<<< HEAD
-      "entity_type": "ministry"
-=======
       "entity_name_en": null,
       "entity_type": "ministry",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-lnwb",
       "entity_slug": "council-mjls-lnwb",
       "entity_name_ar": "مجلس النواب",
-<<<<<<< HEAD
-      "entity_type": "council"
-=======
       "entity_name_en": null,
       "entity_type": "council",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-l-yn",
       "entity_slug": "council-mjls-l-yn",
-<<<<<<< HEAD
-      "entity_name_ar": "مجلس الأعيان",
-      "entity_type": "council"
-=======
       "entity_name_ar": "مجلس الاعيان",
       "entity_name_en": null,
       "entity_type": "council",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     },
     {
       "entity_id": "entity-council-mjls-lwzr",
       "entity_slug": "council-mjls-lwzr",
       "entity_name_ar": "مجلس الوزراء",
-<<<<<<< HEAD
-      "entity_type": "council"
-=======
       "entity_name_en": null,
       "entity_type": "council",
       "parent_entity_id": null,
       "notes": ""
->>>>>>> origin/khaled
     }
   ],
   "topic_assignments": [
@@ -1124,13 +1003,7 @@
       "assignment_id": "293bfb32-d571-52a5-976c-84814b175b3f",
       "doc_id": "51e2ab74-1389-5983-9a99-34c8c3847b49",
       "topic_id": "topic-constitutional-administrative-law",
-<<<<<<< HEAD
-      "topic_slug": "constitutional-administrative-law",
       "topic_name_ar": "القانون الدستوري والإداري",
-      "topic_name_en": "Constitutional & Administrative Law",
-=======
-      "topic_name_ar": "القانون الدستوري والإداري",
->>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 0.95,
       "extraction_method": "keyword",
@@ -1143,102 +1016,5 @@
       ]
     }
   ],
-<<<<<<< HEAD
-  "relationships": [],
-  "entity_roles": [
-    {
-      "role_id": "d5685433-0969-5856-97d5-fd8344d92f6a",
-      "doc_id": "51e2ab74-1389-5983-9a99-34c8c3847b49",
-      "entity_id": "entity-ministry-wzr-ldf",
-      "entity_name_ar": "وزارة الدفاع",
-      "role": "issuer",
-      "extracted_text": "وزارة الدفاع",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "59f271e4-3f4e-5158-9a80-895e76831f2b",
-      "doc_id": "51e2ab74-1389-5983-9a99-34c8c3847b49",
-      "entity_id": "entity-ministry-wzr-l-dl",
-      "entity_name_ar": "وزارة العدل",
-      "role": "mentioned",
-      "extracted_text": "وزارة العدل",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "62acc2d9-8c95-52c1-883f-0d4f6e783882",
-      "doc_id": "51e2ab74-1389-5983-9a99-34c8c3847b49",
-      "entity_id": "entity-ministry-wzr-lkhrjy",
-      "entity_name_ar": "وزارة الخارجية",
-      "role": "mentioned",
-      "extracted_text": "وزارة الخارجية",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "8f01d633-2d4b-5d4b-83c4-0e686ac39165",
-      "doc_id": "51e2ab74-1389-5983-9a99-34c8c3847b49",
-      "entity_id": "entity-ministry-wzr-ldkhly",
-      "entity_name_ar": "وزارة الداخلية",
-      "role": "mentioned",
-      "extracted_text": "وزارة الداخلية",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "4b02ed2e-f6f3-549a-8064-f7d93919fdac",
-      "doc_id": "51e2ab74-1389-5983-9a99-34c8c3847b49",
-      "entity_id": "entity-ministry-wzr-ltrby-wlt-lym",
-      "entity_name_ar": "وزارة التربية والتعليم",
-      "role": "mentioned",
-      "extracted_text": "وزارة التربية والتعليم",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "1bb22a5f-14e7-5155-b26f-a4b6e4b13011",
-      "doc_id": "51e2ab74-1389-5983-9a99-34c8c3847b49",
-      "entity_id": "entity-ministry-wzr-lsh",
-      "entity_name_ar": "وزارة الصحة",
-      "role": "mentioned",
-      "extracted_text": "وزارة الصحة",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "6839edc3-4d53-5f43-8538-d98331eeacfe",
-      "doc_id": "51e2ab74-1389-5983-9a99-34c8c3847b49",
-      "entity_id": "entity-council-mjls-lnwb",
-      "entity_name_ar": "مجلس النواب",
-      "role": "mentioned",
-      "extracted_text": "مجلس النواب",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "8cff6552-07ba-5928-8fea-daf973e93efe",
-      "doc_id": "51e2ab74-1389-5983-9a99-34c8c3847b49",
-      "entity_id": "entity-council-mjls-l-yn",
-      "entity_name_ar": "مجلس الأعيان",
-      "role": "mentioned",
-      "extracted_text": "مجلس الاعيان",
-      "extraction_method": "rule_based"
-    },
-    {
-      "role_id": "ff24a31e-31ad-5cbb-86bf-1f3b4bcd037e",
-      "doc_id": "51e2ab74-1389-5983-9a99-34c8c3847b49",
-      "entity_id": "entity-council-mjls-lwzr",
-      "entity_name_ar": "مجلس الوزراء",
-      "role": "mentioned",
-      "extracted_text": "مجلس الوزراء",
-      "extraction_method": "rule_based"
-    }
-  ],
-  "topics": [
-    {
-      "topic_id": "topic-constitutional-administrative-law",
-      "topic_slug": "constitutional-administrative-law",
-      "topic_name_ar": "القانون الدستوري والإداري",
-      "topic_name_en": "Constitutional & Administrative Law",
-      "parent_topic_id": null,
-      "topic_level": 1
-    }
-  ]
-=======
   "relationships": []
->>>>>>> origin/khaled
 }

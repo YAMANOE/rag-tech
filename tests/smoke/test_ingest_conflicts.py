@@ -7,7 +7,7 @@ import httpx
 
 def test_bootstrap_script_and_conflicts(superadmin_session: tuple[httpx.Client, str]) -> None:
     result = subprocess.run(
-        ["python", "scripts/bootstrap_local_data.py", "--dataset", "sample", "--max-documents", "0"],
+        ["/opt/venv/bin/python", "scripts/bootstrap_local_data.py", "--dataset", "sample", "--max-documents", "0"],
         check=True,
         capture_output=True,
         text=True,

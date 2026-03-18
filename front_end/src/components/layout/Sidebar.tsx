@@ -26,11 +26,18 @@ import { usePathname } from "next/navigation";
 import {
   BookOpen,
   Upload,
-  Bot,
   ScrollText,
   Users,
   ChevronLeft,
   ChevronRight,
+  Bot,
+  GitCompare,
+  History,
+  ClipboardList,
+  AlertTriangle,
+  FileEdit,
+  FlaskConical,
+  Info,
 } from "lucide-react";
 
 import { cn }       from "@/lib/utils";
@@ -64,13 +71,6 @@ const NAV_ITEMS: {
     permissions: ["regulation.upload"],
   },
   {
-    href:        "/assistant",
-    labelAr:     "المساعد الذكي",
-    labelEn:     "AI Assistant",
-    icon:        Bot,
-    permissions: ["assistant.query"],
-  },
-  {
     href:        "/admin",
     labelAr:     "لوحة التحليل",
     labelEn:     "Analytics",
@@ -92,6 +92,68 @@ const NAV_ITEMS: {
     labelEn:     "Admin Management",
     icon:        Users,
     permissions: ["user.write"],
+  },
+];
+
+const LEGAL_INTELLIGENCE_ITEMS: typeof NAV_ITEMS = [
+  {
+    href:        "/amendment-impact",
+    labelAr:     "إشارات الأثر التشريعي",
+    labelEn:     "Legislative Impact Signals",
+    icon:        GitCompare,
+    permissions: ["regulation.read"],
+  },
+  {
+    href:        "/time-machine",
+    labelAr:     "آلة الزمن",
+    labelEn:     "Time Machine",
+    icon:        History,
+    permissions: ["regulation.read"],
+  },
+  {
+    href:        "/obligations",
+    labelAr:     "الالتزامات",
+    labelEn:     "Obligations",
+    icon:        ClipboardList,
+    permissions: ["regulation.read"],
+  },
+  {
+    href:        "/conflicts-v2",
+    labelAr:     "تعارضات قانونية محتملة",
+    labelEn:     "Potential Legal Conflicts",
+    icon:        AlertTriangle,
+    permissions: ["conflict.read"],
+  },
+  {
+    href:        "/drafting",
+    labelAr:     "دعم الصياغة",
+    labelEn:     "Drafting Support",
+    icon:        FileEdit,
+    permissions: ["regulation.read"],
+  },
+  {
+    href:        "/simulations",
+    labelAr:     "محاكاة السيناريو",
+    labelEn:     "Scenario Simulation",
+    icon:        FlaskConical,
+    permissions: ["regulation.read"],
+  },
+];
+
+const SUPPORT_ITEMS: typeof NAV_ITEMS = [
+  {
+    href:        "/methodology",
+    labelAr:     "حول المنصة والمنهجية",
+    labelEn:     "Platform Methodology",
+    icon:        Info,
+    permissions: ["regulation.read"],
+  },
+  {
+    href:        "/assistant",
+    labelAr:     "مساعد البحث القانوني",
+    labelEn:     "Legal Research Copilot",
+    icon:        Bot,
+    permissions: ["assistant.query"],
   },
 ];
 
@@ -172,6 +234,40 @@ export default function Sidebar({ isCollapsed, onToggle }: SidebarProps) {
       <nav className="mt-2 flex-1 overflow-y-auto">
         <ul role="list" className="space-y-0.5 px-2 pb-4">
           {NAV_ITEMS.map((item) => (
+            <NavItem
+              key={item.href}
+              item={item}
+              pathname={pathname}
+              isCollapsed={isCollapsed}
+              isRtl={isRtl}
+            />
+          ))}
+        </ul>
+
+        {!isCollapsed && (
+          <p className="mt-2 px-4 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#D2B48C]/60 select-none">
+            {isRtl ? "الذكاء القانوني" : "Legal Intelligence"}
+          </p>
+        )}
+        <ul role="list" className="mt-1 space-y-0.5 px-2 pb-4">
+          {LEGAL_INTELLIGENCE_ITEMS.map((item) => (
+            <NavItem
+              key={item.href}
+              item={item}
+              pathname={pathname}
+              isCollapsed={isCollapsed}
+              isRtl={isRtl}
+            />
+          ))}
+        </ul>
+
+        {!isCollapsed && (
+          <p className="mt-2 px-4 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#D2B48C]/60 select-none">
+            {isRtl ? "الدعم" : "Support"}
+          </p>
+        )}
+        <ul role="list" className="mt-1 space-y-0.5 px-2 pb-4">
+          {SUPPORT_ITEMS.map((item) => (
             <NavItem
               key={item.href}
               item={item}

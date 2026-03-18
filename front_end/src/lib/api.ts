@@ -181,6 +181,20 @@ export const api = {
     delete: (id: string) => apiClient.delete(`/regulations/${id}`),
   },
 
+  // Legislation search/lookup
+  legislation: {
+    list: () =>
+      apiClient.get("/legislation"),
+    detail: (docSlug: string) =>
+      apiClient.get(`/legislation/${encodeURIComponent(docSlug)}`),
+    search: (query: string, limit = 20) =>
+      apiClient.get("/legislation/search", { params: { q: query, limit } }),
+    searchSections: (query: string, limit = 20, docSlug?: string) =>
+      apiClient.get("/legislation/sections/search", { params: { q: query, limit, doc_slug: docSlug } }),
+    relations: (docSlug: string) =>
+      apiClient.get(`/legislation/${encodeURIComponent(docSlug)}/relations`),
+  },
+
   // Conflict discovery
   conflicts: {
     list:    (params?: Record<string, unknown>) =>
@@ -255,6 +269,83 @@ export const api = {
   auditLogs: {
     list: (params?: Record<string, unknown>) =>
       apiClient.get("/audit-logs", { params }),
+  },
+};
+
+// ─── V2 Legal Intelligence API ────────────────────────────────────────────────
+
+const V2_BASE = process.env.NEXT_PUBLIC_API_URL
+  ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/v1\/?$/, "/api/v2")
+  : "/api/v2";
+
+const v2Client: AxiosInstance = axios.create({
+  baseURL: V2_BASE,
+  timeout: 60_000,
+  headers: { "Content-Type": "application/json" },
+  withCredentials: true,
+});
+
+v2Client.interceptors.request.use(
+  (config: InternalAxiosRequestConfig) => {
+    const token =
+      typeof window !== "undefined"
+        ? (window as Window & { __jpip_token?: string | null }).__jpip_token
+        : null;
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error: AxiosError) => Promise.reject(error)
+);
+
+export const v2Api = {
+  amendmentImpact: {
+    analyze: (body: { source_doc_slug: string; proposed_change?: string; as_of_date?: string; max_depth?: number; include_speculative?: boolean }) =>
+      v2Client.post("/amendment-impact/analyze", body),
+    getRun: (runId: string) =>
+      v2Client.get(`/amendment-impact/runs/${runId}`),
+    getLawHistory: (docSlug: string, limit = 25) =>
+      v2Client.get(`/amendment-impact/laws/${docSlug}?limit=${limit}`),
+  },
+
+  timeMachine: {
+    timeline: (docSlug: string) =>
+      v2Client.get(`/time-machine/laws/${docSlug}`),
+    search: (query: string, limit = 20) =>
+      v2Client.get("/time-machine/search", { params: { q: query, limit } }),
+    asOf: (params: { doc_slug: string; as_of_date: string }) =>
+      v2Client.get("/time-machine/as-of", { params }),
+    diff: (params: { doc_slug: string; from_version: string; to_version: string; context_lines?: number }) =>
+      v2Client.get("/time-machine/diff", { params }),
+  },
+
+  obligations: {
+    extract: (body: { doc_slug?: string; max_documents?: number; persist?: boolean }) =>
+      v2Client.post("/obligations/extract", body),
+    list: (params?: Record<string, unknown>) =>
+      v2Client.get("/obligations", { params }),
+    review: (obligationId: string, body: { decision: string; notes?: string; overrides?: Record<string, unknown> }) =>
+      v2Client.post(`/obligations/${obligationId}/review`, body),
+  },
+
+  conflicts: {
+    analyze: (body?: { doc_slug_a?: string; doc_slug_b?: string }) =>
+      v2Client.post("/conflicts/analyze", body ?? {}),
+    list: (params?: Record<string, unknown>) =>
+      v2Client.get("/conflicts", { params }),
+    explain: (conflictId: string) =>
+      v2Client.get(`/conflicts/${conflictId}/explain`),
+  },
+
+  drafting: {
+    review: (body: { draft_text: string; title?: string; context_doc_slug?: string }) =>
+      v2Client.post("/drafting/review", body),
+  },
+
+  simulations: {
+    whatIf: (body: { proposal_text: string; mode?: string; target_doc_slug?: string; include_speculative?: boolean }) =>
+      v2Client.post("/simulations/what-if", body),
   },
 };
 

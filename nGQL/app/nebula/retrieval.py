@@ -5,6 +5,7 @@ import json
 import math
 import re
 import threading
+import time
 from contextlib import suppress
 from typing import Any
 
@@ -18,6 +19,7 @@ _ARABIC_STOPWORDS = {
     "في", "من", "على", "الى", "إلى", "عن", "ما", "ماذا", "هل", "هذا", "هذه", "ذلك", "تلك",
     "هو", "هي", "و", "أو", "ثم", "كما", "مع", "بعد", "قبل", "ضمن", "حسب", "بموجب", "رقم",
     "لسنة", "القانون", "قانون", "النظام", "نظام", "الاساس", "الأساس", "القانوني",
+    "المادة", "مادة", "المواد", "مواد",
 }
 _EN_STOPWORDS = {
     "the", "a", "an", "what", "is", "are", "of", "in", "on", "for", "to", "and", "or", "today",
@@ -29,6 +31,8 @@ _EN_ARABIC_LEGAL_HINTS = {
     "bribe": "رشوة",
     "penalty": "عقوبة",
     "punishment": "عقوبة",
+    "commercial": "تجارة",
+    "trade": "تجارة",
     "law": "قانون",
     "article": "مادة",
     "constitution": "دستور",
@@ -38,6 +42,14 @@ _EN_ARABIC_LEGAL_HINTS = {
     "draft": "مسودة",
 }
 
+_DOC_TYPE_HINTS: dict[str, tuple[str, ...]] = {
+    "قانون": ("law", "قانون"),
+    "نظام": ("regulation", "نظام"),
+    "تعليمات": ("instruction", "تعليمات"),
+    "اتفاق": ("agreement", "اتفاق"),
+    "معاهدة": ("treaty", "معاهدة"),
+}
+
 _pool_singleton: ConnectionPool | None = None
 _pool_lock = threading.Lock()
 
@@ -45,33 +57,73 @@ _pool_lock = threading.Lock()
 def _normalize_text(value: str) -> str:
     text = value.lower()
     text = text.replace("\u0640", "")
+    text = re.sub(r"[؟،؛]", " ", text)
     text = re.sub(r"[\u064b-\u065f]", "", text)
-    text = re.sub(r"[^\w\s\u0600-\u06FF]", " ", text)
+    text = re.sub(r"[^\w\s\u0621-\u063A\u0641-\u064A]", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
 
-def _tokenize_query(query_text: str) -> list[str]:
+def _escape_nql(value: str) -> str:
+    return value.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def _extract_query_hints(query_text: str) -> dict[str, str]:
+    normalized = _normalize_text(query_text)
+    hints = {
+        "normalized_query": normalized,
+        "doc_number": "",
+        "issue_year": "",
+        "title_hint": "",
+    }
+
+    year_match = re.search(r"\b(19|20)\d{2}\b", normalized)
+    if year_match:
+        hints["issue_year"] = year_match.group(0)
+
+    number_match = re.search(r"(?:رقم|number|no)\s*(\d{1,4})\b", normalized)
+    if not number_match:
+        slug_like = re.search(r"(?:law|regulation|agreement|instruction)-\d{4}-(\d{1,4})\b", normalized)
+        if slug_like:
+            number_match = slug_like
+    if number_match:
+        hints["doc_number"] = number_match.group(1)
+
+    for marker in ("قانون", "نظام", "تعليمات", "اتفاقية", "اتفاق", "معاهدة"):
+        marker_normalized = _normalize_text(marker)
+        if marker_normalized and marker_normalized in normalized:
+            trailing = normalized.split(marker_normalized, 1)[1].strip()
+            trailing = re.split(r"\b(?:رقم|number|no|لسنة)\b", trailing, maxsplit=1)[0].strip()
+            if trailing:
+                hints["title_hint"] = trailing
+            break
+
+    return hints
+
+
+def _tokenize_query(query_text: str, *, include_numeric: bool = True) -> list[str]:
     normalized = _normalize_text(query_text)
     tokens = [token for token in normalized.split(" ") if len(token) >= 2]
-    filtered: list[str] = []
+    expanded_tokens = list(tokens)
     for token in tokens:
+        hint = _EN_ARABIC_LEGAL_HINTS.get(token)
+        if hint:
+            expanded_tokens.extend(_normalize_text(hint).split(" "))
+
+    filtered: list[str] = []
+    for token in expanded_tokens:
+        if not include_numeric and token.isdigit():
+            continue
         if token in _ARABIC_STOPWORDS or token in _EN_STOPWORDS:
             continue
-        filtered.append(token)
+        if token not in filtered:
+            filtered.append(token)
     if filtered:
-<<<<<<< HEAD
         return filtered
-=======
-        expanded = list(filtered)
-        for token in filtered:
-            hint = _EN_ARABIC_LEGAL_HINTS.get(token)
-            if hint and hint not in expanded:
-                expanded.append(hint)
-        return expanded
-
->>>>>>> origin/khaled
-    return tokens[:6]
+    fallback = expanded_tokens[:6]
+    if include_numeric:
+        return fallback
+    return [token for token in fallback if not token.isdigit()]
 
 
 def _connect_pool() -> ConnectionPool:
@@ -85,7 +137,7 @@ def _connect_pool() -> ConnectionPool:
             return _pool_singleton
 
         cfg = Config()
-        cfg.max_connection_pool_size = 12
+        cfg.max_connection_pool_size = 256
 
         pool = ConnectionPool()
         ok = pool.init([(settings.nebula_host, settings.nebula_port)], cfg)
@@ -103,11 +155,22 @@ def _open_session(pool: ConnectionPool):
         ("root", "nebula"),
         ("root", "password"),
     ]
-    for username, password in credentials:
-        with suppress(Exception):
-            session = pool.get_session(username, password)
-            if session is not None:
-                return session
+    last_error: Exception | None = None
+    for attempt in range(5):
+        for username, password in credentials:
+            try:
+                session = pool.get_session(username, password)
+                if session is not None:
+                    return session
+            except Exception as exc:
+                last_error = exc
+                continue
+
+        message = str(last_error).lower() if last_error else ""
+        if "no available connection" in message or "pool is closed" in message:
+            time.sleep(min(0.2 * (2 ** attempt), 2.0))
+            continue
+        break
     raise RuntimeError("Unable to authenticate to NebulaGraph with configured credentials.")
 
 
@@ -212,13 +275,76 @@ def _merge_ranked_rows(*groups: list[dict[str, Any]], top_k: int) -> list[dict[s
     return ranked[:top_k]
 
 
+def _run_document_titles_lookup_sync(doc_slugs: list[str]) -> dict[str, dict[str, str]]:
+    normalized_slugs = [slug.strip() for slug in doc_slugs if slug and slug.strip()]
+    if not normalized_slugs:
+        return {}
+
+    literals = ", ".join(f'"{_escape_nql(slug)}"' for slug in normalized_slugs)
+    query = f"""
+    USE {settings.nebula_space};
+    MATCH (d:Document)
+    WHERE d.Document.doc_slug IN [{literals}]
+    RETURN
+      d.Document.doc_slug AS doc_slug,
+      d.Document.title_ar AS title_ar,
+      d.Document.title_en AS title_en;
+    """
+
+    pool = _connect_pool()
+    session = _open_session(pool)
+    try:
+        rows = _run_query_rows(session, query)
+    except Exception:
+        return {}
+    finally:
+        with suppress(Exception):
+            session.release()
+
+    title_map: dict[str, dict[str, str]] = {}
+    for row in rows:
+        slug = str(row.get("doc_slug", "")).strip()
+        if not slug:
+            continue
+        title_map[slug] = {
+            "title_ar": str(row.get("title_ar", "")).strip(),
+            "title_en": str(row.get("title_en", "")).strip(),
+        }
+    return title_map
+
+
+def _enrich_rows_with_titles_sync(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    doc_slugs: list[str] = []
+    for row in rows:
+        slug = str(row.get("doc_slug", "")).strip()
+        if slug and slug not in doc_slugs:
+            doc_slugs.append(slug)
+        if len(doc_slugs) >= 24:
+            break
+
+    title_map = _run_document_titles_lookup_sync(doc_slugs)
+    if not title_map:
+        return rows
+
+    enriched: list[dict[str, Any]] = []
+    for row in rows:
+        item = dict(row)
+        slug = str(item.get("doc_slug", "")).strip()
+        mapped = title_map.get(slug, {})
+        if not str(item.get("title_ar", "")).strip():
+            item["title_ar"] = mapped.get("title_ar", "")
+        if not str(item.get("title_en", "")).strip():
+            item["title_en"] = mapped.get("title_en", "")
+        enriched.append(item)
+    return enriched
+
+
 def _run_passage_vector_query_sync(query_embedding: list[float], top_k: int) -> list[dict[str, Any]]:
     embedding_literal = ",".join(f"{value:.8f}" for value in query_embedding)
     vector_query_with_index = f"""
     USE {settings.nebula_space};
     LOOKUP ON Passage
     YIELD
-<<<<<<< HEAD
       Passage.doc_slug AS doc_slug,
       Passage.section_id AS section_id,
       Passage.passage_id AS passage_id,
@@ -229,21 +355,12 @@ def _run_passage_vector_query_sync(query_embedding: list[float], top_k: int) -> 
       Passage.normalized_text AS normalized_text
     USING INDEX passage_embedding_index
     ORDER BY vector_distance(Passage.embedding, [{embedding_literal}], "cosine") ASC
-=======
-      Section.doc_slug AS doc_slug,
-      Section.section_label AS section_label,
-            Section.normalized_text AS normalized_text,
-            Section.raw_text AS raw_text
-    USING INDEX section_embedding_index
-    ORDER BY vector_distance(Section.embedding, [{embedding_literal}], "cosine") ASC
->>>>>>> origin/khaled
     LIMIT {top_k};
     """
     vector_query_without_index = f"""
     USE {settings.nebula_space};
     MATCH (p:Passage)
     RETURN
-<<<<<<< HEAD
       p.Passage.doc_slug AS doc_slug,
       p.Passage.section_id AS section_id,
       p.Passage.passage_id AS passage_id,
@@ -253,20 +370,12 @@ def _run_passage_vector_query_sync(query_embedding: list[float], top_k: int) -> 
       p.Passage.raw_text AS raw_text,
       p.Passage.normalized_text AS normalized_text
     ORDER BY vector_distance(p.Passage.embedding, [{embedding_literal}], "cosine") ASC
-=======
-      s.Section.doc_slug AS doc_slug,
-      s.Section.section_label AS section_label,
-            s.Section.normalized_text AS normalized_text,
-            s.Section.raw_text AS raw_text
-    ORDER BY vector_distance(s.Section.embedding, [{embedding_literal}], "cosine") ASC
->>>>>>> origin/khaled
     LIMIT {top_k};
     """
     passage_scan_query = f"""
     USE {settings.nebula_space};
     MATCH (p:Passage)
     RETURN
-<<<<<<< HEAD
       p.Passage.doc_slug AS doc_slug,
       p.Passage.section_id AS section_id,
       p.Passage.passage_id AS passage_id,
@@ -277,123 +386,72 @@ def _run_passage_vector_query_sync(query_embedding: list[float], top_k: int) -> 
       p.Passage.normalized_text AS normalized_text,
       p.Passage.embedding AS embedding
     LIMIT {settings.nebula_passage_scan_limit};
-=======
-      s.Section.doc_slug AS doc_slug,
-      s.Section.section_label AS section_label,
-      s.Section.normalized_text AS normalized_text,
-    s.Section.raw_text AS raw_text,
-      s.Section.embedding AS embedding
-        LIMIT {settings.nebula_section_scan_limit};
->>>>>>> origin/khaled
     """
 
     pool = _connect_pool()
     session = _open_session(pool)
     try:
-<<<<<<< HEAD
-        session = _open_session(pool)
-        try:
-            for query in (vector_query_with_index, vector_query_without_index):
-=======
+        for query in (vector_query_with_index, vector_query_without_index):
             try:
-                raw = session.execute_json(vector_query_with_index)
-                parsed = json.loads(raw)
-                rows = _extract_rows(parsed)
+                rows = _run_query_rows(session, query)
                 if rows:
-                    return rows
-            except Exception:
-                pass
-
-            try:
-                raw = session.execute_json(vector_query_without_index)
-                parsed = json.loads(raw)
-                rows = _extract_rows(parsed)
-                if rows:
-                    return rows
-            except Exception:
-                pass
-
-            raw = session.execute_json(section_scan_query)
-            parsed = json.loads(raw)
-            scanned_rows = _extract_rows(parsed)
-
-            scored: list[tuple[float, dict[str, Any]]] = []
-            for row in scanned_rows:
-                emb_value = row.get("embedding")
-                if not isinstance(emb_value, str) or not emb_value.strip():
-                    continue
-
->>>>>>> origin/khaled
-                try:
-                    rows = _run_query_rows(session, query)
-                    if rows:
-                        return [
-                            {
-                                **row,
-                                "source": "passage_semantic",
-                                "score": float(top_k - idx) / max(1, top_k),
-                            }
-                            for idx, row in enumerate(rows, start=1)
-                        ]
-                except Exception:
-                    continue
-
-            scanned_rows = _run_query_rows(session, passage_scan_query)
-            scored: list[dict[str, Any]] = []
-            for row in scanned_rows:
-                section_vector = _parse_embedding(row.get("embedding"))
-                if section_vector is None:
-                    continue
-                similarity = _cosine_similarity(query_embedding, section_vector)
-                if similarity <= 0:
-                    continue
-                scored.append(
-<<<<<<< HEAD
-                    {
-                        "source": "passage_semantic",
-                        "doc_slug": str(row.get("doc_slug", "")),
-                        "section_id": str(row.get("section_id", "")),
-                        "passage_id": str(row.get("passage_id", "")),
-                        "section_label": str(row.get("section_label", "")),
-                        "section_type": str(row.get("section_type", "")),
-                        "section_number": str(row.get("section_number", "")),
-                        "raw_text": str(row.get("raw_text", "")),
-                        "normalized_text": str(row.get("normalized_text", "")),
-                        "score": similarity,
-                    }
-=======
-                    (
-                        similarity,
+                    return [
                         {
-                            "doc_slug": row.get("doc_slug", ""),
-                            "section_label": row.get("section_label", ""),
-                            "normalized_text": row.get("normalized_text", ""),
-                            "raw_text": row.get("raw_text", ""),
-                        },
-                    )
->>>>>>> origin/khaled
-                )
-            scored.sort(key=lambda item: float(item["score"]), reverse=True)
-            return scored[:top_k]
-        finally:
-            with suppress(Exception):
-                session.release()
+                            **row,
+                            "source": "passage_semantic",
+                            "score": float(top_k - idx) / max(1, top_k),
+                        }
+                        for idx, row in enumerate(rows, start=1)
+                    ]
+            except Exception:
+                continue
+
+        scanned_rows = _run_query_rows(session, passage_scan_query)
+        scored: list[dict[str, Any]] = []
+        for row in scanned_rows:
+            section_vector = _parse_embedding(row.get("embedding"))
+            if section_vector is None:
+                continue
+            similarity = _cosine_similarity(query_embedding, section_vector)
+            if similarity <= 0:
+                continue
+            scored.append(
+                {
+                    "source": "passage_semantic",
+                    "doc_slug": str(row.get("doc_slug", "")),
+                    "section_id": str(row.get("section_id", "")),
+                    "passage_id": str(row.get("passage_id", "")),
+                    "section_label": str(row.get("section_label", "")),
+                    "section_type": str(row.get("section_type", "")),
+                    "section_number": str(row.get("section_number", "")),
+                    "raw_text": str(row.get("raw_text", "")),
+                    "normalized_text": str(row.get("normalized_text", "")),
+                    "score": similarity,
+                }
+            )
+        scored.sort(key=lambda item: float(item["score"]), reverse=True)
+        return scored[:top_k]
     finally:
         with suppress(Exception):
-            pool.close()
+            session.release()
 
-<<<<<<< HEAD
 
 def _score_keyword_match(tokens: list[str], normalized_query: str, haystack: str) -> int:
     if not haystack:
         return 0
     normalized_haystack = _normalize_text(haystack)
-    score = 0
+    unique_hits = 0
+    frequency_hits = 0
     for token in tokens:
         if token in normalized_haystack:
-            score += normalized_haystack.count(token) * 2
-    if normalized_query and normalized_query in normalized_haystack:
-        score += 5
+            unique_hits += 1
+            frequency_hits += min(2, normalized_haystack.count(token))
+    if unique_hits == 0:
+        return 0
+
+    score = unique_hits * 4 + frequency_hits
+    if normalized_query and len(normalized_query) >= 6 and normalized_query in normalized_haystack:
+        score += 8
     return score
 
 
@@ -412,54 +470,112 @@ def _run_passage_keyword_query_sync(query_text: str, top_k: int) -> list[dict[st
       p.Passage.normalized_text AS normalized_text
     LIMIT {settings.nebula_passage_scan_limit};
     """
-    tokens = _tokenize_query(query_text)
+    tokens = _tokenize_query(query_text, include_numeric=False)
     normalized_query = _normalize_text(query_text)
     if not tokens:
         return []
 
     pool = _connect_pool()
+    session = _open_session(pool)
     try:
-        session = _open_session(pool)
-        try:
-            scanned_rows = _run_query_rows(session, passage_scan_query)
-            scored: list[dict[str, Any]] = []
-            for row in scanned_rows:
-                normalized_text = str(row.get("normalized_text", ""))
-                raw_text = str(row.get("raw_text", ""))
-                score = _score_keyword_match(tokens, normalized_query, normalized_text)
-                if score <= 0 and raw_text:
-                    score = _score_keyword_match(tokens, normalized_query, raw_text)
-                if score <= 0:
-                    continue
-                scored.append(
-                    {
-                        "source": "passage_keyword",
-                        "doc_slug": str(row.get("doc_slug", "")),
-                        "section_id": str(row.get("section_id", "")),
-                        "passage_id": str(row.get("passage_id", "")),
-                        "section_label": str(row.get("section_label", "")),
-                        "section_type": str(row.get("section_type", "")),
-                        "section_number": str(row.get("section_number", "")),
-                        "raw_text": raw_text,
-                        "normalized_text": normalized_text,
-                        "score": float(score),
-                    }
-                )
-            scored.sort(key=lambda item: float(item["score"]), reverse=True)
-            return scored[:top_k]
-        finally:
-            with suppress(Exception):
-                session.release()
+        scanned_rows = _run_query_rows(session, passage_scan_query)
+        scored: list[dict[str, Any]] = []
+        for row in scanned_rows:
+            normalized_text = str(row.get("normalized_text", ""))
+            raw_text = str(row.get("raw_text", ""))
+            score = _score_keyword_match(tokens, normalized_query, normalized_text)
+            if score <= 0 and raw_text:
+                score = _score_keyword_match(tokens, normalized_query, raw_text)
+            if score <= 0:
+                continue
+            scored.append(
+                {
+                    "source": "passage_keyword",
+                    "doc_slug": str(row.get("doc_slug", "")),
+                    "section_id": str(row.get("section_id", "")),
+                    "passage_id": str(row.get("passage_id", "")),
+                    "section_label": str(row.get("section_label", "")),
+                    "section_type": str(row.get("section_type", "")),
+                    "section_number": str(row.get("section_number", "")),
+                    "raw_text": raw_text,
+                    "normalized_text": normalized_text,
+                    "score": float(score),
+                }
+            )
+        scored.sort(key=lambda item: float(item["score"]), reverse=True)
+        return scored[:top_k]
     finally:
         with suppress(Exception):
-            pool.close()
+            session.release()
+
+
+def _run_passages_by_doc_slug_sync(doc_slug: str, query_text: str, top_k: int) -> list[dict[str, Any]]:
+    escaped_slug = _escape_nql(doc_slug)
+    query = f"""
+    USE {settings.nebula_space};
+    MATCH (p:Passage)
+    WHERE p.Passage.doc_slug == "{escaped_slug}"
+    RETURN
+      p.Passage.doc_slug AS doc_slug,
+      p.Passage.section_id AS section_id,
+      p.Passage.passage_id AS passage_id,
+      p.Passage.section_label AS section_label,
+      p.Passage.section_type AS section_type,
+      p.Passage.section_number AS section_number,
+      p.Passage.raw_text AS raw_text,
+      p.Passage.normalized_text AS normalized_text
+    LIMIT 5000;
+    """
+    tokens = _tokenize_query(query_text, include_numeric=False)
+    normalized_query = _normalize_text(query_text)
+
+    pool = _connect_pool()
+    session = _open_session(pool)
+    try:
+        rows = _run_query_rows(session, query)
+        scored: list[dict[str, Any]] = []
+        fallbacks: list[dict[str, Any]] = []
+        for row in rows:
+            normalized_text = str(row.get("normalized_text", ""))
+            raw_text = str(row.get("raw_text", ""))
+            haystack = normalized_text or raw_text
+            if not haystack.strip():
+                continue
+
+            score = _score_keyword_match(tokens, normalized_query, normalized_text)
+            if score <= 0 and raw_text:
+                score = _score_keyword_match(tokens, normalized_query, raw_text)
+            normalized_row = {
+                "source": "passage_doc_focus",
+                "doc_slug": str(row.get("doc_slug", "")),
+                "section_id": str(row.get("section_id", "")),
+                "passage_id": str(row.get("passage_id", "")),
+                "section_label": str(row.get("section_label", "")),
+                "section_type": str(row.get("section_type", "")),
+                "section_number": str(row.get("section_number", "")),
+                "raw_text": raw_text,
+                "normalized_text": normalized_text,
+                "score": float(score) if score > 0 else 0.05,
+            }
+            if score > 0:
+                scored.append(normalized_row)
+            elif len(fallbacks) < max(top_k * 2, 6):
+                fallbacks.append(normalized_row)
+
+        scored.sort(key=lambda item: float(item.get("score", 0.0)), reverse=True)
+        if len(scored) < top_k:
+            scored.extend(fallbacks[: max(0, top_k - len(scored))])
+        return scored[:top_k]
+    finally:
+        with suppress(Exception):
+            session.release()
 
 
 def _run_document_metadata_query_sync(query_text: str, top_k: int) -> list[dict[str, Any]]:
     query = f"""
     USE {settings.nebula_space};
     MATCH (d:Document)
-    RETURN
+    RETURN DISTINCT
       d.Document.doc_id AS doc_id,
       d.Document.doc_slug AS doc_slug,
       d.Document.title_ar AS title_ar,
@@ -475,69 +591,97 @@ def _run_document_metadata_query_sync(query_text: str, top_k: int) -> list[dict[
       d.Document.legal_basis_text AS legal_basis_text
     LIMIT 1000;
     """
+    hints = _extract_query_hints(query_text)
     tokens = _tokenize_query(query_text)
-    normalized_query = _normalize_text(query_text)
+    if not hints["doc_number"] and not hints["issue_year"]:
+        tokens = [token for token in tokens if not token.isdigit()]
+    if not tokens and hints["title_hint"]:
+        tokens = [token for token in hints["title_hint"].split(" ") if token]
+    normalized_query = hints["normalized_query"]
     if not tokens:
         return []
 
     pool = _connect_pool()
+    session = _open_session(pool)
     try:
-        session = _open_session(pool)
-        try:
-            rows = _run_query_rows(session, query)
-            scored: list[dict[str, Any]] = []
-            for row in rows:
-                haystack = " ".join(
-                    [
-                        str(row.get("title_ar", "")),
-                        str(row.get("title_en", "")),
-                        str(row.get("doc_slug", "")),
-                        str(row.get("doc_type", "")),
-                        str(row.get("doc_number", "")),
-                        str(row.get("issue_year", "")),
-                        str(row.get("primary_topic", "")),
-                        str(row.get("primary_topic_ar", "")),
-                        str(row.get("legal_basis_text", "")),
-                    ]
-                )
-                score = _score_keyword_match(tokens, normalized_query, haystack)
-                if score <= 0:
-                    continue
-                summary = " | ".join(
-                    piece
-                    for piece in [
-                        str(row.get("title_ar", "")),
-                        str(row.get("doc_type", "")),
-                        str(row.get("doc_number", "")),
-                        str(row.get("issue_year", "")),
-                        str(row.get("legal_basis_text", ""))[:220],
-                    ]
-                    if piece
-                )
-                scored.append(
-                    {
-                        "source": "metadata_search",
-                        "doc_id": str(row.get("doc_id", "")),
-                        "doc_slug": str(row.get("doc_slug", "")),
-                        "title_ar": str(row.get("title_ar", "")),
-                        "title_en": str(row.get("title_en", "")),
-                        "section_id": "",
-                        "passage_id": "",
-                        "section_label": "metadata",
-                        "raw_text": summary,
-                        "normalized_text": summary,
-                        "score": float(score),
-                    }
-                )
-            scored.sort(key=lambda item: float(item["score"]), reverse=True)
-            return scored[:top_k]
-        finally:
-            with suppress(Exception):
-                session.release()
-=======
-            scored.sort(key=lambda item: item[0], reverse=True)
-            return [item[1] for item in scored[:top_k]]
->>>>>>> origin/khaled
+        rows = _run_query_rows(session, query)
+        scored: list[dict[str, Any]] = []
+        title_hint = _normalize_text(hints["title_hint"])
+        for row in rows:
+            haystack = " ".join(
+                [
+                    str(row.get("title_ar", "")),
+                    str(row.get("title_en", "")),
+                    str(row.get("doc_slug", "")),
+                    str(row.get("doc_type", "")),
+                    str(row.get("doc_number", "")),
+                    str(row.get("issue_year", "")),
+                    str(row.get("primary_topic", "")),
+                    str(row.get("primary_topic_ar", "")),
+                    str(row.get("legal_basis_text", "")),
+                ]
+            )
+            score = _score_keyword_match(tokens, normalized_query, haystack)
+            title_haystack = _normalize_text(f"{row.get('title_ar', '')} {row.get('title_en', '')}")
+            doc_type_value = _normalize_text(str(row.get("doc_type", "")))
+            doc_number = str(row.get("doc_number", "")).strip()
+            issue_year = str(row.get("issue_year", "")).strip()
+
+            if hints["doc_number"] and doc_number and hints["doc_number"] == doc_number:
+                score += 20
+            if hints["issue_year"] and issue_year and hints["issue_year"] == issue_year:
+                score += 20
+            if hints["doc_number"] and hints["issue_year"] and hints["doc_number"] == doc_number and hints["issue_year"] == issue_year:
+                score += 20
+
+            for marker, doc_type_candidates in _DOC_TYPE_HINTS.items():
+                marker_normalized = _normalize_text(marker)
+                if marker_normalized and marker_normalized in normalized_query:
+                    if any(candidate in doc_type_value for candidate in doc_type_candidates):
+                        score += 8
+                    break
+            if "قانون" in normalized_query and "law" in doc_type_value:
+                score += 12
+            if "قانون" in normalized_query and "regulation" in doc_type_value:
+                score -= 6
+
+            if title_hint:
+                if title_hint in title_haystack:
+                    score += 40
+                else:
+                    overlap = sum(1 for token in title_hint.split(" ") if token and token in title_haystack)
+                    score += overlap * 6
+
+            if score <= 0:
+                continue
+            summary = " | ".join(
+                piece
+                for piece in [
+                    str(row.get("title_ar", "")),
+                    str(row.get("doc_type", "")),
+                    str(row.get("doc_number", "")),
+                    str(row.get("issue_year", "")),
+                    str(row.get("legal_basis_text", ""))[:220],
+                ]
+                if piece
+            )
+            scored.append(
+                {
+                    "source": "metadata_search",
+                    "doc_id": str(row.get("doc_id", "")),
+                    "doc_slug": str(row.get("doc_slug", "")),
+                    "title_ar": str(row.get("title_ar", "")),
+                    "title_en": str(row.get("title_en", "")),
+                    "section_id": "",
+                    "passage_id": "",
+                    "section_label": "metadata",
+                    "raw_text": summary,
+                    "normalized_text": summary,
+                    "score": float(score),
+                }
+            )
+        scored.sort(key=lambda item: float(item["score"]), reverse=True)
+        return scored[:top_k]
     finally:
         with suppress(Exception):
             session.release()
@@ -603,209 +747,6 @@ def _run_traversal_query_sync(node_ref: str, max_hops: int) -> list[dict[str, An
             session.release()
 
 
-<<<<<<< HEAD
-=======
-async def query_similar_sections_by_embedding(query_embedding: list[float], top_k: int = 3) -> list[dict[str, Any]]:
-    return await asyncio.to_thread(_run_vector_query_sync, query_embedding, top_k)
-
-
-def _run_keyword_query_sync(query_text: str, top_k: int) -> list[dict[str, Any]]:
-    section_scan_query = f"""
-    USE {settings.nebula_space};
-    MATCH (s:Section)
-    RETURN
-      s.Section.doc_slug AS doc_slug,
-      s.Section.section_label AS section_label,
-            s.Section.normalized_text AS normalized_text,
-            s.Section.raw_text AS raw_text
-        LIMIT {settings.nebula_section_scan_limit};
-    """
-
-    normalized_query = _normalize_text(query_text)
-    tokens = _tokenize_query(query_text)
-    if not tokens:
-        return []
-
-    pool = _connect_pool()
-    session = _open_session(pool)
-    try:
-            raw = session.execute_json(section_scan_query)
-            parsed = json.loads(raw)
-            scanned_rows = _extract_rows(parsed)
-
-            scored: list[tuple[int, dict[str, Any]]] = []
-            for row in scanned_rows:
-                text = str(row.get("normalized_text", ""))
-                if not text:
-                    continue
-
-                normalized_text = _normalize_text(text)
-
-                score = 0
-                for token in tokens:
-                    if token in normalized_text:
-                        score += normalized_text.count(token) * 2
-
-                if normalized_query and normalized_query in normalized_text:
-                    score += 5
-
-                if score > 0:
-                    scored.append(
-                        (
-                            score,
-                            {
-                                "doc_slug": row.get("doc_slug", ""),
-                                "section_label": row.get("section_label", ""),
-                                "normalized_text": text,
-                                "raw_text": row.get("raw_text", ""),
-                            },
-                        )
-                    )
-
-            scored.sort(key=lambda item: item[0], reverse=True)
-            return [item[1] for item in scored[:top_k]]
-    finally:
-        with suppress(Exception):
-            session.release()
-
-
-async def query_sections_by_keyword(query_text: str, top_k: int = 3) -> list[dict[str, Any]]:
-    return await asyncio.to_thread(_run_keyword_query_sync, query_text, top_k)
-
-
-async def query_legal_graph_neighbors(node_ref: str, max_hops: int = 2) -> list[dict[str, Any]]:
-    return await asyncio.to_thread(_run_traversal_query_sync, node_ref, max_hops)
-
-
-def _run_chronology_query_sync(doc_slug: str) -> list[dict[str, Any]]:
-    escaped = doc_slug.replace('"', '\\"')
-    query = f"""
-    USE {settings.nebula_space};
-    MATCH (d:Document)-[e:AMENDS|SUPERSEDES|REPEALS]->(n:Document)
-    WHERE d.Document.doc_slug == "{escaped}" OR n.Document.doc_slug == "{escaped}"
-    RETURN
-      d.Document.doc_slug AS source_doc_slug,
-      n.Document.doc_slug AS target_doc_slug,
-      type(e) AS edge_type,
-      d.Document.title_ar AS source_title_ar,
-      n.Document.title_ar AS target_title_ar
-    LIMIT 100;
-    """
-
-    pool = _connect_pool()
-    session = _open_session(pool)
-    try:
-            raw = session.execute_json(query)
-            parsed = json.loads(raw)
-            return _extract_rows(parsed)
-    finally:
-        with suppress(Exception):
-            session.release()
-
-
-async def query_document_chronology(doc_slug: str) -> list[dict[str, Any]]:
-    return await asyncio.to_thread(_run_chronology_query_sync, doc_slug)
-
-
-def _run_document_relations_sync(
-    doc_slug: str,
-    edge_types: list[str] | None = None,
-    limit: int = 200,
-) -> list[dict[str, Any]]:
-    escaped = doc_slug.replace('"', '\\"')
-    relation_edges = edge_types or [
-        "AMENDS",
-        "REPEALS",
-        "BASED_ON",
-        "IMPLEMENTS",
-        "SUPPLEMENTS",
-        "SUPERSEDES",
-        "REFERS_TO",
-    ]
-    relation_edges = [edge.strip().upper() for edge in relation_edges if edge.strip()]
-    if not relation_edges:
-        return []
-
-    edge_selector = "|".join(relation_edges)
-    safe_limit = max(1, min(limit, 1000))
-    query = f"""
-    USE {settings.nebula_space};
-    MATCH (a:Document)-[e:{edge_selector}]-(b:Document)
-    WHERE a.Document.doc_slug == "{escaped}" OR b.Document.doc_slug == "{escaped}"
-    RETURN
-      a.Document.doc_slug AS source_doc_slug,
-      b.Document.doc_slug AS target_doc_slug,
-      type(e) AS edge_type,
-      a.Document.title_ar AS source_title_ar,
-      b.Document.title_ar AS target_title_ar
-    LIMIT {safe_limit};
-    """
-
-    pool = _connect_pool()
-    session = _open_session(pool)
-    try:
-            raw = session.execute_json(query)
-            parsed = json.loads(raw)
-            return _extract_rows(parsed)
-    finally:
-        with suppress(Exception):
-            session.release()
-
-
-def _run_document_conflicts_sync(doc_slug: str, limit: int = 200) -> list[dict[str, Any]]:
-    return _run_document_relations_sync(
-        doc_slug=doc_slug,
-        edge_types=["AMENDS", "REPEALS", "SUPERSEDES"],
-        limit=limit,
-    )
-
-
-def _run_document_versions_sync(doc_slug: str, limit: int = 500) -> list[dict[str, Any]]:
-    escaped = doc_slug.replace('"', '\\"')
-    safe_limit = max(1, min(limit, 2000))
-    query = f"""
-    USE {settings.nebula_space};
-    MATCH (d:Document)-[:HAS_VERSION]->(v:Version)
-    WHERE d.Document.doc_slug == "{escaped}"
-    OPTIONAL MATCH (v)-[:HAS_SECTION]->(s:Section)
-    RETURN
-      d.Document.doc_slug AS doc_slug,
-      v.Version.version_id AS version_id,
-      v.Version.version_label AS version_label,
-      v.Version.issue_date AS issue_date,
-      s.Section.section_id AS section_id,
-      s.Section.section_label AS section_label
-    LIMIT {safe_limit};
-    """
-
-    pool = _connect_pool()
-    session = _open_session(pool)
-    try:
-            raw = session.execute_json(query)
-            parsed = json.loads(raw)
-            return _extract_rows(parsed)
-    finally:
-        with suppress(Exception):
-            session.release()
-
-
-async def query_document_relations(
-    doc_slug: str,
-    edge_types: list[str] | None = None,
-    limit: int = 200,
-) -> list[dict[str, Any]]:
-    return await asyncio.to_thread(_run_document_relations_sync, doc_slug, edge_types, limit)
-
-
-async def query_document_conflicts(doc_slug: str, limit: int = 200) -> list[dict[str, Any]]:
-    return await asyncio.to_thread(_run_document_conflicts_sync, doc_slug, limit)
-
-
-async def query_document_versions(doc_slug: str, limit: int = 500) -> list[dict[str, Any]]:
-    return await asyncio.to_thread(_run_document_versions_sync, doc_slug, limit)
-
-
->>>>>>> origin/khaled
 def _run_list_documents_sync() -> list[dict[str, Any]]:
     query = f"""
     USE {settings.nebula_space};
@@ -823,23 +764,12 @@ def _run_list_documents_sync() -> list[dict[str, Any]]:
       d.Document.status_normalized AS status_normalized,
       d.Document.primary_topic_ar AS primary_topic_ar,
       d.Document.legal_basis_text AS legal_basis_text
-    LIMIT 1000;
+    LIMIT 5000;
     """
     pool = _connect_pool()
     session = _open_session(pool)
     try:
-<<<<<<< HEAD
-        session = _open_session(pool)
-        try:
-            return _run_query_rows(session, query)
-        finally:
-            with suppress(Exception):
-                session.release()
-=======
-            raw = session.execute_json(query)
-            parsed = json.loads(raw)
-            return _extract_rows(parsed)
->>>>>>> origin/khaled
+        return _run_query_rows(session, query)
     finally:
         with suppress(Exception):
             session.release()
@@ -896,83 +826,44 @@ def _run_get_document_sections_sync(doc_slug: str) -> list[dict[str, Any]]:
     pool = _connect_pool()
     session = _open_session(pool)
     try:
-<<<<<<< HEAD
-        session = _open_session(pool)
-        try:
-            doc_rows = _run_query_rows(session, doc_query)
-            if not doc_rows:
-                return []
-            section_rows = _run_query_rows(session, sections_query)
-            deduped: dict[str, dict[str, Any]] = {}
-            for row in section_rows:
-                section_id = str(row.get("section_id", ""))
-                if not section_id:
-                    continue
-                deduped[section_id] = {
-                    "section_id": section_id,
-                    "section_label": str(row.get("section_label", "")),
-                    "raw_text": str(row.get("raw_text", "")),
-                    "normalized_text": str(row.get("normalized_text", "")),
-                    "section_type": str(row.get("section_type", "")),
-                    "section_number": str(row.get("section_number", "")),
-                    "parent_section_id": str(row.get("parent_section_id", "")),
-                    "display_order": str(row.get("display_order", "")),
-                    "version_id": str(row.get("version_id", "")),
-                }
-            ordered_sections = sorted(deduped.values(), key=_section_sort_key)
-            doc_info = doc_rows[0]
-            return [
-                {
-                    "doc_slug": str(doc_info.get("doc_slug", escaped)),
-                    "doc_id": str(doc_info.get("doc_id", "")),
-                    "title_ar": str(doc_info.get("title_ar", "")),
-                    "title_en": str(doc_info.get("title_en", "")),
-                    "doc_type": str(doc_info.get("doc_type", "")),
-                    "doc_number": str(doc_info.get("doc_number", "")),
-                    "issue_year": str(doc_info.get("issue_year", "")),
-                    "publication_date": str(doc_info.get("publication_date", "")),
-                    "effective_date": str(doc_info.get("effective_date", "")),
-                    "status_normalized": str(doc_info.get("status_normalized", "")),
-                    "primary_topic_ar": str(doc_info.get("primary_topic_ar", "")),
-                    "sections": ordered_sections,
-                }
-            ]
-        finally:
-            with suppress(Exception):
-                session.release()
-=======
-            doc_rows: list[dict[str, Any]] = []
-            try:
-                raw = session.execute_json(doc_query)
-                parsed = json.loads(raw)
-                doc_rows = _extract_rows(parsed)
-            except Exception:
-                pass
-
-            section_rows: list[dict[str, Any]] = []
-            try:
-                raw = session.execute_json(sections_query)
-                parsed = json.loads(raw)
-                section_rows = _extract_rows(parsed)
-            except Exception:
-                pass
-
-            doc_info = doc_rows[0] if doc_rows else {}
-            return [{
+        doc_rows = _run_query_rows(session, doc_query)
+        if not doc_rows:
+            return []
+        section_rows = _run_query_rows(session, sections_query)
+        deduped: dict[str, dict[str, Any]] = {}
+        for row in section_rows:
+            section_id = str(row.get("section_id", ""))
+            if not section_id:
+                continue
+            deduped[section_id] = {
+                "section_id": section_id,
+                "section_label": str(row.get("section_label", "")),
+                "raw_text": str(row.get("raw_text", "")),
+                "normalized_text": str(row.get("normalized_text", "")),
+                "section_type": str(row.get("section_type", "")),
+                "section_number": str(row.get("section_number", "")),
+                "parent_section_id": str(row.get("parent_section_id", "")),
+                "display_order": str(row.get("display_order", "")),
+                "version_id": str(row.get("version_id", "")),
+            }
+        ordered_sections = sorted(deduped.values(), key=_section_sort_key)
+        doc_info = doc_rows[0]
+        return [
+            {
                 "doc_slug": str(doc_info.get("doc_slug", escaped)),
                 "doc_id": str(doc_info.get("doc_id", "")),
                 "title_ar": str(doc_info.get("title_ar", "")),
                 "title_en": str(doc_info.get("title_en", "")),
-                "sections": [
-                    {
-                        "section_id": str(s.get("section_id", "")),
-                        "section_label": str(s.get("section_label", "")),
-                        "normalized_text": str(s.get("normalized_text", "")),
-                    }
-                    for s in section_rows
-                ],
-            }]
->>>>>>> origin/khaled
+                "doc_type": str(doc_info.get("doc_type", "")),
+                "doc_number": str(doc_info.get("doc_number", "")),
+                "issue_year": str(doc_info.get("issue_year", "")),
+                "publication_date": str(doc_info.get("publication_date", "")),
+                "effective_date": str(doc_info.get("effective_date", "")),
+                "status_normalized": str(doc_info.get("status_normalized", "")),
+                "primary_topic_ar": str(doc_info.get("primary_topic_ar", "")),
+                "sections": ordered_sections,
+            }
+        ]
     finally:
         with suppress(Exception):
             session.release()
@@ -998,12 +889,17 @@ async def query_sections_by_keyword(query_text: str, top_k: int = 4) -> list[dic
     return await query_passages_by_keyword(query_text, top_k=top_k)
 
 
+async def query_passages_by_doc_slug(doc_slug: str, query_text: str, top_k: int = 6) -> list[dict[str, Any]]:
+    return await asyncio.to_thread(_run_passages_by_doc_slug_sync, doc_slug, query_text, top_k)
+
+
 async def query_hybrid_context(
     *,
     query_text: str,
     query_embedding: list[float] | None,
     top_k: int = 6,
 ) -> list[dict[str, Any]]:
+    hints = _extract_query_hints(query_text)
     metadata_task = asyncio.create_task(query_documents_by_metadata(query_text, top_k=3))
     keyword_task = asyncio.create_task(query_passages_by_keyword(query_text, top_k=max(top_k, 4)))
 
@@ -1015,7 +911,52 @@ async def query_hybrid_context(
             semantic_rows = []
 
     metadata_rows, keyword_rows = await asyncio.gather(metadata_task, keyword_task)
-    return _merge_ranked_rows(metadata_rows, semantic_rows, keyword_rows, top_k=top_k)
+    merged_rows = _merge_ranked_rows(metadata_rows, semantic_rows, keyword_rows, top_k=top_k)
+
+    has_explicit_doc_hint = bool(hints["doc_number"] or hints["issue_year"] or hints["title_hint"])
+    if has_explicit_doc_hint and metadata_rows:
+        preferred = dict(metadata_rows[0])
+        preferred_slug = str(preferred.get("doc_slug", "")).strip()
+        focused_passages = (
+            await query_passages_by_doc_slug(preferred_slug, query_text, top_k=max(4, top_k))
+            if preferred_slug
+            else []
+        )
+        preferred_key = (
+            str(preferred.get("doc_slug", "")),
+            str(preferred.get("section_id", "")),
+            str(preferred.get("passage_id", "")),
+        )
+        prioritized: list[dict[str, Any]] = []
+        seen_keys: set[tuple[str, str, str]] = set()
+
+        for item in [*focused_passages, *merged_rows]:
+            key = (
+                str(item.get("doc_slug", "")),
+                str(item.get("section_id", "")),
+                str(item.get("passage_id", "")),
+            )
+            if key in seen_keys:
+                continue
+            seen_keys.add(key)
+            prioritized.append(item)
+
+        if preferred_key not in seen_keys:
+            prioritized.insert(0, preferred)
+        else:
+            prioritized = [preferred] + [
+                item
+                for item in prioritized
+                if (
+                    str(item.get("doc_slug", "")),
+                    str(item.get("section_id", "")),
+                    str(item.get("passage_id", "")),
+                ) != preferred_key
+            ]
+        merged_rows = prioritized
+        merged_rows = merged_rows[:top_k]
+
+    return await asyncio.to_thread(_enrich_rows_with_titles_sync, merged_rows)
 
 
 async def query_legal_graph_neighbors(node_ref: str, max_hops: int = 2) -> list[dict[str, Any]]:
@@ -1029,3 +970,95 @@ async def list_all_documents() -> list[dict[str, Any]]:
 async def get_document_sections(doc_slug: str) -> dict[str, Any] | None:
     rows = await asyncio.to_thread(_run_get_document_sections_sync, doc_slug)
     return rows[0] if rows else None
+
+
+def _run_document_relations_sync(doc_slug: str) -> list[dict[str, Any]]:
+    escaped = doc_slug.replace('"', '\\"')
+    relation_edges = "AMENDS|REPEALS|BASED_ON|IMPLEMENTS|SUPPLEMENTS|SUPERSEDES|REFERS_TO"
+    query = f"""
+    USE {settings.nebula_space};
+    MATCH (s:Document)-[e:{relation_edges}]->(t:Document)
+    WHERE s.Document.doc_slug == "{escaped}" OR t.Document.doc_slug == "{escaped}"
+    RETURN
+      s.Document.doc_slug AS source_doc_slug,
+      t.Document.doc_slug AS target_doc_slug,
+      type(e) AS edge_type,
+      s.Document.title_ar AS source_title_ar,
+      t.Document.title_ar AS target_title_ar
+    LIMIT 500;
+    """
+    pool = _connect_pool()
+    session = _open_session(pool)
+    try:
+        return _run_query_rows(session, query)
+    except Exception:
+        return []
+    finally:
+        with suppress(Exception):
+            session.release()
+
+
+def _run_document_conflicts_sync(doc_slug: str) -> list[dict[str, Any]]:
+    # Conflict-like legal relations as a pragmatic default.
+    escaped = doc_slug.replace('"', '\\"')
+    conflict_edges = "REPEALS|SUPERSEDES|AMENDS"
+    query = f"""
+    USE {settings.nebula_space};
+    MATCH (s:Document)-[e:{conflict_edges}]->(t:Document)
+    WHERE s.Document.doc_slug == "{escaped}" OR t.Document.doc_slug == "{escaped}"
+    RETURN
+      s.Document.doc_slug AS source_doc_slug,
+      t.Document.doc_slug AS target_doc_slug,
+      type(e) AS edge_type,
+      s.Document.title_ar AS source_title_ar,
+      t.Document.title_ar AS target_title_ar
+    LIMIT 500;
+    """
+    pool = _connect_pool()
+    session = _open_session(pool)
+    try:
+        return _run_query_rows(session, query)
+    except Exception:
+        return []
+    finally:
+        with suppress(Exception):
+            session.release()
+
+
+def _run_document_versions_sync(doc_slug: str) -> list[dict[str, Any]]:
+    # Version rows are derived from section.version_id when Version nodes are absent.
+    document = _run_get_document_sections_sync(doc_slug)
+    if not document:
+        return []
+
+    doc = document[0]
+    seen: set[str] = set()
+    rows: list[dict[str, Any]] = []
+    for section in doc.get("sections", []):
+        version_id = str(section.get("version_id", "")).strip()
+        if not version_id or version_id in seen:
+            continue
+        seen.add(version_id)
+        rows.append(
+            {
+                "doc_slug": str(doc.get("doc_slug", doc_slug)),
+                "version_id": version_id,
+                "version_label": version_id,
+                "issue_date": str(doc.get("publication_date", "")),
+                "section_id": str(section.get("section_id", "")),
+                "section_label": str(section.get("section_label", "")),
+            }
+        )
+    return rows
+
+
+async def query_document_relations(doc_slug: str) -> list[dict[str, Any]]:
+    return await asyncio.to_thread(_run_document_relations_sync, doc_slug)
+
+
+async def query_document_conflicts(doc_slug: str) -> list[dict[str, Any]]:
+    return await asyncio.to_thread(_run_document_conflicts_sync, doc_slug)
+
+
+async def query_document_versions(doc_slug: str) -> list[dict[str, Any]]:
+    return await asyncio.to_thread(_run_document_versions_sync, doc_slug)

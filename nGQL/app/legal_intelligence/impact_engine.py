@@ -70,12 +70,18 @@ def _infer_sectors(doc: dict[str, Any]) -> list[str]:
 
 
 def _infer_stakeholders(doc: dict[str, Any]) -> list[str]:
-    doc_type = str(doc.get("doc_type", "")).lower()
-    if doc_type == "constitution":
-        return ["السلطات الدستورية", "المشرع"]
-    if doc_type == "regulation":
-        return ["الجهة التنظيمية", "المكلفون بالامتثال"]
-    return ["الجهة التنظيمية", "الأشخاص الاعتباريون", "الأشخاص الطبيعيون"]
+    explicit_keys = ("stakeholders", "obligated_parties", "responsible_entities")
+    for key in explicit_keys:
+        value = doc.get(key)
+        if isinstance(value, list):
+            cleaned = [str(item).strip() for item in value if str(item).strip()]
+            if cleaned:
+                return cleaned[:8]
+        if isinstance(value, str):
+            cleaned = [item.strip() for item in SECTOR_SPLIT.split(value) if item.strip()]
+            if cleaned:
+                return cleaned[:8]
+    return []
 
 
 def _resolve_severity(score: float, impact_type: str) -> str:
@@ -492,7 +498,17 @@ def build_amendment_impact_analysis(
     summary_text = (
         f"Analyzed amendment impact for '{source_slug}'. "
         f"Detected {len(impacts)} impacted laws ({direct_count} direct, {indirect_count} indirect, {speculative_count} speculative)."
+        if impacts
+        else f"No verified impact evidence was found for '{source_slug}' in current graph relationships."
     )
+    missing_data: list[str] = []
+    if not relationships:
+        missing_data.append("No law-to-law relationships available in graph state.")
+    if not discovered:
+        missing_data.append("No propagation paths were discovered from source law.")
+    if not impacts:
+        missing_data.append("No impacted laws met deterministic scoring thresholds.")
+
     return {
         "source_doc_slug": source_slug,
         "as_of_date": as_of.isoformat() if as_of else None,
@@ -504,6 +520,13 @@ def build_amendment_impact_analysis(
             "direct_impacts": direct_count,
             "indirect_impacts": indirect_count,
             "speculative_impacts": speculative_count,
+            "verified_data_available": bool(impacts),
+        },
+        "diagnostics": {
+            "missing_data": missing_data,
+            "documents_scanned": len(docs_by_id),
+            "relationships_scanned": len(relationships),
+            "paths_evaluated": len(discovered),
         },
         "impacts": impacts,
         "graph": {
@@ -543,4 +566,3 @@ def build_amendment_impact_analysis(
             "paths_evaluated": len(discovered),
         },
     }
-

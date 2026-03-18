@@ -1,10 +1,6 @@
 {
   "doc_slug": "law-1987-5",
-<<<<<<< HEAD
-  "structured_at": "2026-03-15T07:16:37.431442+00:00",
-=======
   "structured_at": "2026-03-16T09:45:43.727013+00:00",
->>>>>>> origin/khaled
   "document": {
     "doc_id": "7aad910b-d64c-5285-9517-6012d3c69641",
     "doc_slug": "law-1987-5",
@@ -27,18 +23,6 @@
     "applicability_sectors": [],
     "applicability_entities": [],
     "source_url": "https://www.lob.gov.jo/?v=2&lang=ar#!/LegislationDetails?LegislationID=1074&LegislationType=2&isMod=false",
-<<<<<<< HEAD
-    "fetch_date": "2026-03-14T18:12:03.791569+00:00",
-    "raw_html_path": "",
-    "raw_text_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/raw/text/law-1987-5_20260314_181149.txt",
-    "clean_json_path": "/Users/yamanobiedat/Desktop/projects/new-project/data/clean/law-1987-5_clean.json",
-    "needs_review": false,
-    "has_attachment": false,
-    "notes": "",
-    "primary_topic": "topic-international-agreements-law",
-    "primary_topic_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
-    "primary_topic_confidence": 1.0
-=======
     "fetch_date": "2026-03-16T09:45:43.714373+00:00",
     "raw_html_path": "",
     "raw_text_path": "/Users/khaled_saleh_kl1/MyStuff/All_Programming_Files/HTU/Reg-Tech/Code/extracting_data/data/raw/text/law-1987-5_20260316_094535.txt",
@@ -46,7 +30,6 @@
     "needs_review": false,
     "has_attachment": false,
     "notes": ""
->>>>>>> origin/khaled
   },
   "versions": [
     {
@@ -77,15 +60,9 @@
       "section_label": "ديباجة",
       "parent_section_id": null,
       "display_order": 0,
-<<<<<<< HEAD
-      "original_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية و الصندوق السعودي للتنمية للمساهمة في تمويل مشروع طريق الزارة/غور حديثة رقم 5 لسنة 1987\n5\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية و الصندوق السعودي للتنمية للمساهمة في تمويل مشروع طريق الزارة/غور حديثة\n1987\nالمنشور على الصفحة35 من عدد الجريدة الرسمية رقم 3445 بتاريخ 01/01/1987",
-      "normalized_text": "(962) 6 5622266\n(962) 6 5622201\ndewanlob@lob.gov.jo\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه و الصندوق السعودي للتنميه للمساهمه في تمويل مشروع طريق الزاره/غور حديثه رقم 5 لسنه 1987\n5\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه و الصندوق السعودي للتنميه للمساهمه في تمويل مشروع طريق الزاره/غور حديثه\n1987\nالمنشور علي الصفحة35 من عدد الجريده الرسميه رقم 3445 بتاريخ 01/01/1987",
-      "word_count": 62,
-=======
       "original_text": "قانون\nرقم 5 \nلسنة 1987\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية و الصندوق السعودي للتنمية للمساهمة في تمويل مشروع طريق الزارة/غور حديثة\n5\nقانون تصديق اتفاقية قرض بين المملكة الاردنية الهاشمية و الصندوق السعودي للتنمية للمساهمة في تمويل مشروع طريق الزارة/غور حديثة\n1987\nالمنشور على الصفحة35\nمن عدد الجريدة الرسمية رقم 3445\n بتاريخ 01/01/1987",
       "normalized_text": "قانون\nرقم 5 \nلسنه 1987\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه و الصندوق السعودي للتنميه للمساهمه في تمويل مشروع طريق الزاره/غور حديثه\n5\nقانون تصديق اتفاقيه قرض بين المملكه الاردنيه الهاشميه و الصندوق السعودي للتنميه للمساهمه في تمويل مشروع طريق الزاره/غور حديثه\n1987\nالمنشور علي الصفحة35\nمن عدد الجريده الرسميه رقم 3445\n بتاريخ 01/01/1987",
       "word_count": 56,
->>>>>>> origin/khaled
       "compliance_relevant": false,
       "contains_obligation": false,
       "contains_prohibition": false,
@@ -248,13 +225,7 @@
       "assignment_id": "dfccf4f0-1262-5753-930c-1e2ae33a59d6",
       "doc_id": "7aad910b-d64c-5285-9517-6012d3c69641",
       "topic_id": "topic-international-agreements-law",
-<<<<<<< HEAD
-      "topic_slug": "international-agreements-law",
       "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
-      "topic_name_en": "International Agreements & Loan Ratification Law",
-=======
-      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
->>>>>>> origin/khaled
       "is_primary": true,
       "confidence": 1.0,
       "extraction_method": "keyword",
@@ -268,13 +239,7 @@
       "assignment_id": "920c27d7-8cac-5102-9ad4-ac11e35fe98d",
       "doc_id": "7aad910b-d64c-5285-9517-6012d3c69641",
       "topic_id": "topic-agricultural-insurance-law",
-<<<<<<< HEAD
-      "topic_slug": "agricultural-insurance-law",
       "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
-      "topic_name_en": "Agricultural & Rural Law (incl. Agricultural Mutual Funds)",
-=======
-      "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
->>>>>>> origin/khaled
       "is_primary": false,
       "confidence": 0.4,
       "extraction_method": "keyword",
@@ -283,28 +248,5 @@
       ]
     }
   ],
-<<<<<<< HEAD
-  "relationships": [],
-  "entity_roles": [],
-  "topics": [
-    {
-      "topic_id": "topic-international-agreements-law",
-      "topic_slug": "international-agreements-law",
-      "topic_name_ar": "قانون تصديق الاتفاقيات الدولية والقروض",
-      "topic_name_en": "International Agreements & Loan Ratification Law",
-      "parent_topic_id": null,
-      "topic_level": 1
-    },
-    {
-      "topic_id": "topic-agricultural-insurance-law",
-      "topic_slug": "agricultural-insurance-law",
-      "topic_name_ar": "قانون الزراعة والتأمين الزراعي وصناديق التكافل",
-      "topic_name_en": "Agricultural & Rural Law (incl. Agricultural Mutual Funds)",
-      "parent_topic_id": null,
-      "topic_level": 1
-    }
-  ]
-=======
   "relationships": []
->>>>>>> origin/khaled
 }

@@ -42,6 +42,9 @@ async def stream_logs() -> StreamingResponse:
         # Track the last audit ID seen to avoid duplicates
         last_audit_id = 0
 
+        # Send an immediate event so clients/tests can verify the stream quickly.
+        yield "event: heartbeat\ndata: {\"type\":\"heartbeat\",\"status\":\"ok\"}\n\n"
+
         # Bootstrapping: get the current max ID
         async with AsyncSessionLocal() as session:
             stmt = select(AuditLog.audit_log_id).order_by(desc(AuditLog.audit_log_id)).limit(1)
@@ -98,10 +101,18 @@ async def stream_logs() -> StreamingResponse:
 
             # 3. Heartbeat & wait before next poll
             now = asyncio.get_event_loop().time()
-            if now - last_heartbeat > 15:
+            if now - last_heartbeat > 5:
                 yield ": heartbeat\n\n"
                 last_heartbeat = now
             
             await asyncio.sleep(2)
 
-    return StreamingResponse(event_generator(), media_type="text/event-stream")
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )

@@ -16,14 +16,10 @@ import ReactMarkdown from "react-markdown";
 
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import LegislationViewer, { type LegislationInfo } from "@/components/ui/LegislationViewer";
-<<<<<<< HEAD
 import { useAuth } from "@/contexts/AuthContext";
 import { api, readNdjsonStream } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import type { ChatMessage, SuggestionItem } from "@/types/api";
-=======
-import type { ChatMessage, ReferenceDoc } from "@/types/api";
->>>>>>> origin/khaled
+import type { ChatMessage, ReferenceDoc, SuggestionItem } from "@/types/api";
 
 type SessionRow = {
   id: string;
@@ -189,23 +185,10 @@ export default function AssistantPage() {
     );
   }, []);
 
-<<<<<<< HEAD
   const handleSend = useCallback(
     async (overrideText?: string) => {
       const text = (overrideText ?? input).trim();
       if (!text || loading) return;
-=======
-    const optimisticUserMessage: ChatMessage = {
-      id: `pending-user-${Date.now()}`,
-      role: "user",
-      content: text,
-      timestamp: new Date().toISOString(),
-    };
-
-    setInput("");
-    setLoading(true);
-    setMessages((prev) => [...prev, optimisticUserMessage]);
->>>>>>> origin/khaled
 
       setInput("");
       setLoading(true);
@@ -305,29 +288,9 @@ export default function AssistantPage() {
         setStreamBadge(null);
         inputRef.current?.focus();
       }
-<<<<<<< HEAD
     },
     [activeSessionId, createSession, input, isRtl, loading, loadSessions, patchAssistantDraft],
   );
-=======
-
-      const { data } = await api.assistant.chat({ sessionId, message: text });
-      const userMessage = data.userMessage as ChatMessage;
-      const assistantMessage = data.assistantMessage as ChatMessage;
-
-      setMessages((prev) => {
-        const withoutOptimistic = prev.filter((msg) => msg.id !== optimisticUserMessage.id);
-        return [...withoutOptimistic, userMessage, assistantMessage];
-      });
-      await loadSessions();
-    } catch {
-      setMessages((prev) => prev.filter((msg) => msg.id !== optimisticUserMessage.id));
-    } finally {
-      setLoading(false);
-      inputRef.current?.focus();
-    }
-  };
->>>>>>> origin/khaled
 
   const handleSelectSession = async (sessionId: string) => {
     setActiveSessionId(sessionId);
@@ -450,12 +413,12 @@ export default function AssistantPage() {
             </div>
             <div>
               <p className="text-sm font-semibold text-slate-800">
-                {isRtl ? "المساعد القانوني الذكي | AI Legal Assistant" : "AI Legal Assistant | المساعد القانوني الذكي"}
+                {isRtl ? "المساعد القانوني الداعم (طبقة مساندة)" : "Legal Support Copilot (Secondary Layer)"}
               </p>
               <p className="text-xs text-slate-500">
                 {isRtl
-                  ? "حفظ السياق والاقتراحات يتم تلقائياً لكل محادثة"
-                  : "Context, suggestions, and history are persisted per conversation"}
+                  ? "يعتمد على السياق القانوني المفتوح لديك ويعرض إجابات داعمة مع مصادر عند توفرها"
+                  : "Uses your current law context and returns support answers with sources when available"}
               </p>
             </div>
             <div className="ms-auto flex items-center gap-2">
@@ -492,11 +455,8 @@ export default function AssistantPage() {
                 msg={message}
                 isRtl={isRtl}
                 onCitationClick={openViewer}
-<<<<<<< HEAD
                 onSuggestionClick={handleSuggestion}
-=======
                 onResourceClick={openViewer}
->>>>>>> origin/khaled
               />
             ))}
             {loading && <TypingIndicator label={streamBadge?.label} />}
@@ -575,20 +535,14 @@ function MessageBubble({
   msg,
   isRtl,
   onCitationClick,
-<<<<<<< HEAD
   onSuggestionClick,
-=======
   onResourceClick,
->>>>>>> origin/khaled
 }: {
   msg: ChatMessage;
   isRtl: boolean;
   onCitationClick: (info: LegislationInfo) => void;
-<<<<<<< HEAD
   onSuggestionClick: (suggestion: SuggestionItem) => void;
-=======
   onResourceClick: (info: LegislationInfo) => void;
->>>>>>> origin/khaled
 }) {
   const isUser = msg.role === "user";
   const contentToRender = !isUser ? preprocessCitations(msg.content) : msg.content;

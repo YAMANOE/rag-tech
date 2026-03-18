@@ -1,5 +1,5 @@
 """
-Upload API — handles PDF / JSON file upload, runs the extraction pipeline,
+Upload API — handles PDF upload, runs the extraction pipeline,
 and ingests the results into NebulaGraph.
 
 Route: POST /api/v1/regulations/upload
@@ -170,10 +170,11 @@ async def _run_ingestion(doc_slug: str) -> None:
         pipe_settings = PipelineSettings()
         structured_dir = str(pipe_settings.STRUCTURED_DOCS_DIR)
 
-        logger.info(f"[Upload Pipeline] Ingesting from {structured_dir} into NebulaGraph")
-<<<<<<< HEAD
+        logger.info(f"[Upload Pipeline] Ingesting doc_slug='{doc_slug}' from {structured_dir} into NebulaGraph")
         await asyncio.to_thread(
-            ingestor.ingest_directory, structured_dir, None
+            ingestor.ingest_single_document,
+            structured_dir,
+            doc_slug,
         )
         conflicts, metrics = await asyncio.to_thread(build_conflicts)
         async with AsyncSessionLocal() as session:
@@ -184,9 +185,6 @@ async def _run_ingestion(doc_slug: str) -> None:
                 metrics=metrics,
             )
             await session.commit()
-=======
-        await asyncio.to_thread(ingestor.ingest_single_document, structured_dir, doc_slug)
->>>>>>> origin/khaled
         logger.success(f"[Upload Pipeline] Ingestion complete for {doc_slug}")
     except Exception as exc:
         logger.error(f"[Upload Pipeline] Ingestion failed for {doc_slug}: {exc}")
@@ -204,12 +202,8 @@ async def _run_ingestion(doc_slug: str) -> None:
     },
 )
 async def upload_regulation(
-<<<<<<< HEAD
-    file: UploadFile = File(..., description="PDF or JSON file to process"),
-    _: Principal = Depends(require_permissions("regulation.upload")),
-=======
     file: UploadFile = File(..., description="PDF file to process"),
->>>>>>> origin/khaled
+    _: Principal = Depends(require_permissions("regulation.upload")),
 ) -> UploadResponse:
     """
     Upload a PDF file containing legislation text.
@@ -219,7 +213,7 @@ async def upload_regulation(
     2. Arabic text cleaning + normalization
     3. Structuring (sections, entities, topics, relationships)
     4. Validation
-    5. Ingestion into NebulaGraph (async, non-blocking)
+    5. Ingestion into NebulaGraph
     """
     # ── Validate file ────────────────────────────────────────────────────
     if not file.filename:

@@ -1,17 +1,86 @@
 from __future__ import annotations
 
-<<<<<<< HEAD
 from datetime import UTC, datetime, timedelta
 from typing import Any
-=======
-from datetime import datetime, timedelta, timezone
->>>>>>> origin/khaled
 from uuid import UUID, uuid4
 
 from sqlalchemy import and_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import AuditLog, ChatMessage, ChatSession, Permission, Role, RolePermission, User, UserRole
+
+
+def _first_non_empty(raw: dict[str, Any], *keys: str) -> str:
+    for key in keys:
+        value = raw.get(key)
+        if value is None:
+            continue
+        text = str(value).strip()
+        if text.lower() in {"none", "null", "undefined"}:
+            continue
+        if text:
+            return text
+    return ""
+
+
+def _derive_doc_slug(raw: dict[str, Any], ref_id: str) -> str:
+    explicit = _first_non_empty(
+        raw,
+        "doc_slug",
+        "docSlug",
+        "target_doc_slug",
+        "targetDocSlug",
+        "related_doc_slug",
+        "slug",
+        "document_slug",
+        "documentSlug",
+    )
+    if explicit:
+        return explicit
+
+    candidate = ref_id.split("::", 1)[0]
+    if "-v" in candidate:
+        candidate = candidate.split("-v", 1)[0]
+    if candidate.startswith(("law-", "regulation-", "legislation-")):
+        return candidate
+    return ""
+
+
+def _normalize_reference_item(raw: dict[str, Any], index: int) -> dict[str, Any]:
+    section_id = _first_non_empty(raw, "section_id", "sectionId")
+    passage_id = _first_non_empty(raw, "passage_id", "passageId")
+    section_label = _first_non_empty(raw, "section_label", "sectionLabel", "target_section_label", "targetSectionLabel")
+    title_ar = _first_non_empty(raw, "title_ar", "titleAr", "target_title_ar", "targetTitleAr")
+    title_en = _first_non_empty(raw, "title_en", "titleEn", "target_title_en", "targetTitleEn")
+    excerpt = _first_non_empty(raw, "excerpt", "raw_text", "rawText", "normalized_text", "normalizedText", "note", "explanation_summary")
+    if len(excerpt) > 600:
+        excerpt = excerpt[:600].rstrip() + "..."
+
+    fallback_id = passage_id or section_id or f"reference-{index + 1}"
+    ref_id = _first_non_empty(raw, "id") or fallback_id
+    doc_slug = _derive_doc_slug(raw, ref_id)
+    if fallback_id.startswith("reference-") and doc_slug:
+        ref_id = doc_slug
+
+    return {
+        "id": ref_id,
+        "titleAr": title_ar,
+        "titleEn": title_en,
+        "excerpt": excerpt,
+        "url": _first_non_empty(raw, "url") or None,
+        "docSlug": doc_slug or None,
+        "sectionLabel": section_label or None,
+        "source": _first_non_empty(raw, "source") or None,
+    }
+
+
+def _normalize_reference_list(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    normalized: list[dict[str, Any]] = []
+    for index, item in enumerate(items):
+        if not isinstance(item, dict):
+            continue
+        normalized.append(_normalize_reference_item(item, index))
+    return normalized
 
 
 async def has_permission(session: AsyncSession, user_id: str, *permission_codes: str) -> bool:
@@ -37,7 +106,6 @@ async def has_permission(session: AsyncSession, user_id: str, *permission_codes:
     return result.scalar_one_or_none() is not None
 
 
-<<<<<<< HEAD
 async def has_chatbot_query_permission(session: AsyncSession, user_id: str) -> bool:
     return await has_permission(session, user_id, "assistant.query", "chatbot.query")
 
@@ -47,29 +115,6 @@ async def ensure_chat_partition(session: AsyncSession, timestamp: datetime | Non
         text("SELECT authz.ensure_chat_partition_for(:target_ts)"),
         {"target_ts": timestamp or datetime.now(UTC)},
     )
-=======
-async def has_permission(session: AsyncSession, user_id: str, permission_code: str) -> bool:
-    permission_stmt = (
-        select(Permission.permission_id)
-        .select_from(User)
-        .join(UserRole, UserRole.user_id == User.user_id)
-        .join(Role, Role.role_id == UserRole.role_id)
-        .join(RolePermission, RolePermission.role_id == Role.role_id)
-        .join(Permission, Permission.permission_id == RolePermission.permission_id)
-        .where(
-            and_(
-                User.user_id == user_id,
-                User.is_active.is_(True),
-                User.is_deleted.is_(False),
-                UserRole.revoked_at.is_(None),
-                Permission.permission_code == permission_code,
-            )
-        )
-        .limit(1)
-    )
-    result = await session.execute(permission_stmt)
-    return result.scalar_one_or_none() is not None
->>>>>>> origin/khaled
 
 
 async def get_session_messages(session: AsyncSession, session_id: str, user_id: str) -> list[dict[str, str]]:
@@ -109,6 +154,18 @@ async def get_session_messages_for_ui(session: AsyncSession, session_id: str, us
     for row in rows:
         response_metadata = dict(row["response_metadata"] or {})
         retrieval_context = dict(row["retrieval_context"] or {})
+        raw_references = retrieval_context.get("references", [])
+        references = (
+            _normalize_reference_list(raw_references)
+            if isinstance(raw_references, list)
+            else []
+        )
+        if not references:
+            raw_sources = retrieval_context.get("sources", [])
+            if isinstance(raw_sources, list):
+                references = _normalize_reference_list(
+                    [{"doc_slug": str(source)} for source in raw_sources if str(source).strip()]
+                )
         payload.append(
             {
                 "id": str(row["message_id"]),
@@ -116,7 +173,7 @@ async def get_session_messages_for_ui(session: AsyncSession, session_id: str, us
                 "content": str(row["message_text"]),
                 "timestamp": row["created_at"].isoformat(),
                 "suggestions": list(response_metadata.get("suggestions", [])),
-                "references": list(retrieval_context.get("references", [])),
+                "references": references,
             }
         )
     return payload
@@ -227,7 +284,14 @@ async def update_session_memory(
     await session.flush()
 
 
+import uuid
+
 async def assert_session_owner(session: AsyncSession, session_id: str, user_id: str) -> bool:
+    try:
+        uuid.UUID(session_id)
+        uuid.UUID(user_id)
+    except ValueError:
+        return False
     result = await session.execute(
         select(ChatSession.chat_session_id).where(
             and_(
@@ -291,12 +355,12 @@ async def append_chat_exchange(
     user_message: str,
     ai_reply: str,
     sources: list[str] | None = None,
-<<<<<<< HEAD
     retrieval_context: list[dict[str, Any]] | None = None,
     response_metadata: dict[str, Any] | None = None,
-) -> tuple[dict[str, str], dict[str, str]]:
+) -> tuple[dict[str, Any], dict[str, Any]]:
     await ensure_chat_partition(session)
     await ensure_chat_session(session, session_id, user_id)
+    normalized_references = _normalize_reference_list(list(retrieval_context or []))
 
     user_created_at = datetime.now(UTC)
     assistant_created_at = user_created_at + timedelta(milliseconds=1)
@@ -318,7 +382,7 @@ async def append_chat_exchange(
         message_text=ai_reply,
         retrieval_context={
             "sources": sources or [],
-            "references": retrieval_context or [],
+            "references": normalized_references,
         },
         response_metadata={
             "agent": "self-rag-v2",
@@ -344,39 +408,8 @@ async def append_chat_exchange(
             "content": ai_reply,
             "timestamp": assistant_created_at.isoformat(),
             "suggestions": list((response_metadata or {}).get("suggestions", [])),
-            "references": list(retrieval_context or []),
+            "references": normalized_references,
         },
-=======
-    resources: list[dict[str, str]] | None = None,
-) -> None:
-    await ensure_chat_session(session, session_id, user_id)
-
-    now = datetime.now(timezone.utc)
-    assistant_now = now + timedelta(microseconds=1)
-    session.add(
-        ChatMessage(
-            message_id=str(uuid4()),
-            chat_session_id=session_id,
-            user_id=user_id,
-            message_role="user",
-            message_text=user_message,
-            retrieval_context={},
-            response_metadata={},
-            created_at=now,
-        )
-    )
-    session.add(
-        ChatMessage(
-            message_id=str(uuid4()),
-            chat_session_id=session_id,
-            user_id=user_id,
-            message_role="assistant",
-            message_text=ai_reply,
-            retrieval_context={"resources": resources or []},
-            response_metadata={"agent": "langgraph-gemini-flash", "sources": sources or []},
-            created_at=assistant_now,
-        )
->>>>>>> origin/khaled
     )
 
 
@@ -606,7 +639,7 @@ async def list_audit_logs(session: AsyncSession) -> list[dict[str, str | dict | 
             """
             SELECT
               audit_log_id::text AS audit_log_id,
-              COALESCE(actor_email::text, 'system') AS actor_email,
+              COALESCE(actor_user_id::text, 'system') AS user_id,
               action_code,
               entity_type,
               entity_id,
@@ -624,7 +657,7 @@ async def list_audit_logs(session: AsyncSession) -> list[dict[str, str | dict | 
     return [
         {
             "id": str(row["audit_log_id"]),
-            "actorEmail": str(row["actor_email"]),
+            "userId": str(row["user_id"]),
             "actionCode": str(row["action_code"]),
             "resourceType": str(row["entity_type"]),
             "resourceId": str(row["entity_id"]),

@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.dependencies import require_permissions
@@ -18,9 +18,21 @@ router = APIRouter(prefix="/api/v2/simulations", tags=["v2-simulations"])
 
 class WhatIfSimulationRequest(BaseModel):
     proposal_text: str = Field(min_length=1, max_length=50000)
+    scenario: str | None = Field(default=None, min_length=1, max_length=50000)
     mode: Literal["amendment", "replacement", "fragment", "clause"] = "amendment"
     target_doc_slug: str | None = Field(default=None, max_length=255)
     include_speculative: bool = True
+    affected_laws: list[str] = Field(default_factory=list)
+    changes: list[dict[str, Any]] = Field(default_factory=list)
+
+    @model_validator(mode="before")
+    @classmethod
+    def normalize_legacy_fields(cls, data: Any) -> Any:
+        if not isinstance(data, dict):
+            return data
+        if not data.get("proposal_text") and data.get("scenario"):
+            data["proposal_text"] = data["scenario"]
+        return data
 
 
 @router.post("/what-if")
@@ -81,4 +93,3 @@ async def run_what_if(
             "inference_vs_explicit": {"explicit_text_evidence": True, "machine_inference": True},
         },
     }
-

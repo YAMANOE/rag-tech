@@ -5,13 +5,11 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 
-<<<<<<< HEAD
 from app.api.audit import router as audit_router
 from app.api.auth import router as auth_router
-=======
 from app.api.authz_middleware import authz_middleware
->>>>>>> origin/khaled
 from app.api.chat import router as chat_router
 from app.api.conflicts import router as conflicts_router
 from app.api.dashboard import router as dashboard_router
@@ -91,10 +89,28 @@ app.include_router(v2_simulations_router)
 
 @app.get("/health")
 async def health() -> dict[str, object]:
+    pg_status = "ok"
+    nebula_status = "ok"
+
+    try:
+        async with AsyncSessionLocal() as session:
+            await session.execute(text("SELECT 1"))
+    except Exception:
+        pg_status = "unavailable"
+
+    try:
+        from app.nebula.retrieval import _connect_pool, _open_session
+        pool = _connect_pool()
+        session = _open_session(pool)
+        session.release()
+    except Exception:
+        nebula_status = "unavailable"
+
+    overall = "ok" if pg_status == "ok" and nebula_status == "ok" else "degraded"
     return {
-        "status": "ok",
+        "status": overall,
         "services": {
-            "postgres": "ok",
-            "nebula": "ok",
+            "postgres": pg_status,
+            "nebula": nebula_status,
         },
     }
